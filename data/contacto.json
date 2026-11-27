@@ -1,0 +1,12 @@
+{
+  "whatsapp": "",
+  "whatsapp_mensaje": "Hola, me interesa cotizar con BlankSquid.",
+  "instagram_usuario": "blanksquid.tats",
+  "instagram_url": "https://www.instagram.com/blanksquid.tats/",
+  "facebook_usuario": "blanksquid.tats",
+  "facebook_url": "",
+  "tiktok_usuario": "blanksquid.tats",
+  "tiktok_url": "",
+  "ciudad": "Monterrey, N.L.",
+  "notas": "El número de WhatsApp vive SOLO en este archivo. Mientras esté vacío, los botones apuntan a # y muestran [PENDIENTE: número WhatsApp]. Nunca inventar un enlace wa.me ni un número. Instagram/Facebook/TikTok: handle documentado en el prompt y en plan_arranque.md. La URL de Instagram es la convencional; no se abrió el perfil en este turno. Facebook y TikTok quedan sin enlace hasta confirmar la URL exacta."
+}

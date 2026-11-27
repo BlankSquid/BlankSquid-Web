@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "fuente": "Categorías generales listadas en /workspace/knowledge/blank-squid/summary.md y en PROMPT_pagina_blanksquid.md §5. Sin productos concretos, marcas, SKU ni precios.",
+  "nota": "Este archivo es la fuente editable del adelanto del homescreen. No agregues un campo de precio. No copies datos de catalogo_productos.md. Las imágenes oficiales de cada categoría están pendientes (Skin).",
+  "categorias": [
+    {
+      "id": "cartuchos",
+      "nombre": "Cartuchos",
+      "descripcion": "Categoría general de cartuchos.",
+      "imagen": "",
+      "orden": 1,
+      "visible": true
+    },
+    {
+      "id": "agujas",
+      "nombre": "Agujas",
+      "descripcion": "Categoría general de agujas.",
+      "imagen": "",
+      "orden": 2,
+      "visible": true
+    },
+    {
+      "id": "maquinas",
+      "nombre": "Máquinas",
+      "descripcion": "Categoría general de máquinas.",
+      "imagen": "",
+      "orden": 3,
+      "visible": true
+    },
+    {
+      "id": "guantes",
+      "nombre": "Guantes",
+      "descripcion": "Categoría general de guantes.",
+      "imagen": "",
+      "orden": 4,
+      "visible": true
+    },
+    {
+      "id": "tintas",
+      "nombre": "Tintas",
+      "descripcion": "Categoría general de tintas.",
+      "imagen": "",
+      "orden": 5,
+      "visible": true
+    },
+    {
+      "id": "ink-caps",
+      "nombre": "Ink caps",
+      "descripcion": "Categoría general de ink caps.",
+      "imagen": "",
+      "orden": 6,
+      "visible": true
+    },
+    {
+      "id": "piel-sintetica",
+      "nombre": "Piel sintética",
+      "descripcion": "Categoría general de piel sintética.",
+      "imagen": "",
+      "orden": 7,
+      "visible": true
+    },
+    {
+      "id": "cubrebocas",
+      "nombre": "Cubrebocas",
+      "descripcion": "Categoría general de cubrebocas.",
+      "imagen": "",
+      "orden": 8,
+      "visible": true
+    },
+    {
+      "id": "vendas",
+      "nombre": "Vendas",
+      "descripcion": "Categoría general de vendas.",
+      "imagen": "",
+      "orden": 9,
+      "visible": true
+    },
+    {
+      "id": "alcohol",
+      "nombre": "Alcohol",
+      "descripcion": "Categoría general de alcohol.",
+      "imagen": "",
+      "orden": 10,
+      "visible": true
+    },
+    {
+      "id": "mesas",
+      "nombre": "Mesas",
+      "descripcion": "Categoría general de mesas.",
+      "imagen": "",
+      "orden": 11,
+      "visible": true
+    },
+    {
+      "id": "pedales",
+      "nombre": "Pedales",
+      "descripcion": "Categoría general de pedales.",
+      "imagen": "",
+      "orden": 12,
+      "visible": true
+    }
+  ]
+}
