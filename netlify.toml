@@ -1,0 +1,18 @@
+# Sitio estático, sin paso de build.
+# publish apunta a la raíz del repo; scripts/preview.sh sube solo los archivos
+# del sitio (no README, .git, capturas ni scripts) a un directorio temporal.
+# PROHIBIDO: netlify deploy --prod, comprar dominio, ligar GitHub a main,
+# o crear el sitio sin el sí explícito de Diego.
+
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    X-Robots-Tag = "noindex, nofollow"
