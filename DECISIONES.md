@@ -184,7 +184,7 @@ Auditorías que no llegan a 100:
   - Los 12 SVG de Skin viven en `img/iconos/<id>.svg` e van inline, `aria-hidden="true"` y `focusable="false"`. `data/catalogo.json` v3 suma el campo `icono`; el generador sigue rechazando precio/SKU. Nombres y descripciones, sin cambio.
   - El lila #B07CFF se queda en el lema, handles y foco sobre negro. El logo y Blank no se recolorearon.
 - **Paleta:** sigue siendo propuesta hasta que Diego la confirme él mismo (Skin lo dejó [PENDIENTE]; lo mismo los 12 íconos, que no estaban en el kit).
-- **Sin deploy:** no se corrió `preview.sh` ni ningún `netlify deploy`. El borrador en https://borrador--blanksquid.netlify.app sigue siendo la versión anterior hasta un sí aparte de Diego.
+- **Deploy del borrador (después, mismo día):** con el sí de Diego reenviado por Mate («subas ya el ajuste… al borrador»), se corrió `./scripts/preview.sh --alias=borrador` (sin `--prod`). Ver la entrada siguiente.
 
 ## 2026-11-27 · Lighthouse (local, después del ajuste v2)
 
@@ -198,3 +198,28 @@ Lighthouse 13.6.0, chrome-headless-shell 158.0.8127.36, contra `python3 -m http.
 Móvil: LCP 0.9 s, FCP 0.9 s, TBT 0 ms, CLS 0, SI 0.9 s. Escritorio: LCP 0.2 s, FCP 0.2 s, TBT 0 ms, CLS 0.001, SI 0.2 s.
 
 El SEO 66 es por `is-crawlable` (0, `noindex`), intencional. Lo demás que no llega a 100 es de entorno local o informativo (`unminified-css`, caché de `localhost`, `image-delivery-insight`, `render-blocking-insight`, `network-dependency-tree-insight`). Sin desbordes horizontales a 360, 390, 768, 1280 y 1440 px (`scrollWidth` = ancho). Capturas de página completa: `capturas/2026-11-27_inicio_390.png` y `capturas/2026-11-27_inicio_1280.png`.
+
+## 2026-11-27 · Borrador actualizado con el ajuste v2 (sí de Diego vía Mate)
+
+- **Aprobación:** Diego, en el chat de Mate, pidió subir ya el ajuste de colores e íconos al alias `borrador`. Llegó **reenviada por Mate**.
+- **Comando:** `./scripts/preview.sh --alias=borrador` (27 nov 2026, 00:17 CST, America/Mexico_City). Sin `--prod`, sin dominio, sin DNS, sin cambio de plan ni de protección.
+- **Deploy:** `6b09208b8520177332ba8d64` · context `branch-deploy` · `published_at` null · https://borrador--blanksquid.netlify.app
+- **Verificación HTTP (00:18 CST):** la URL responde 200; el HTML coincide con el `index.html` local (SHA-1 `cff694533542e011511f50adb8c1ad97f8b68b12`). 12 placas con ícono, sin números 01–12, botones y token `#FFD400`, franja del hero con el tramo amarillo. Título «BlankSquid | Insumos para tatuar en Monterrey». Cabeceras (`X-Robots-Tag: noindex, nofollow`, etc.) en su sitio.
+- **Sin producción:** `published_deploy` sigue null; `https://blanksquid.netlify.app/` responde 404. Plan `nf_team_dev`, sin dominio propio. `sso_login` sigue en false.
+
+## 2026-11-27 · Lighthouse sobre el borrador (ajuste v2)
+
+Lighthouse 13.6.0, chrome-headless-shell 158.0.8127.36, contra https://borrador--blanksquid.netlify.app/ (27 nov 2026, ~00:18 CST).
+
+| Config | Perf | Accesibilidad | Buenas prácticas | SEO |
+| --- | --- | --- | --- | --- |
+| Móvil | 95 | 100 | 100 | 66 |
+| Escritorio | 100 | 100 | 100 | 66 |
+
+Móvil: LCP 0.9 s, FCP 0.9 s, TBT 250 ms, CLS 0, SI 1.2 s. Escritorio: LCP 0.3 s, FCP 0.3 s, TBT 0 ms, CLS 0.001, SI 0.3 s.
+
+Auditorías que no llegan a 100:
+
+- `is-crawlable` (0), móvil y escritorio: esperado por `noindex`; deja el SEO en 66.
+- Móvil: `total-blocking-time` 0.84 (250 ms) y `max-potential-fid` 0.68. El rendimiento queda en 95 (en local era 100; en el borrador anterior, 99).
+- Insights: `image-delivery-insight` 0.5, `network-dependency-tree-insight` 0, `render-blocking-insight` 0.5, en ambos.
