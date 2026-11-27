@@ -1,0 +1,345 @@
+/* Andamiaje del homescreen. No es el diseño final de Skin.
+   Paleta documentada en brandkit-revision-2026-11-16.md (placeholder):
+   Negro Tinta #111111, Blanco Papel #FFFFFF, Gris Niebla #D9D9D9, Gris Grafito #777777.
+   Acento por defecto del prompt (pendiente de confirmación de Diego): Morado Calamar #8B3DFF.
+   Tipografías del kit (Barlow Condensed, Montserrat) aún no se autoalojan: se usa la pila del sistema.
+   #777777 no se usa en texto chico (no llega a 4.5:1). #D9D9D9 solo en bordes. */
+
+:root {
+  --negro: #111111;
+  --blanco: #ffffff;
+  --niebla: #d9d9d9;
+  --acento: #8b3dff;
+  --espacio: clamp(1rem, 4vw, 2rem);
+  --ancho: 72rem;
+  --radio: 0.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--negro);
+  background: var(--blanco);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--negro);
+}
+
+a:focus-visible,
+.boton:focus-visible,
+.tarjeta a:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.saltar {
+  position: absolute;
+  left: 0.75rem;
+  top: -3.5rem;
+  z-index: 10;
+  padding: 0.5rem 0.75rem;
+  background: var(--negro);
+  color: var(--blanco);
+  text-decoration: none;
+}
+
+.saltar:focus {
+  top: 0.75rem;
+}
+
+.contenedor {
+  width: min(100% - 2 * var(--espacio), var(--ancho));
+  margin-inline: auto;
+}
+
+.sitio-header {
+  border-bottom: 1px solid var(--niebla);
+  background: var(--blanco);
+}
+
+.header-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding-block: 0.75rem;
+}
+
+.logo-hueco {
+  display: flex;
+  flex-direction: column;
+  min-width: 11.25rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.7rem;
+  border: 2px dashed var(--niebla);
+  text-decoration: none;
+  color: var(--negro);
+}
+
+.logo-marca {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+.logo-nota {
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hero {
+  padding: clamp(2rem, 6vw, 4.5rem) var(--espacio);
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+.aviso-borrador {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--negro);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.slogan {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.hero h1,
+.pagina-404 h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+.pendiente-texto,
+.seccion-intro,
+.aviso-whatsapp,
+.pie-nota,
+.logo-nota,
+.estado-carga,
+.tarjeta-nota {
+  color: var(--negro);
+}
+
+.hero-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0.75rem;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.1rem;
+  border: 2px solid var(--negro);
+  border-radius: var(--radio);
+  background: var(--negro);
+  color: var(--blanco);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  text-align: center;
+}
+
+.boton:hover {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: var(--blanco);
+}
+
+.boton-secundario {
+  background: var(--blanco);
+  color: var(--negro);
+}
+
+.boton-secundario:hover {
+  background: var(--negro);
+  color: var(--blanco);
+  border-color: var(--negro);
+}
+
+.boton-whatsapp[aria-disabled="true"],
+.boton-whatsapp.is-pendiente {
+  cursor: not-allowed;
+}
+
+.aviso-whatsapp {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.catalogo,
+.cotiza {
+  padding-block: clamp(2rem, 5vw, 3.5rem);
+}
+
+.catalogo {
+  border-block: 1px solid var(--niebla);
+  background: #fafafa;
+}
+
+.catalogo h2,
+.cotiza h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.grid-categorias {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  margin-top: 1.5rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--niebla);
+  border-radius: var(--radio);
+  background: var(--blanco);
+}
+
+.tarjeta-imagen,
+.tarjeta-hueco {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--niebla);
+  border-radius: calc(var(--radio) - 2px);
+}
+
+.tarjeta-hueco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  text-align: center;
+  padding: 0.5rem;
+}
+
+.tarjeta h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.tarjeta p {
+  margin: 0;
+}
+
+.tarjeta .boton {
+  margin-top: auto;
+  align-self: stretch;
+}
+
+.estado-error {
+  padding: 1rem;
+  border: 1px solid var(--negro);
+}
+
+.cotiza {
+  text-align: left;
+}
+
+.sitio-footer {
+  padding-block: 2rem;
+  border-top: 1px solid var(--niebla);
+  font-size: 0.9375rem;
+}
+
+.redes {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.redes a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.pagina-404 {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding: 3rem var(--espacio);
+}
+
+@media (min-width: 40rem) {
+  .grid-categorias {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid-categorias {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

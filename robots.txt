@@ -1,0 +1,3 @@
+# Borrador: no indexar hasta que Diego apruebe publicar el sitio oficial.
+User-agent: *
+Disallow: /

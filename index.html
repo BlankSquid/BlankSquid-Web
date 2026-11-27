@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlankSquid — borrador del inicio (no oficial)</title>
+  <meta name="description" content="Borrador local del inicio de BlankSquid, distribuidora de insumos para tatuaje en Monterrey. No es el sitio oficial ni el diseño final.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="BlankSquid — borrador del inicio (no oficial)">
+  <meta property="og:description" content="Borrador local del inicio de BlankSquid, distribuidora de insumos para tatuaje en Monterrey. No es el sitio oficial ni el diseño final.">
+  <meta property="og:locale" content="es_MX">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="sitio-header">
+    <div class="contenedor header-fila">
+      <a class="logo-hueco" href="#inicio" aria-label="BlankSquid, ir al inicio">
+        <span class="logo-marca">BlankSquid</span>
+        <span class="logo-nota">[PENDIENTE: archivo oficial del Brand Kit]</span>
+      </a>
+      <nav class="nav" aria-label="Secciones de esta página">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#cotiza">Cotiza</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section id="inicio" class="hero" aria-labelledby="titulo-principal">
+      <p class="aviso-borrador">Borrador local — no es el diseño final ni el sitio oficial</p>
+      <p class="slogan">The Artists' Toy Shop</p>
+      <h1 id="titulo-principal">BlankSquid</h1>
+      <p class="lead">Distribuidora de insumos para tatuaje en Monterrey.</p>
+      <p class="pendiente-texto">[PENDIENTE: textos del inicio — Echo]. Esta página es un andamiaje, no el diseño de Skin.</p>
+      <p class="hero-acciones">
+        <a class="boton boton-whatsapp js-whatsapp" href="#" aria-describedby="aviso-whatsapp">Cotiza por WhatsApp</a>
+        <a class="boton boton-secundario" href="https://www.instagram.com/blanksquid.tats/" rel="me noopener" target="_blank">Instagram @blanksquid.tats</a>
+      </p>
+      <p id="aviso-whatsapp" class="aviso-whatsapp">[PENDIENTE: número WhatsApp]</p>
+    </section>
+
+    <section id="catalogo" class="catalogo" aria-labelledby="titulo-catalogo">
+      <div class="contenedor">
+        <h2 id="titulo-catalogo">Categorías</h2>
+        <p class="seccion-intro">Adelanto solo con categorías generales, sin productos concretos, marcas ni precios. [PENDIENTE: lista de 15–20 desechables cuando Sumi y Diego la elijan.]</p>
+        <div id="grid-categorias" class="grid-categorias">
+          <p class="estado-carga">Cargando categorías…</p>
+        </div>
+        <noscript>
+          <p>Para ver las categorías hace falta JavaScript, o ábreas en <a href="data/catalogo.json">data/catalogo.json</a>.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section id="cotiza" class="cotiza" aria-labelledby="titulo-cotiza">
+      <div class="contenedor">
+        <h2 id="titulo-cotiza">Cotiza</h2>
+        <p>La venta se cierra por cotización, no con precios en la web.</p>
+        <a class="boton boton-whatsapp js-whatsapp" href="#" aria-describedby="aviso-whatsapp">Cotiza por WhatsApp</a>
+        <p class="aviso-whatsapp">[PENDIENTE: número WhatsApp]</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sitio-footer">
+    <div class="contenedor">
+      <p>BlankSquid · Monterrey, N.L.</p>
+      <ul class="redes">
+        <li><a href="https://www.instagram.com/blanksquid.tats/" rel="me noopener" target="_blank">Instagram @blanksquid.tats</a></li>
+        <li>Facebook @blanksquid.tats [PENDIENTE: confirmar URL]</li>
+        <li>TikTok @blanksquid.tats [PENDIENTE: confirmar URL]</li>
+      </ul>
+      <p class="pie-nota">[PENDIENTE: dirección, horarios, razón social y teléfono — no hay fuente.] Fuera de alcance, siguiente fase: catálogo completo, ficha de producto, contacto, aviso de privacidad, blog, tienda, dominio propio, publicar como producción y conectar HubSpot CRM.</p>
+    </div>
+  </footer>
+
+  <!--
+    [PENDIENTE: HubSpot — no conectado; no cargar script hasta OK de Diego]
+    Fuera de alcance en esta fase. No crear cuenta, no instalar el script de tracking
+    y no conectar el CRM. Cuando Diego lo apruebe, este contenedor es el hueco previsto.
+  -->
+  <div id="hubspot-placeholder" hidden data-estado="no-conectado"></div>
+
+  <script src="js/catalogo.js" defer></script>
+</body>
+</html>
