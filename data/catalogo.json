@@ -1,103 +1,19 @@
 {
-  "version": 1,
-  "fuente": "Categorías generales listadas en /workspace/knowledge/blank-squid/summary.md y en PROMPT_pagina_blanksquid.md §5. Sin productos concretos, marcas, SKU ni precios.",
-  "nota": "Este archivo es la fuente editable del adelanto del homescreen. No agregues un campo de precio. No copies datos de catalogo_productos.md. Las imágenes oficiales de cada categoría están pendientes (Skin).",
+  "version": 2,
+  "fuente": "Categorías y textos cortos aprobados por Echo (/workspace/knowledge/marketing/web/2026-11-26_homescreen_blanksquid.md §2.4). Lista de summary.md y del prompt de la página. Sin productos concretos, marcas, SKU ni precios.",
+  "nota": "Fuente editable del adelanto de catálogo. NO agregues un campo de precio ni copies datos de catalogo_productos.md. 'imagen' está reservado y sin uso (no hay fotos reales). Después de editar, corre: python3 scripts/generar_catalogo.py",
   "categorias": [
-    {
-      "id": "cartuchos",
-      "nombre": "Cartuchos",
-      "descripcion": "Categoría general de cartuchos.",
-      "imagen": "",
-      "orden": 1,
-      "visible": true
-    },
-    {
-      "id": "agujas",
-      "nombre": "Agujas",
-      "descripcion": "Categoría general de agujas.",
-      "imagen": "",
-      "orden": 2,
-      "visible": true
-    },
-    {
-      "id": "maquinas",
-      "nombre": "Máquinas",
-      "descripcion": "Categoría general de máquinas.",
-      "imagen": "",
-      "orden": 3,
-      "visible": true
-    },
-    {
-      "id": "guantes",
-      "nombre": "Guantes",
-      "descripcion": "Categoría general de guantes.",
-      "imagen": "",
-      "orden": 4,
-      "visible": true
-    },
-    {
-      "id": "tintas",
-      "nombre": "Tintas",
-      "descripcion": "Categoría general de tintas.",
-      "imagen": "",
-      "orden": 5,
-      "visible": true
-    },
-    {
-      "id": "ink-caps",
-      "nombre": "Ink caps",
-      "descripcion": "Categoría general de ink caps.",
-      "imagen": "",
-      "orden": 6,
-      "visible": true
-    },
-    {
-      "id": "piel-sintetica",
-      "nombre": "Piel sintética",
-      "descripcion": "Categoría general de piel sintética.",
-      "imagen": "",
-      "orden": 7,
-      "visible": true
-    },
-    {
-      "id": "cubrebocas",
-      "nombre": "Cubrebocas",
-      "descripcion": "Categoría general de cubrebocas.",
-      "imagen": "",
-      "orden": 8,
-      "visible": true
-    },
-    {
-      "id": "vendas",
-      "nombre": "Vendas",
-      "descripcion": "Categoría general de vendas.",
-      "imagen": "",
-      "orden": 9,
-      "visible": true
-    },
-    {
-      "id": "alcohol",
-      "nombre": "Alcohol",
-      "descripcion": "Categoría general de alcohol.",
-      "imagen": "",
-      "orden": 10,
-      "visible": true
-    },
-    {
-      "id": "mesas",
-      "nombre": "Mesas",
-      "descripcion": "Categoría general de mesas.",
-      "imagen": "",
-      "orden": 11,
-      "visible": true
-    },
-    {
-      "id": "pedales",
-      "nombre": "Pedales",
-      "descripcion": "Categoría general de pedales.",
-      "imagen": "",
-      "orden": 12,
-      "visible": true
-    }
+    { "id": "cartuchos",      "nombre": "Cartuchos",      "descripcion": "Los de cada sesión.",          "imagen": "", "orden": 1,  "visible": true },
+    { "id": "agujas",         "nombre": "Agujas",         "descripcion": "Para el setup que ya usas.",   "imagen": "", "orden": 2,  "visible": true },
+    { "id": "maquinas",       "nombre": "Máquinas",       "descripcion": "Cotiza la que te late.",       "imagen": "", "orden": 3,  "visible": true },
+    { "id": "guantes",        "nombre": "Guantes",        "descripcion": "Para tu estación.",            "imagen": "", "orden": 4,  "visible": true },
+    { "id": "tintas",         "nombre": "Tintas",         "descripcion": "Para tu paleta.",              "imagen": "", "orden": 5,  "visible": true },
+    { "id": "ink-caps",       "nombre": "Ink caps",       "descripcion": "Los vasitos de la estación.",  "imagen": "", "orden": 6,  "visible": true },
+    { "id": "piel-sintetica", "nombre": "Piel sintética", "descripcion": "Para practicar.",              "imagen": "", "orden": 7,  "visible": true },
+    { "id": "cubrebocas",     "nombre": "Cubrebocas",     "descripcion": "Para tu mesa.",                "imagen": "", "orden": 8,  "visible": true },
+    { "id": "vendas",         "nombre": "Vendas",         "descripcion": "Para cerrar la sesión.",       "imagen": "", "orden": 9,  "visible": true },
+    { "id": "alcohol",        "nombre": "Alcohol",        "descripcion": "Básico de estación.",          "imagen": "", "orden": 10, "visible": true },
+    { "id": "mesas",          "nombre": "Mesas",          "descripcion": "Para armar tu espacio.",       "imagen": "", "orden": 11, "visible": true },
+    { "id": "pedales",        "nombre": "Pedales",        "descripcion": "El pulso de tu máquina.",      "imagen": "", "orden": 12, "visible": true }
   ]
 }
