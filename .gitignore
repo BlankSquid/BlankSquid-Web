@@ -1,0 +1,6 @@
+.env
+.DS_Store
+*.log
+.netlify/
+.netlify-publish/
+node_modules/
