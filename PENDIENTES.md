@@ -1,35 +1,39 @@
 # Pendientes — BlankSquid web
 
-## Bloquean un preview o la página final
+Ninguno de estos marcadores se muestra en el sitio: viven solo aquí (y en comentarios del código).
 
-| Marcador | Dueño | Notas |
+## Esperan el sí de Diego (vía Mate)
+
+| Pendiente | Dueño | Notas |
 | --- | --- | --- |
-| [PENDIENTE: número WhatsApp] | Diego, vía Mate | Hoy los botones apuntan a `#`. El sitio no se publica a producción sin el número real; un borrador sí podría, con el sí de Diego. |
-| [PENDIENTE: textos del inicio — Echo] | Echo, luego QA de Mate | Hero, SEO final y alts cuando existan imágenes. |
-| [PENDIENTE: diseño del inicio — Skin] | Skin, luego QA de Mate | Dexter programa la página final solo después del OK de Mate. |
-| [PENDIENTE: archivo oficial del Brand Kit] | Skin / Diego | PDF, ZIP y PNG están en la biblioteca de ChatGPT, no en el box. `/workspace/knowledge/skin/marca/` no existe. No redibujar el logo. |
-| [PENDIENTE: Diego confirma el acento] | Diego, vía Mate | Valor por defecto del prompt: Morado Calamar #8B3DFF. |
-| [PENDIENTE: confirmar URL exacta de Instagram, Facebook y TikTok] | Dexter, cuando se puedan abrir los perfiles | Handle documentado: @blanksquid.tats. Instagram usa la URL convencional, no verificada en este turno. Facebook y TikTok van sin enlace. |
-| Crear el sitio en Netlify (`init` / `sites:create` / `link`) | Diego (sí explícito) | Costo $0 MXN, plan Free, equipo BlankSquid.co si sigue vigente. Cómo se borra: panel de Netlify → Site configuration → Delete site. |
-| Subir la primera vista previa | Diego (sí explícito) | Comando: `./scripts/preview.sh` (ver README). 0 créditos. Sin `--prod` y sin dominio. |
+| Crear/ligar el sitio en Netlify (`init` / `sites:create` / `link`) | Diego (sí explícito) | $0 MXN, plan Free, equipo BlankSquid.co. Se borra desde el panel de Netlify → Site configuration → Delete site. |
+| Subir la primera vista previa | Diego (sí explícito) | `./scripts/preview.sh` (borrador, 0 créditos, sin `--prod`, sin dominio). |
+| Publicar como producción, quitar `noindex` / `Disallow` | Diego, un sí aparte cada vez | Hoy el sitio es borrador no indexable. |
+| [PENDIENTE: confirmar el acento #8B3DFF / #B07CFF] | Diego | En uso «por ahora». |
+| [PENDIENTE: OK para usar las poses de Blank v2 de Skin en la web] | Diego | No son del kit oficial. Si no, se quitan las 2 imágenes (`img/ilustraciones/`) y las secciones «Qué es» y «Redes» quedan solo con texto, o con la mascota oficial en negro sobre blanco. |
 
-## Contenido y datos
+## Datos que faltan
 
-| Marcador | Dueño | Notas |
+| Pendiente | Dueño | Notas |
 | --- | --- | --- |
-| [PENDIENTE: lista de 15–20 desechables cuando Sumi y Diego la elijan] | Sumi + Diego | El adelanto de ahora solo trae categorías generales. |
-| [PENDIENTE: dirección, horarios, razón social y teléfono — no hay fuente] | Diego, vía Mate | El pie solo dice «Monterrey, N.L.» y las redes. |
-| [PENDIENTE: correo de contacto público del negocio] | Diego, vía Mate | Lista de `docs/dexter.md` §13. |
-| [PENDIENTE: zona de entrega] | Diego, vía Mate | Idem. |
-| [PENDIENTE: propuesta de valor en una frase y texto de «Nosotros»] | Echo / Mate | «Nosotros» es siguiente fase como página; la frase sí va en el inicio cuando Echo la escriba. |
-| [PENDIENTE: Barlow Condensed y Montserrat autoalojadas] | Dexter, cuando Skin entregue la licencia y los archivos | Hoy: pila del sistema, sin Google Fonts. |
-| [PENDIENTE: imágenes de categorías, favicon e imagen Open Graph] | Skin | Las tarjetas muestran un hueco. |
-| [PROPUESTA: original y sellado de fábrica] | Diego | Frase de `docs/dexter.md`; **no** aparece como copia publicada. |
+| [PENDIENTE: número de WhatsApp] | Diego | Hoy todos los CTA van al DM de Instagram (`https://ig.me/m/blanksquid.tats`). Cuando haya número: ver README (4 `href` + etiquetas, con copy de Echo). |
+| [PENDIENTE: verificar los enlaces de Facebook y TikTok] | Echo / Mate / Dexter | **No verificados.** `https://www.facebook.com/BlankSquid.tats` (Mate; Echo/Skin tenían `blanksquid.tats`) y `https://www.tiktok.com/@blanksquid.tats` son las formas convencionales; Echo no pudo abrir los perfiles vivos (13–26 nov). |
+| [PENDIENTE: verificar el DM `https://ig.me/m/blanksquid.tats`] | Echo / Diego | Formato estándar de Instagram, no probado en una sesión logueada. Instagram `instagram.com/blanksquid.tats` tiene handle confirmado (17-nov). |
+| [PENDIENTE: og:url y og:image absoluta] | Dexter (tras el preview) | `og:image` es relativo (`og-image.png`) y no hay `og:url`. Los scrapers de redes necesitan URL absoluta: se ajusta con la URL del preview o del dominio. |
+| [PENDIENTE: dirección, horarios, razón social, teléfono, correo, zona de entrega] | Diego | No hay fuente; el pie solo dice «Monterrey, N.L.» (Echo §2.7). |
+| [PENDIENTE: lista de 15–20 desechables] | Sumi + Diego | El adelanto solo trae las 12 categorías generales. |
+| [PENDIENTE: fotos de categorías y de producto] | Skin / Diego | No hay fotos reales; las tarjetas van sin imagen (diseño de Skin). `imagen` en `data/catalogo.json` está reservado y sin uso. |
+| [PENDIENTE: dominio propio] | Diego | Fuera de alcance, siguiente fase. |
+| [PROPUESTA: original y sellado de fábrica] | Diego | Frase propuesta en `docs/dexter.md`; el copy aprobado de Echo **no** la incluye ni dice que Diego la aprobara. **No aparece en el sitio.** |
+
+## Calidad
+
+| Pendiente | Dueño | Notas |
+| --- | --- | --- |
+| Mate: QA de la implementación con las capturas | Mate | `capturas/2026-11-26_inicio_390.png` y `_1280.png`. |
+| Lighthouse real sobre la URL del preview | Dexter | Los números de DECISIONES son de `localhost`; repetir cuando haya preview. |
+| Prueba en celular real | Diego / Mate | Solo se probó con Chrome headless. |
 
 ## Fuera de alcance (siguiente fase)
 
-- Catálogo completo como página propia, ficha de producto, contacto, aviso de privacidad, blog, tienda.
-- Dominio propio o decidir el subdominio `*.netlify.app`.
-- Publicar como producción (`--prod`) y quitar `noindex`.
-- Conectar HubSpot CRM (el hueco `#hubspot-placeholder` ya está, inerte).
-- Formulario y cookies/analítica de terceros (no van en la v1).
+Catálogo completo como página propia, ficha de producto, contacto, aviso de privacidad, blog, tienda, dominio propio, publicar como producción, conectar HubSpot CRM (contenedor `#hubspot-placeholder` ya listo; sin script), formulario y analítica.

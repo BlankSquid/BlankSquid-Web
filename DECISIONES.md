@@ -7,13 +7,13 @@
 - **Decisión:** B. Hay un apuntador en `/workspace/knowledge/dexter/web-inicio-2026-11/README.md`.
 - **Quién:** Dexter, siguiendo el encargo de Mate para la base local.
 
-## 2026-11-26 · Solo andamiaje, no la página final
+## 2026-11-26 · (reemplazada, ver «Inicio final») Solo andamiaje, no la página final
 
 - **Contexto:** El prompt dice que Dexter programa el inicio cuando Mate apruebe el diseño de Skin (orden Echo → Skin → Dexter). Mate pidió dejar lista la base estática y el flujo de preview, y programar la página final después de ese OK.
 - **Decisión:** Homescreen placeholder, neutro, con datos reales de las fuentes y huecos `[PENDIENTE]`. No se copia un diseño inventado ni se da por terminada la programación del inicio.
 - **Quién:** Dexter, siguiendo a Mate.
 
-## 2026-11-26 · CTA de WhatsApp con marcador, no Instagram como botón principal
+## 2026-11-26 · (reemplazada, ver «CTA «Cotiza por DM»») CTA de WhatsApp con marcador, no Instagram como botón principal
 
 - **Contexto:** El supuesto por defecto del prompt (§5) apunta el CTA al DM de Instagram hasta que haya número de WhatsApp. `docs/dexter.md` §7.1 pide botones «Cotiza por WhatsApp» que, sin número, apuntan a `#` y muestran el marcador. Mate pidió esos botones con `[PENDIENTE: número WhatsApp]`.
 - **Decisión:** CTA principal = «Cotiza por WhatsApp» con marcador y `href="#"`. Instagram @blanksquid.tats queda como enlace secundario. El número vive solo en `data/contacto.json`.
@@ -25,13 +25,13 @@
 - **Decisión:** Las 12 categorías del prompt, sin film ni papel transfer, sin productos, marcas, SKU ni precios. Sin el campo `precio`.
 - **Quién:** Dexter.
 
-## 2026-11-26 · Sin fuentes de Google ni assets oficiosos como logo
+## 2026-11-26 · (reemplazada, ver «Fuentes autoalojadas y logos oficiales») Sin fuentes de Google ni assets oficiosos como logo
 
 - **Contexto:** El kit pide Barlow Condensed y Montserrat. No están autoalojadas. Cargar Google Fonts sería una petición a terceros (el encargo pide no usar cookies de terceros). Los logos oficiales no están en el box. Los iconos de atajo de Skin son propuestas, no el logo oficial.
 - **Decisión:** Pila de fuentes del sistema. Hueco de logo con el nombre y un `[PENDIENTE]`. No se redibuja ni se recolorea el logo. No se usan los iconos de atajo como si fueran el kit.
 - **Quién:** Dexter.
 
-## 2026-11-26 · Paleta documentada solo como base del placeholder
+## 2026-11-26 · (reemplazada, ver «Paleta») Paleta documentada solo como base del placeholder
 
 - **Contexto:** El prompt asume Morado Calamar #8B3DFF, pendiente de que Diego lo confirme. Skin aún no entrega el diseño.
 - **Decisión:** Se usan #111111, #FFFFFF y #D9D9D9, y el acento #8B3DFF para hover y foco. No es la identidad final. `#777777` no se usa en texto chico (contraste insuficiente, kit 16-nov-2026).
@@ -54,3 +54,68 @@
 - **Contexto:** Crear el sitio y subir una vista previa necesitan el sí explícito de Diego (`docs/dexter.md` §10.1). Mate pidió el flujo, no la subida.
 - **Decisión:** No se corrió `netlify init`, `sites:create`, `link` ni `deploy`. Solo se consultó `netlify status` en modo lectura.
 - **Quién:** Dexter.
+
+---
+
+# Inicio final (Mate aprobó el diseño de Skin)
+
+## 2026-11-26 · Inicio final a partir del mockup aprobado
+
+- **Contexto:** Mate aprobó el diseño de Skin y los textos de Echo y pidió programar el inicio final en esta carpeta, sin tocar Netlify.
+- **Decisión:** `index.html` y `css/estilos.css` parten de `mockup/index.html` y `mockup/styles.css` de Skin. Textos de Echo verbatim; mismo orden de secciones, tokens, breakpoints (768 y 1120 px) y estados. Cambios mínimos y solo técnicos: rutas, WOFF2, WebP, categorías desde JSON, favicon/OG, `rel` en enlaces externos.
+- **Quién:** Dexter, con la aprobación de Mate (no equivale al sí de Diego para publicar).
+
+## 2026-11-26 · Logos: secundario en el header, principal en el pie
+
+- **Contexto:** Echo (§2.1) pedía el logo principal en el encabezado; el principal tiene mínimo digital de 300 px y no cabe en un header. Skin eligió el secundario (180 px, el mínimo del kit) y Mate lo ratificó.
+- **Decisión:** `Logo_Secundario_Blanco.svg` en el header y `Logo_Principal_Blanco.svg` en el pie; Blank (`Blank_Mascota_Blanco.svg`) en el hero. SVG oficiales de `skin/marca/extraido/BlankSquid_Vectores_y_Tipografia_v01/` (idénticos byte a byte a los del mockup), colocados sin editar, recolorear ni estirar. Alt del header «Logo de BlankSquid» y alt largo de Echo en el pie.
+
+## 2026-11-26 · Fuentes autoalojadas (licencia revisada)
+
+- **Licencia:** Barlow Condensed y Montserrat están bajo SIL Open Font License 1.1 (textos `BarlowCondensed-OFL.txt` y `Montserrat-OFL.txt` del kit). La OFL permite usar, incrustar y redistribuir con una página web y convertir a otro formato (WOFF2) o recortar glifos (subset), siempre que se conserve el aviso de copyright y la licencia y que las fuentes no se vendan por sí solas. Los avisos de copyright de ambos archivos **no declaran «Reserved Font Name»**, así que el subset conserva el nombre de la familia. Las licencias están copiadas en `fonts/`. No es asesoría legal.
+- **Decisión:** WOFF2 con subset latino (U+0020–007E, U+00A0–00FF, comillas, rayas, puntos suspensivos y €): `barlow-condensed-700`, `montserrat-400` y `montserrat-600` (≈15, 23 y 23 KB). Hechos con fontTools desde los TTF del kit. Sin Google Fonts ni peticiones a terceros. `BlankSquid Display` no se usa (el kit dice que el lettering no se sustituye; está en revisión).
+
+## 2026-11-26 · Paleta
+
+- **Decisión:** #111111, #FFFFFF, #D9D9D9, #777777 (solo líneas, nunca texto) y el acento propuesto #8B3DFF (botones y texto grande) y #B07CFF (texto chico sobre negro), como pidió Mate «por ahora». Diego aún no confirma el acento.
+
+## 2026-11-26 · CTA «Cotiza por DM» → DM de Instagram (conflicto con la instrucción de WhatsApp)
+
+- **Contexto:** La instrucción de Mate/Diego para esta tarea hablaba de mantener un CTA con marcador de WhatsApp. El texto aprobado de Echo y el mockup de Skin dicen «Cotiza por DM» y apuntan a `https://ig.me/m/blanksquid.tats`; Echo (§2.7) prohíbe WhatsApp y marcadores visibles en el pie, y Mate pidió no mostrar el bloque [PENDIENTE] del pie.
+- **Decisión:** se sigue el copy aprobado: CTA al DM de Instagram; no hay botón de WhatsApp. Cuando haya número, ver el README (cambiar 4 `href` y las etiquetas). Hay que confirmar con Mate/Echo. El destino `ig.me/m/` no está verificado en una sesión logueada.
+
+## 2026-11-26 · Redes: URLs convencionales, sin verificar
+
+- Instagram `https://www.instagram.com/blanksquid.tats/` (handle confirmado por Echo el 17-nov). Facebook `https://www.facebook.com/BlankSquid.tats` y TikTok `https://www.tiktok.com/@blanksquid.tats`, **sin verificar** (Mate pidió usar estas formas). Se muestran como @blanksquid.tats. Facebook usa «BlankSquid.tats» (indicación de Mate); Echo y Skin tenían «blanksquid.tats». Hay que confirmar cuál es la URL real del perfil.
+
+## 2026-11-26 · Categorías generadas a HTML estático desde JSON
+
+- **Contexto:** el prompt pide que el adelanto salga de un JSON editable; un JS que lo pinte empeora SEO/LCP y deja una sección vacía sin JS.
+- **Decisión:** `scripts/generar_catalogo.py` escribe el bloque en `index.html` entre marcadores (HTML estático, sin JS en el navegador, sin build en Netlify; se corre a mano y se hace commit). Rechaza campos de precio/SKU. `preview.sh` corre `--check` antes de subir. Se eliminó `data/contacto.json` (ya no se usa): los enlaces están en `index.html`.
+
+## 2026-11-26 · Imágenes
+
+- Ilustraciones de Blank (poses v2, de Skin, **no** del kit oficial) convertidas a WebP de 800 px (≈43 y 35 KB), `loading="lazy"`. Hay que confirmar el OK de Diego para usarlas (nota de Skin); si no se aprueban, se quitan.
+- Sin fotos de categoría (no hay fotos reales y no se inventan). Favicons 32/180/512 px: el Blank oficial en blanco, sin editar, centrado sobre #111111.
+- `og-image.png` (1200×630, de Skin) con el alt de Echo. `og:image` queda relativo hasta tener URL del preview.
+
+## 2026-11-26 · Sigue en borrador y `noindex`
+
+- `noindex, nofollow` en el HTML, `X-Robots-Tag` y `Disallow: /`. Eso hace que Lighthouse marque «La página está bloqueada para indexación» y el SEO sea 66; es intencional. Con la meta quitada (copia en /tmp, igual que producción) el SEO es 100.
+
+## 2026-11-26 · Lighthouse (local)
+
+Lighthouse 13.6.0, chrome-headless-shell 158.0.8127.36, contra `python3 -m http.server` en 127.0.0.1.
+
+| Config | Perf | Accesibilidad | Buenas prácticas | SEO |
+| --- | --- | --- | --- | --- |
+| Móvil, sitio tal cual (con `noindex`) | 100 | 100 | 100 | 66 |
+| Escritorio, sitio tal cual (con `noindex`) | 100 | 100 | 100 | 66 |
+| Móvil, copia sin `noindex`/`Disallow` | 100 | 100 | 100 | 100 |
+| Escritorio, copia sin `noindex`/`Disallow` | 100 | 100 | 100 | 100 |
+
+LCP móvil 0.8 s, escritorio 0.2 s; TBT 0 ms; CLS ≈ 0. Medido en `localhost`: sin latencia de red ni de CDN, así que el rendimiento real en Netlify será menor. Lo único «no perfecto» son avisos informativos (CSS sin minificar, caché de `localhost`).
+
+## 2026-11-26 · Sigue sin tocar Netlify
+
+- No se ejecutó `netlify init`, `link`, `sites:create` ni `deploy`. El preview espera el sí de Diego, que pasará Mate.

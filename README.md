@@ -1,63 +1,70 @@
-# BlankSquid — base local del homescreen
+# BlankSquid — inicio (homescreen)
 
-Andamiaje del inicio (una sola página) de BlankSquid, la distribuidora de insumos para tatuaje de Diego en Monterrey. **No es el diseño final ni el sitio oficial.** La página definitiva se programa cuando Mate apruebe el diseño de Skin (orden: Echo → Skin → Dexter).
+Sitio estático de una sola página de BlankSquid, la distribuidora de insumos para tatuaje de Diego en Monterrey. HTML + CSS propio, un JS de ~20 líneas (menú móvil), sin build, mobile-first, sin precios, sin pagos, sin formulario, sin analítica y sin cookies ni scripts de terceros.
 
-Carpeta: `/workspace/projects/blanksquid-web/`
+- Diseño aprobado (Skin): `/workspace/knowledge/skin/entregas/web-inicio-2026-11/`
+- Textos aprobados (Echo): `/workspace/knowledge/marketing/web/2026-11-26_homescreen_blanksquid.md`
+- Logos y fuentes oficiales: `/workspace/knowledge/skin/marca/extraido/`
+- **Estado:** programado y probado en local. **No hay sitio de Netlify ni preview subido.** Nada está publicado.
 
-## Qué hay ahora
+## Estructura
 
-- `index.html`: placeholder del homescreen (hueco del logo, hero, grid de categorías desde datos, botones «Cotiza por WhatsApp»).
-- `data/catalogo.json`: categorías editables, **sin precios**.
-- `data/contacto.json`: único lugar del número de WhatsApp (hoy vacío).
-- Hueco inerte de HubSpot en `index.html` (`#hubspot-placeholder`). No se carga ningún script de HubSpot.
-- `scripts/preview.sh`: sube un **borrador** a Netlify, nunca `--prod`.
-
-## Cómo verlo en local
-
-Desde esta carpeta:
-
-```bash
-python3 -m http.server 8765
+```
+index.html            inicio (catálogo generado entre marcadores desde data/catalogo.json)
+404.html  robots.txt  og-image.png  favicon-32.png  apple-touch-icon.png  icon-512.png
+css/estilos.css       estilos (tokens, breakpoints 768 y 1120 px)
+js/menu.js            único JS: menú móvil
+data/catalogo.json    categorías editables, SIN precios
+fonts/                Barlow Condensed 700 y Montserrat 400/600 (WOFF2, subset latino) + licencias OFL
+img/logos/            SVG oficiales (secundario en header, principal en pie, Blank en hero)
+img/ilustraciones/    poses de Blank (WebP, de Skin)
+scripts/              preview.sh, generar_catalogo.py, captura.mjs
+capturas/             capturas de página completa a 390 y 1280 px
+netlify.toml          publish dir y encabezados
 ```
 
-Abre <http://127.0.0.1:8765/>. El grid se pinta con un JS mínimo a partir de `data/catalogo.json`; hay que servirlo por HTTP (no como `file://`).
+## Ver en local
 
-## Cómo editar categorías
+```bash
+cd /workspace/projects/blanksquid-web
+python3 -m http.server 8765      # http://127.0.0.1:8765/
+```
 
-1. Abre `data/catalogo.json`.
-2. Campos: `id`, `nombre`, `descripcion`, `imagen`, `orden`, `visible`.
-3. **No agregues precios, SKU, marcas concretas ni afirmaciones sanitarias.**
-4. Para ocultar una categoría, pon `"visible": false`.
-5. Recarga la página local.
+## Editar categorías
 
-## Cómo poner el número de WhatsApp (cuando Diego lo pase)
+1. Edita `data/catalogo.json` (campos `id`, `nombre`, `descripcion`, `imagen` [reservado, sin uso], `orden`, `visible`). **Sin precios, SKU, marcas ni afirmaciones sanitarias.**
+2. Corre `python3 scripts/generar_catalogo.py` (reescribe el bloque entre `<!-- catalogo:inicio -->` y `<!-- catalogo:fin -->` en `index.html`; rechaza campos de precio). `--check` verifica que no esté desfasado.
+3. Haz commit de `data/catalogo.json` e `index.html`.
 
-1. En `data/contacto.json`, deja `whatsapp` con el número en formato internacional, sin `+` ni espacios (México: `52` + 10 dígitos).
-2. Recarga. Los botones dejarán de mostrar `[PENDIENTE: número WhatsApp]` y usarán `https://wa.me/<número>?text=…`.
-3. Mientras el campo esté vacío, los botones apuntan a `#` y no inventan un `wa.me`.
+## Cambiar el destino de «Cotiza por DM» (cuando Diego pase el número de WhatsApp)
+
+Hoy todos los CTA de cotizar van a `https://ig.me/m/blanksquid.tats` (DM de Instagram), como dicen el texto de Echo y el diseño de Skin. El número de WhatsApp **no existe aún**. Cuando Diego lo pase:
+
+1. Reemplaza en `index.html` los 4 `href="https://ig.me/m/blanksquid.tats"` por `https://wa.me/52<10 dígitos>?text=<mensaje codificado>`.
+2. Cambia las etiquetas «Cotiza por DM» y los textos «por DM» con el copy que apruebe Echo (hoy el copy habla de DM).
+3. Nunca pongas un `wa.me` inventado.
 
 ## Preview en Netlify (solo con el sí de Diego)
 
-1. **Crear o ligar el sitio** (`netlify init`, `sites:create` o `link`) necesita el sí explícito de Diego. Costo: $0 MXN en el plan Free. No se ha hecho.
-2. Con el sitio ya ligado, el comando de la **primera vista previa** (borrador, 0 créditos, sin dominio de pago) es:
+Aún no se creó ni se ligó ningún sitio.
+
+1. **Crear/ligar el sitio** (`netlify init`, `sites:create` o `link`) necesita el sí explícito de Diego. Costo: $0 MXN en plan Free (equipo BlankSquid.co).
+2. Con el sitio ligado, la primera vista previa (borrador, 0 créditos, sin dominio):
 
 ```bash
 ./scripts/preview.sh
 ```
 
-Eso ejecuta `netlify deploy --dir=<carpeta temporal con el sitio>`, **sin** `--prod`. El script se niega a correr si le pasas `--prod`, `-p` o `--prod-if-unlocked`, o si todavía no hay un sitio ligado.
+   Verifica que el catálogo esté sincronizado, copia solo los archivos del sitio a `.netlify-publish/` y corre `netlify deploy --dir=.netlify-publish` **sin `--prod`**. El script rechaza `--prod`, `-p` y `--prod-if-unlocked`, y se detiene si no hay sitio ligado.
+3. Producción (`--prod`) está prohibida en este flujo y requiere un sí aparte de Diego cada vez. No ligues GitHub para auto-publicar en `main`.
 
-3. Publicar a producción (`netlify deploy --prod`) está prohibido en este flujo y necesita un sí aparte de Diego cada vez.
+## Verificación hecha (2026-11-26, en local)
 
-No conectes el repo a Netlify para auto-publicar en `main` (cada push gastaría 15 créditos de producción).
+- Lighthouse 13.6.0 contra `python3 -m http.server`, con chrome-headless-shell 158.0.8127.36 (ver DECISIONES para los números).
+- Sin desbordes horizontales a 360, 390, 768, 1280 y 1440 px; las 3 fuentes cargan desde `fonts/`.
+- Sin precios, sin formularios, sin scripts ni fuentes de terceros, sin secretos.
+- Capturas: `capturas/2026-11-26_inicio_390.png`, `capturas/2026-11-26_inicio_1280.png`. Se regeneran con `node scripts/captura.mjs http://127.0.0.1:8765/index.html <ancho> <salida.png>`.
 
 ## Fuera de alcance (siguiente fase)
 
-Catálogo completo como página propia, ficha de producto, contacto, aviso de privacidad, blog, tienda, dominio propio, publicar como producción y conectar HubSpot CRM.
-
-## Capturas
-
-En `capturas/`, tomadas en local el 2026-11-26 (America/Mexico_City):
-
-- `2026-11-26_inicio_390.png` (móvil, 390 px de ancho)
-- `2026-11-26_inicio_1280.png` (escritorio, 1280 px de ancho)
+Catálogo completo como página propia, ficha de producto, contacto, aviso de privacidad, blog, tienda, dominio propio, publicar como producción y conectar HubSpot CRM (el contenedor `#hubspot-placeholder` ya existe, vacío y oculto).
