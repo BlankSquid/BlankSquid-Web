@@ -10,6 +10,8 @@ Ninguno de estos marcadores se muestra en el sitio: viven solo aquí (y en comen
 
 ## Resuelto el 2026-11-26
 
+- Sitio `blanksquid` creado en BlankSquid.co y borrador en https://borrador--blanksquid.netlify.app (sin producción).
+
 - Sí de Diego (vía Mate) para crear el sitio y subir el borrador: ver DECISIONES.md.
 - Acento #8B3DFF / #B07CFF y poses de Blank de Skin: Diego dijo «Usen ambos».
 - CTA «Cotiza por DM» confirmado por Mate; Facebook en minúsculas.
@@ -21,7 +23,7 @@ Ninguno de estos marcadores se muestra en el sitio: viven solo aquí (y en comen
 | [PENDIENTE: número de WhatsApp] | Diego | Hoy todos los CTA van al DM de Instagram (`https://ig.me/m/blanksquid.tats`). Cuando haya número: ver README (4 `href` + etiquetas, con copy de Echo). |
 | [PENDIENTE: verificar los perfiles vivos de Facebook y TikTok] | Echo / Mate | Mate aprobó `https://www.facebook.com/blanksquid.tats` y `https://www.tiktok.com/@blanksquid.tats`, pero nadie ha abierto los perfiles vivos (Echo no pudo, 13–26 nov). |
 | [PENDIENTE: verificar el DM `https://ig.me/m/blanksquid.tats`] | Echo / Diego | Formato estándar de Instagram, no probado en una sesión logueada. Instagram `instagram.com/blanksquid.tats` tiene handle confirmado (17-nov). |
-| [PENDIENTE: og:url y og:image absoluta] | Dexter (tras el preview) | `og:image` es relativo (`og-image.png`) y no hay `og:url`. Los scrapers de redes necesitan URL absoluta: se ajusta con la URL del preview o del dominio. |
+| [PENDIENTE: og:url y og:image a la URL final] | Dexter | Hoy apuntan al alias del borrador `https://borrador--blanksquid.netlify.app`. Cambiar al publicar. |
 | [PENDIENTE: dirección, horarios, razón social, teléfono, correo, zona de entrega] | Diego | No hay fuente; el pie solo dice «Monterrey, N.L.» (Echo §2.7). |
 | [PENDIENTE: lista de 15–20 desechables] | Sumi + Diego | El adelanto solo trae las 12 categorías generales. |
 | [PENDIENTE: fotos de categorías y de producto] | Skin / Diego | No hay fotos reales; las tarjetas van sin imagen (diseño de Skin). `imagen` en `data/catalogo.json` está reservado y sin uso. |
@@ -33,7 +35,7 @@ Ninguno de estos marcadores se muestra en el sitio: viven solo aquí (y en comen
 | Pendiente | Dueño | Notas |
 | --- | --- | --- |
 | Mate: QA de la implementación con las capturas | Mate | `capturas/2026-11-26_inicio_390.png` y `_1280.png`. |
-| Lighthouse real sobre la URL del preview | Dexter | Los números de DECISIONES son de `localhost`; repetir cuando haya preview. |
+| Lighthouse sobre la URL del borrador | Diego decide | El borrador está protegido por login de Netlify (401). Para medirlo hay que hacerlo público (cambio de ajustes del sitio: «Visitor access / Deploy preview protection»), con sí de Diego, o medirlo ya en producción. |
 | Prueba en celular real | Diego / Mate | Solo se probó con Chrome headless. |
 
 ## Fuera de alcance (siguiente fase)

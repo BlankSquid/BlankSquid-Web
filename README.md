@@ -5,7 +5,7 @@ Sitio estático de una sola página de BlankSquid, la distribuidora de insumos p
 - Diseño aprobado (Skin): `/workspace/knowledge/skin/entregas/web-inicio-2026-11/`
 - Textos aprobados (Echo): `/workspace/knowledge/marketing/web/2026-11-26_homescreen_blanksquid.md`
 - Logos y fuentes oficiales: `/workspace/knowledge/skin/marca/extraido/`
-- **Estado:** programado y probado en local. **No hay sitio de Netlify ni preview subido.** Nada está publicado.
+- **Estado:** borrador en Netlify: https://borrador--blanksquid.netlify.app (sitio `blanksquid`, equipo BlankSquid.co). Protegido por login de Netlify. **No hay deploy de producción.**
 
 ## Estructura
 
@@ -46,7 +46,7 @@ Hoy todos los CTA de cotizar van a `https://ig.me/m/blanksquid.tats` (DM de Inst
 
 ## Preview en Netlify (solo con el sí de Diego)
 
-Aún no se creó ni se ligó ningún sitio.
+El sitio `blanksquid` (ID `e2215a0b-9193-41eb-8f8b-c5c03c7af798`) ya existe y esta carpeta está ligada (2026-11-26, con el sí de Diego vía Mate). Para nuevos borradores usa `./scripts/preview.sh --alias=borrador` (URL estable).
 
 1. **Crear/ligar el sitio** (`netlify init`, `sites:create` o `link`) necesita el sí explícito de Diego. Costo: $0 MXN en plan Free (equipo BlankSquid.co).
 2. Con el sitio ligado, la primera vista previa (borrador, 0 créditos, sin dominio):

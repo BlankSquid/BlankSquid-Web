@@ -136,3 +136,12 @@ LCP móvil 0.8 s, escritorio 0.2 s; TBT 0 ms; CLS ≈ 0. Medido en `localhost`: 
 - **CTA:** se queda «Cotiza por DM» hacia `https://ig.me/m/blanksquid.tats`. Sin WhatsApp por ahora.
 - **Redes:** Facebook `https://www.facebook.com/blanksquid.tats` (minúsculas, como Echo/Skin), TikTok `https://www.tiktok.com/@blanksquid.tats`; las tres se muestran como @blanksquid.tats.
 - **Color y poses:** Diego dijo «Usen ambos»: se quedan las poses de Blank de Skin y la mascota oficial; acento principal Morado Calamar #8B3DFF, secundario Lila #B07CFF (texto chico sobre negro).
+
+## 2026-11-26 · Sitio de Netlify creado y borradores subidos (con el sí de Diego vía Mate)
+
+- **Sitio:** `blanksquid` · ID `e2215a0b-9193-41eb-8f8b-c5c03c7af798` · equipo BlankSquid.co (`yaki-rest`, plan Free). Panel: https://app.netlify.com/projects/blanksquid . Esta carpeta quedó ligada (`.netlify/state.json`, fuera de Git).
+- **Borrador 1:** deploy `6b09185e4d128321bdef9cba` → https://6b09185e4d128321bdef9cba--blanksquid.netlify.app
+- **Borrador 2 (vigente):** deploy `6b09186cf64234fbd59de41b`, alias estable → https://borrador--blanksquid.netlify.app . Lleva `og:url`, `og:image` y `twitter:image` absolutos a ese alias.
+- **Sin producción:** `published_deploy` = null; `https://blanksquid.netlify.app/` responde 404. Sin dominio propio, sin DNS, sin variables, sin cambio de plan, sin GitHub.
+- **Protección de borradores:** Netlify responde 401 «Login Redirect» (edge-access) en las URL de borrador: solo se ven con sesión de Netlify de un miembro del equipo (Diego). No se cambió esa configuración (sería un cambio de ajustes del sitio, que necesita otro sí de Diego). Por eso no se pudo medir Lighthouse sobre la URL del borrador.
+- Siguientes borradores: `./scripts/preview.sh --alias=borrador` (misma URL estable).

@@ -1,9 +1,14 @@
 # Changelog
 
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
-Las versiones publicadas a producción (cuando existan) irán aquí; cada una equivale a 15 créditos en el plan Free. **No hay deploys a Netlify en ninguna entrada.**
+Las versiones publicadas a producción (cuando existan) irán aquí; cada una equivale a 15 créditos en el plan Free. **Hasta ahora solo hay borradores en Netlify; ningún deploy de producción.**
 
 ## [Unreleased]
+
+### Borradores (2026-11-26)
+
+- Sitio `blanksquid` en BlankSquid.co. Borradores `6b09185e4d128321bdef9cba` y `6b09186cf64234fbd59de41b` (alias `borrador`). 0 créditos de producción.
+- `og:url`, `og:image` y `twitter:image` absolutos al alias del borrador; Facebook en minúsculas.
 
 ### Added (inicio final, 2026-11-26)
 
