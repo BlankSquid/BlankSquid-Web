@@ -1,6 +1,6 @@
-/* BlankSquid · inicio · v1 programado por Dexter (2026-11-26) a partir del mockup aprobado de Skin
+/* BlankSquid · inicio · v2 (ajuste color + íconos, 2026-11-27) a partir del mockup v2 de Skin
    Mobile-first. Breakpoints: 768 px (tablet) y 1120 px (escritorio).
-   Paleta: kit A + acento PROPUESTO (#8B3DFF / #B07CFF), pendiente de confirmar por Diego. */
+   Paleta: kit A + acentos PROPUESTOS (#8B3DFF / #B07CFF / #FFD400 / #F5B800), pendientes de confirmar por Diego. */
 
 @font-face { font-family: "Barlow Condensed"; src: url("../fonts/barlow-condensed-700-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Montserrat"; src: url("../fonts/montserrat-400-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
@@ -11,8 +11,10 @@
   --blanco: #FFFFFF;  /* Blanco Papel */
   --niebla: #D9D9D9;  /* Gris Niebla */
   --grafito: #777777; /* Gris Grafito: solo líneas y detalles, nunca texto chico */
-  --morado: #8B3DFF;  /* Morado Calamar (propuesta): botones y texto grande */
-  --lila: #B07CFF;    /* Lila Bioluminiscente (propuesta): texto chico sobre negro */
+  --morado: #8B3DFF;  /* Morado Calamar (propuesta): identidad. Texto grande, bordes y franjas */
+  --lila: #B07CFF;    /* Lila Bioluminiscente (propuesta): énfasis y texto chico sobre negro */
+  --amarillo: #FFD400; /* Amarillo Flash (propuesta): botones principales, placas de íconos y tramo de la franja del hero. Nunca texto blanco encima ni amarillo como texto sobre blanco; sobre amarillo, texto #111111 */
+  --amarillo-profundo: #F5B800; /* Amarillo profundo (propuesta, apoyo): hover del botón principal */
 
   --f-head: "Barlow Condensed", "Arial Narrow", sans-serif;
   --f-body: "Montserrat", Arial, sans-serif;
@@ -67,8 +69,9 @@ a { color: inherit; }
 
 /* ---------- Botones ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; font-family: var(--f-body); font-weight: 600; font-size: 16px; line-height: 1; text-decoration: none; border: 2px solid transparent; border-radius: 4px; transition: background-color .15s, color .15s, border-color .15s; }
-.btn--primary { background: var(--morado); color: var(--blanco); border-color: var(--morado); }
-.btn--primary:hover { background: var(--lila); border-color: var(--lila); color: var(--negro); }
+.btn--primary { background: var(--amarillo); color: var(--negro); border-color: var(--amarillo); }
+.btn--primary:hover { background: var(--amarillo-profundo); border-color: var(--amarillo-profundo); color: var(--negro); }
+.btn--primary:focus-visible { outline: 3px solid var(--lila); outline-offset: 3px; color: var(--negro); }
 .btn--ghost { background: transparent; color: var(--blanco); border-color: var(--blanco); }
 .btn--ghost:hover { background: var(--blanco); color: var(--negro); }
 .btn--sm { min-height: 48px; padding: 0 20px; font-size: 15px; }
@@ -99,7 +102,9 @@ a { color: inherit; }
 }
 
 /* ---------- Hero ---------- */
-.hero { padding: 48px 0 64px; border-bottom: 8px solid var(--morado); overflow: hidden; }
+.hero { padding: 48px 0 64px; position: relative; overflow: hidden; }
+/* Franja morado + amarillo con corte diagonal (mockup v2 de Skin) */
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: linear-gradient(110deg, var(--morado) 0 76%, var(--negro) 76% 77.5%, var(--amarillo) 77.5% 100%); }
 .hero__grid { display: grid; gap: 40px; }
 .hero__art { display: flex; justify-content: center; }
 .hero__art img { width: 100%; max-width: 300px; }
@@ -124,18 +129,22 @@ a { color: inherit; }
   .split__art--sm img { max-width: 400px; }
 }
 
-/* Catálogo */
+/* Catálogo: placa amarilla con ícono + nombre; sin números (v2) */
 .cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 40px; }
-.cat { background: var(--blanco); color: var(--negro); padding: 16px; border-radius: 4px; }
-.cat__n { font-family: var(--f-head); font-weight: 700; font-size: 28px; line-height: 1; color: var(--morado); display: block; margin-bottom: 16px; }
-.cat__t { font-family: var(--f-head); font-weight: 700; text-transform: uppercase; font-size: 22px; line-height: 1.05; }
-.cat__d { font-size: 14px; line-height: 20px; margin-top: 6px; }
+.cat { background: var(--blanco); color: var(--negro); padding: 12px; border-radius: 4px; border-top: 4px solid var(--morado); }
+.cat__head { display: flex; align-items: center; gap: 8px; }
+.cat__icon { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: var(--amarillo); color: var(--negro); border-radius: 4px; }
+.cat__svg { width: 22px; height: 22px; display: block; }
+.cat__t { font-family: var(--f-head); font-weight: 700; text-transform: uppercase; font-size: 19px; line-height: 1.05; min-width: 0; }
+.cat__d { font-size: 14px; line-height: 20px; margin-top: 10px; }
 @media (min-width: 768px) {
   .cats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 48px; }
   .cat { padding: 24px; }
-  .cat__n { font-size: 36px; margin-bottom: 32px; }
+  .cat__head { gap: 12px; }
+  .cat__icon { width: 44px; height: 44px; }
+  .cat__svg { width: 30px; height: 30px; }
   .cat__t { font-size: 28px; }
-  .cat__d { font-size: 15px; line-height: 22px; margin-top: 8px; }
+  .cat__d { font-size: 15px; line-height: 22px; margin-top: 14px; }
 }
 @media (min-width: 1120px) { .cats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 

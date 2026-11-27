@@ -1,19 +1,19 @@
 {
-  "version": 2,
+  "version": 3,
   "fuente": "Categorías y textos cortos aprobados por Echo (/workspace/knowledge/marketing/web/2026-11-26_homescreen_blanksquid.md §2.4). Lista de summary.md y del prompt de la página. Sin productos concretos, marcas, SKU ni precios.",
-  "nota": "Fuente editable del adelanto de catálogo. NO agregues un campo de precio ni copies datos de catalogo_productos.md. 'imagen' está reservado y sin uso (no hay fotos reales). Después de editar, corre: python3 scripts/generar_catalogo.py",
+  "nota": "Fuente editable del adelanto de catálogo. NO agregues un campo de precio ni copies datos de catalogo_productos.md. 'imagen' está reservado y sin uso (no hay fotos reales). 'icono' es el nombre del SVG en img/iconos/ (id.svg). Después de editar, corre: python3 scripts/generar_catalogo.py",
   "categorias": [
-    { "id": "cartuchos",      "nombre": "Cartuchos",      "descripcion": "Los de cada sesión.",          "imagen": "", "orden": 1,  "visible": true },
-    { "id": "agujas",         "nombre": "Agujas",         "descripcion": "Para el setup que ya usas.",   "imagen": "", "orden": 2,  "visible": true },
-    { "id": "maquinas",       "nombre": "Máquinas",       "descripcion": "Cotiza la que te late.",       "imagen": "", "orden": 3,  "visible": true },
-    { "id": "guantes",        "nombre": "Guantes",        "descripcion": "Para tu estación.",            "imagen": "", "orden": 4,  "visible": true },
-    { "id": "tintas",         "nombre": "Tintas",         "descripcion": "Para tu paleta.",              "imagen": "", "orden": 5,  "visible": true },
-    { "id": "ink-caps",       "nombre": "Ink caps",       "descripcion": "Los vasitos de la estación.",  "imagen": "", "orden": 6,  "visible": true },
-    { "id": "piel-sintetica", "nombre": "Piel sintética", "descripcion": "Para practicar.",              "imagen": "", "orden": 7,  "visible": true },
-    { "id": "cubrebocas",     "nombre": "Cubrebocas",     "descripcion": "Para tu mesa.",                "imagen": "", "orden": 8,  "visible": true },
-    { "id": "vendas",         "nombre": "Vendas",         "descripcion": "Para cerrar la sesión.",       "imagen": "", "orden": 9,  "visible": true },
-    { "id": "alcohol",        "nombre": "Alcohol",        "descripcion": "Básico de estación.",          "imagen": "", "orden": 10, "visible": true },
-    { "id": "mesas",          "nombre": "Mesas",          "descripcion": "Para armar tu espacio.",       "imagen": "", "orden": 11, "visible": true },
-    { "id": "pedales",        "nombre": "Pedales",        "descripcion": "El pulso de tu máquina.",      "imagen": "", "orden": 12, "visible": true }
+    { "id": "cartuchos",     "nombre": "Cartuchos",     "descripcion": "Los de cada sesión.",         "imagen": "", "icono": "cartuchos.svg",     "orden": 1,  "visible": true },
+    { "id": "agujas",        "nombre": "Agujas",        "descripcion": "Para el setup que ya usas.",  "imagen": "", "icono": "agujas.svg",        "orden": 2,  "visible": true },
+    { "id": "maquinas",      "nombre": "Máquinas",      "descripcion": "Cotiza la que te late.",      "imagen": "", "icono": "maquinas.svg",      "orden": 3,  "visible": true },
+    { "id": "guantes",       "nombre": "Guantes",       "descripcion": "Para tu estación.",           "imagen": "", "icono": "guantes.svg",       "orden": 4,  "visible": true },
+    { "id": "tintas",        "nombre": "Tintas",        "descripcion": "Para tu paleta.",             "imagen": "", "icono": "tintas.svg",        "orden": 5,  "visible": true },
+    { "id": "ink-caps",      "nombre": "Ink caps",      "descripcion": "Los vasitos de la estación.", "imagen": "", "icono": "ink-caps.svg",      "orden": 6,  "visible": true },
+    { "id": "piel-sintetica", "nombre": "Piel sintética", "descripcion": "Para practicar.",             "imagen": "", "icono": "piel-sintetica.svg", "orden": 7,  "visible": true },
+    { "id": "cubrebocas",    "nombre": "Cubrebocas",    "descripcion": "Para tu mesa.",               "imagen": "", "icono": "cubrebocas.svg",    "orden": 8,  "visible": true },
+    { "id": "vendas",        "nombre": "Vendas",        "descripcion": "Para cerrar la sesión.",      "imagen": "", "icono": "vendas.svg",        "orden": 9,  "visible": true },
+    { "id": "alcohol",       "nombre": "Alcohol",       "descripcion": "Básico de estación.",         "imagen": "", "icono": "alcohol.svg",       "orden": 10, "visible": true },
+    { "id": "mesas",         "nombre": "Mesas",         "descripcion": "Para armar tu espacio.",      "imagen": "", "icono": "mesas.svg",         "orden": 11, "visible": true },
+    { "id": "pedales",       "nombre": "Pedales",       "descripcion": "El pulso de tu máquina.",     "imagen": "", "icono": "pedales.svg",       "orden": 12, "visible": true }
   ]
 }
