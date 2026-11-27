@@ -11,6 +11,8 @@ Ninguno de estos marcadores se muestra en el sitio: viven solo aquí (y en comen
 ## Resuelto el 2026-11-26
 
 - Sitio `blanksquid` creado en BlankSquid.co y borrador en https://borrador--blanksquid.netlify.app (sin producción).
+- Protección de visitante (SSO de equipo) quitada en el sitio `blanksquid` con sí de Diego (vía Mate). El borrador es público. Ver DECISIONES.md.
+- Lighthouse sobre https://borrador--blanksquid.netlify.app/: móvil 99/100/100/66, escritorio 100/100/100/66. SEO 66 por `noindex` (intencional).
 
 - Sí de Diego (vía Mate) para crear el sitio y subir el borrador: ver DECISIONES.md.
 - Acento #8B3DFF / #B07CFF y poses de Blank de Skin: Diego dijo «Usen ambos».
@@ -34,8 +36,7 @@ Ninguno de estos marcadores se muestra en el sitio: viven solo aquí (y en comen
 
 | Pendiente | Dueño | Notas |
 | --- | --- | --- |
-| Mate: QA de la implementación con las capturas | Mate | `capturas/2026-11-26_inicio_390.png` y `_1280.png`. |
-| Lighthouse sobre la URL del borrador | Diego decide | El borrador está protegido por login de Netlify (401). Para medirlo hay que hacerlo público (cambio de ajustes del sitio: «Visitor access / Deploy preview protection»), con sí de Diego, o medirlo ya en producción. |
+| Mate: QA de la implementación con las capturas | Mate | `capturas/2026-11-26_inicio_390.png` y `_1280.png`. El borrador ya es público: https://borrador--blanksquid.netlify.app |
 | Prueba en celular real | Diego / Mate | Solo se probó con Chrome headless. |
 
 ## Fuera de alcance (siguiente fase)

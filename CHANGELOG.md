@@ -9,6 +9,7 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 
 - Sitio `blanksquid` en BlankSquid.co. Borradores `6b09185e4d128321bdef9cba` y `6b09186cf64234fbd59de41b` (alias `borrador`). 0 créditos de producción.
 - `og:url`, `og:image` y `twitter:image` absolutos al alias del borrador; Facebook en minúsculas.
+- Protección de visitante (SSO de equipo, `sso_login`) desactivada en este sitio con sí de Diego («Sí, quita la protección del borrador», vía Mate). Los borradores son públicos. El ajuste del equipo no se tocó. Sigue sin producción. Lighthouse en el alias: móvil 99/100/100/66, escritorio 100/100/100/66 (SEO 66 por `noindex`).
 
 ### Added (inicio final, 2026-11-26)
 

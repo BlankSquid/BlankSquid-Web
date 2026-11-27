@@ -143,5 +143,33 @@ LCP móvil 0.8 s, escritorio 0.2 s; TBT 0 ms; CLS ≈ 0. Medido en `localhost`: 
 - **Borrador 1:** deploy `6b09185e4d128321bdef9cba` → https://6b09185e4d128321bdef9cba--blanksquid.netlify.app
 - **Borrador 2 (vigente):** deploy `6b09186cf64234fbd59de41b`, alias estable → https://borrador--blanksquid.netlify.app . Lleva `og:url`, `og:image` y `twitter:image` absolutos a ese alias.
 - **Sin producción:** `published_deploy` = null; `https://blanksquid.netlify.app/` responde 404. Sin dominio propio, sin DNS, sin variables, sin cambio de plan, sin GitHub.
-- **Protección de borradores:** Netlify responde 401 «Login Redirect» (edge-access) en las URL de borrador: solo se ven con sesión de Netlify de un miembro del equipo (Diego). No se cambió esa configuración (sería un cambio de ajustes del sitio, que necesita otro sí de Diego). Por eso no se pudo medir Lighthouse sobre la URL del borrador.
+- **Protección de borradores (al subir):** Netlify respondía 401 «Login Redirect» (edge-access). Esa configuración se quitó el mismo día con sí de Diego; ver la entrada siguiente.
 - Siguientes borradores: `./scripts/preview.sh --alias=borrador` (misma URL estable).
+
+## 2026-11-26 · Sí de Diego para quitar la protección de los borradores
+
+- **Aprobación:** Diego, en el chat de Mate, 2026-11-26, en sus palabras: «Sí, quita la protección del borrador». Llegó **reenviada por Mate**, no en el chat de Dexter.
+- **Alcance aprobado:** solo ese ajuste de protección para deploys que no son de producción, en el sitio `blanksquid`. No incluye `--prod`, dominio propio, DNS, cambio de plan, variables, ligar GitHub ni otros ajustes.
+- **Por qué `sso_login: false` (el ajuste más estrecho que deja los borradores públicos):** el sitio tenía `sso_login: true` y `sso_login_context: "all"` (login de equipo de Netlify en todos los deploys), heredado del equipo (`site_sso_login: true`, context `"all"`). Los contextos de la API son `"all"` y `"non_production"`; ninguno protege solo producción y deja los borradores públicos. Sin producción publicada, desactivar el SSO a nivel de este sitio es lo que abre los borradores y no toca el ajuste del equipo.
+- **Comando:** `netlify api updateSite --data '{"site_id":"e2215a0b-9193-41eb-8f8b-c5c03c7af798","body":{"sso_login":false}}'` (26 nov 2026, 23:46 CST, America/Mexico_City; `updated_at` 2026-11-27T05:46:21.821Z).
+- **Qué cambió en `getSite`:** `sso_login` true → false; `account_sso_login` true → false (valor efectivo de este sitio, no un cambio de equipo); `feature_flags` `{}` → `null` (serialización). `sso_login_context` sigue en `"all"` (ya no aplica). Plan `nf_team_dev`, sin dominio propio.
+- **Qué no se tocó:** el ajuste del equipo BlankSquid.co sigue `site_sso_login: true` (`updated_at` del equipo 2026-10-16T07:50:20.688Z). El sitio `unique-lily-83fc40` del mismo equipo sigue con SSO activo. `published_deploy` sigue null. Sin `--prod`, sin DNS, sin cambio de plan.
+- **Verificación HTTP (26 nov 2026, 23:47 CST):** https://borrador--blanksquid.netlify.app/ responde 200, título «BlankSquid | Insumos para tatuar en Monterrey». Cabeceras (`X-Robots-Tag: noindex, nofollow`, `X-Frame-Options: DENY`, etc.) en su sitio. El HTML coincide con el `index.html` local. https://blanksquid.netlify.app/ sigue en 404. Siguen solo los 2 deploys de borrador (`6b09185e4d128321bdef9cba` y `6b09186cf64234fbd59de41b`), ambos con `published_at` null.
+- **Dato observado, sin acción:** `getSite` reportó un `deploy_url` con id `6b091970d1a66a2237b87186` que no aparece en `listSiteDeploys` y `getDeploy` devuelve Not Found (igual que el id anterior `6b091915fd62d284e181b69a`).
+
+## 2026-11-26 · Lighthouse sobre la URL del borrador
+
+Lighthouse 13.6.0, chrome-headless-shell 158.0.8127.36, contra https://borrador--blanksquid.netlify.app/ (ya público, 26 nov 2026, ~23:47 CST).
+
+| Config | Perf | Accesibilidad | Buenas prácticas | SEO |
+| --- | --- | --- | --- | --- |
+| Móvil | 99 | 100 | 100 | 66 |
+| Escritorio | 100 | 100 | 100 | 66 |
+
+Móvil: LCP 0.8 s, FCP 0.8 s, TBT 100 ms, CLS 0, SI 1.0 s. Escritorio: LCP 0.3 s, FCP 0.3 s, TBT 0 ms, CLS 0.001, SI 0.3 s.
+
+Auditorías que no llegan a 100:
+
+- `is-crawlable` (0), móvil y escritorio: «Page is blocked from indexing». Esperado por `noindex`; es lo que deja el SEO en 66.
+- Móvil: `total-blocking-time` 0.98 (100 ms) y `max-potential-fid` 0.93. El rendimiento queda en 99.
+- Insights (no bajan las categorías principales por sí solos): `image-delivery-insight` 0.5, `network-dependency-tree-insight` 0, `render-blocking-insight` 0.5, en ambos.

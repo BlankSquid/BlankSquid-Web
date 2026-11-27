@@ -5,7 +5,7 @@ Sitio estático de una sola página de BlankSquid, la distribuidora de insumos p
 - Diseño aprobado (Skin): `/workspace/knowledge/skin/entregas/web-inicio-2026-11/`
 - Textos aprobados (Echo): `/workspace/knowledge/marketing/web/2026-11-26_homescreen_blanksquid.md`
 - Logos y fuentes oficiales: `/workspace/knowledge/skin/marca/extraido/`
-- **Estado:** borrador en Netlify: https://borrador--blanksquid.netlify.app (sitio `blanksquid`, equipo BlankSquid.co). Protegido por login de Netlify. **No hay deploy de producción.**
+- **Estado:** borrador público en Netlify: https://borrador--blanksquid.netlify.app (sitio `blanksquid`, equipo BlankSquid.co). Sin login de visitante. **No hay deploy de producción.**
 
 ## Estructura
 
@@ -58,9 +58,9 @@ El sitio `blanksquid` (ID `e2215a0b-9193-41eb-8f8b-c5c03c7af798`) ya existe y es
    Verifica que el catálogo esté sincronizado, copia solo los archivos del sitio a `.netlify-publish/` y corre `netlify deploy --dir=.netlify-publish` **sin `--prod`**. El script rechaza `--prod`, `-p` y `--prod-if-unlocked`, y se detiene si no hay sitio ligado.
 3. Producción (`--prod`) está prohibida en este flujo y requiere un sí aparte de Diego cada vez. No ligues GitHub para auto-publicar en `main`.
 
-## Verificación hecha (2026-11-26, en local)
+## Verificación hecha (2026-11-26)
 
-- Lighthouse 13.6.0 contra `python3 -m http.server`, con chrome-headless-shell 158.0.8127.36 (ver DECISIONES para los números).
+- Lighthouse 13.6.0 con chrome-headless-shell 158.0.8127.36: en local (http.server) 100/100/100/66; en el alias del borrador, móvil 99/100/100/66 y escritorio 100/100/100/66 (SEO 66 por `noindex`). Ver DECISIONES.
 - Sin desbordes horizontales a 360, 390, 768, 1280 y 1440 px; las 3 fuentes cargan desde `fonts/`.
 - Sin precios, sin formularios, sin scripts ni fuentes de terceros, sin secretos.
 - Capturas: `capturas/2026-11-26_inicio_390.png`, `capturas/2026-11-26_inicio_1280.png`. Se regeneran con `node scripts/captura.mjs http://127.0.0.1:8765/index.html <ancho> <salida.png>`.
