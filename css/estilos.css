@@ -250,7 +250,7 @@ a:focus-visible,
 .grid-categorias {
   display: grid;
   gap: 1rem;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, 1fr);
   margin-top: 1.5rem;
 }
 
@@ -330,12 +330,6 @@ a:focus-visible,
   max-width: 36rem;
   margin: 0 auto;
   padding: 3rem var(--espacio);
-}
-
-@media (min-width: 40rem) {
-  .grid-categorias {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 @media (min-width: 64rem) {
