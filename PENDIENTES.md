@@ -6,18 +6,20 @@ Ninguno de estos marcadores se muestra en el sitio: viven solo aquí (y en comen
 
 | Pendiente | Dueño | Notas |
 | --- | --- | --- |
-| Crear/ligar el sitio en Netlify (`init` / `sites:create` / `link`) | Diego (sí explícito) | $0 MXN, plan Free, equipo BlankSquid.co. Se borra desde el panel de Netlify → Site configuration → Delete site. |
-| Subir la primera vista previa | Diego (sí explícito) | `./scripts/preview.sh` (borrador, 0 créditos, sin `--prod`, sin dominio). |
 | Publicar como producción, quitar `noindex` / `Disallow` | Diego, un sí aparte cada vez | Hoy el sitio es borrador no indexable. |
-| [PENDIENTE: confirmar el acento #8B3DFF / #B07CFF] | Diego | En uso «por ahora». |
-| [PENDIENTE: OK para usar las poses de Blank v2 de Skin en la web] | Diego | No son del kit oficial. Si no, se quitan las 2 imágenes (`img/ilustraciones/`) y las secciones «Qué es» y «Redes» quedan solo con texto, o con la mascota oficial en negro sobre blanco. |
+
+## Resuelto el 2026-11-26
+
+- Sí de Diego (vía Mate) para crear el sitio y subir el borrador: ver DECISIONES.md.
+- Acento #8B3DFF / #B07CFF y poses de Blank de Skin: Diego dijo «Usen ambos».
+- CTA «Cotiza por DM» confirmado por Mate; Facebook en minúsculas.
 
 ## Datos que faltan
 
 | Pendiente | Dueño | Notas |
 | --- | --- | --- |
 | [PENDIENTE: número de WhatsApp] | Diego | Hoy todos los CTA van al DM de Instagram (`https://ig.me/m/blanksquid.tats`). Cuando haya número: ver README (4 `href` + etiquetas, con copy de Echo). |
-| [PENDIENTE: verificar los enlaces de Facebook y TikTok] | Echo / Mate / Dexter | **No verificados.** `https://www.facebook.com/BlankSquid.tats` (Mate; Echo/Skin tenían `blanksquid.tats`) y `https://www.tiktok.com/@blanksquid.tats` son las formas convencionales; Echo no pudo abrir los perfiles vivos (13–26 nov). |
+| [PENDIENTE: verificar los perfiles vivos de Facebook y TikTok] | Echo / Mate | Mate aprobó `https://www.facebook.com/blanksquid.tats` y `https://www.tiktok.com/@blanksquid.tats`, pero nadie ha abierto los perfiles vivos (Echo no pudo, 13–26 nov). |
 | [PENDIENTE: verificar el DM `https://ig.me/m/blanksquid.tats`] | Echo / Diego | Formato estándar de Instagram, no probado en una sesión logueada. Instagram `instagram.com/blanksquid.tats` tiene handle confirmado (17-nov). |
 | [PENDIENTE: og:url y og:image absoluta] | Dexter (tras el preview) | `og:image` es relativo (`og-image.png`) y no hay `og:url`. Los scrapers de redes necesitan URL absoluta: se ajusta con la URL del preview o del dominio. |
 | [PENDIENTE: dirección, horarios, razón social, teléfono, correo, zona de entrega] | Diego | No hay fuente; el pie solo dice «Monterrey, N.L.» (Echo §2.7). |

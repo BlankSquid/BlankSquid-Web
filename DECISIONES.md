@@ -119,3 +119,20 @@ LCP móvil 0.8 s, escritorio 0.2 s; TBT 0 ms; CLS ≈ 0. Medido en `localhost`: 
 ## 2026-11-26 · Sigue sin tocar Netlify
 
 - No se ejecutó `netlify init`, `link`, `sites:create` ni `deploy`. El preview espera el sí de Diego, que pasará Mate.
+
+---
+
+# Respuestas de QA y aprobación del preview
+
+## 2026-11-26 · Sí de Diego para el preview en Netlify (borrador)
+
+- **Aprobación:** Diego, en el chat de Mate, 2026-11-26, en sus palabras: «Sí, dale y pásamelo» (sobre subir la vista previa a Netlify). Llegó **reenviada por Mate**, no en el chat de Dexter.
+- **Alcance aprobado:** crear UN sitio nuevo en el equipo BlankSquid.co (plan Free, $0 MXN), ligar esta carpeta y subir **solo borradores** (`./scripts/preview.sh`). Se permite un re-deploy como borrador para fijar `og:image`/`og:url` absolutos.
+- **No incluye:** `--prod`, dominio propio, DNS, cambio de plan, variables de entorno, ligar GitHub, borrar nada. Cada una necesita otro sí de Diego.
+- Diego puede retirar esta autorización cuando quiera.
+
+## 2026-11-26 · Respuestas de QA de Mate
+
+- **CTA:** se queda «Cotiza por DM» hacia `https://ig.me/m/blanksquid.tats`. Sin WhatsApp por ahora.
+- **Redes:** Facebook `https://www.facebook.com/blanksquid.tats` (minúsculas, como Echo/Skin), TikTok `https://www.tiktok.com/@blanksquid.tats`; las tres se muestran como @blanksquid.tats.
+- **Color y poses:** Diego dijo «Usen ambos»: se quedan las poses de Blank de Skin y la mascota oficial; acento principal Morado Calamar #8B3DFF, secundario Lila #B07CFF (texto chico sobre negro).
