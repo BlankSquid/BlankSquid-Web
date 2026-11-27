@@ -173,3 +173,28 @@ Auditorías que no llegan a 100:
 - `is-crawlable` (0), móvil y escritorio: «Page is blocked from indexing». Esperado por `noindex`; es lo que deja el SEO en 66.
 - Móvil: `total-blocking-time` 0.98 (100 ms) y `max-potential-fid` 0.93. El rendimiento queda en 99.
 - Insights (no bajan las categorías principales por sí solos): `image-delivery-insight` 0.5, `network-dependency-tree-insight` 0, `render-blocking-insight` 0.5, en ambos.
+
+## 2026-11-27 · Ajuste de color e íconos (v2 de Skin), solo en local
+
+- **Encargo:** Diego pidió que el inicio use los dos acentos (Morado Calamar #8B3DFF y Amarillo Flash #FFD400; eso es a lo que se refería con «Usen ambos») y un ícono de producto en cada categoría. Prompt: `/workspace/knowledge/prompts/PROMPT_ajuste_color_inicio_blanksquid.md`. Diseño de Skin, con QA de Mate: `/workspace/knowledge/skin/entregas/web-inicio-2026-11/ajuste-color-iconos-2026-11/`.
+- **Qué se aplicó en el código (sin subir a Netlify):**
+  - Botones principales: fondo #FFD400, texto #111111, hover #F5B800 (contraste 13.19:1 y 10.56:1, AAA). El anillo de foco sigue visible (`:focus-visible`, lila #B07CFF sobre negro, 6.45:1).
+  - Franja de 8 px bajo el hero: morado con tramo amarillo y corte diagonal, como el mockup (`linear-gradient(110deg, … 76% / 77.5%)`).
+  - Tarjetas: placa amarilla de 32 px (44 px desde 768) con el SVG en #111 junto al nombre, borde superior morado de 4 px. Se quitaron los números 01–12 (decisión de Skin: no hay ranking, y con número + ícono no cabían en 2 columnas a 360).
+  - Los 12 SVG de Skin viven en `img/iconos/<id>.svg` e van inline, `aria-hidden="true"` y `focusable="false"`. `data/catalogo.json` v3 suma el campo `icono`; el generador sigue rechazando precio/SKU. Nombres y descripciones, sin cambio.
+  - El lila #B07CFF se queda en el lema, handles y foco sobre negro. El logo y Blank no se recolorearon.
+- **Paleta:** sigue siendo propuesta hasta que Diego la confirme él mismo (Skin lo dejó [PENDIENTE]; lo mismo los 12 íconos, que no estaban en el kit).
+- **Sin deploy:** no se corrió `preview.sh` ni ningún `netlify deploy`. El borrador en https://borrador--blanksquid.netlify.app sigue siendo la versión anterior hasta un sí aparte de Diego.
+
+## 2026-11-27 · Lighthouse (local, después del ajuste v2)
+
+Lighthouse 13.6.0, chrome-headless-shell 158.0.8127.36, contra `python3 -m http.server` en 127.0.0.1 (27 nov 2026, ~00:12 CST, America/Mexico_City).
+
+| Config | Perf | Accesibilidad | Buenas prácticas | SEO |
+| --- | --- | --- | --- | --- |
+| Móvil | 100 | 100 | 100 | 66 |
+| Escritorio | 100 | 100 | 100 | 66 |
+
+Móvil: LCP 0.9 s, FCP 0.9 s, TBT 0 ms, CLS 0, SI 0.9 s. Escritorio: LCP 0.2 s, FCP 0.2 s, TBT 0 ms, CLS 0.001, SI 0.2 s.
+
+El SEO 66 es por `is-crawlable` (0, `noindex`), intencional. Lo demás que no llega a 100 es de entorno local o informativo (`unminified-css`, caché de `localhost`, `image-delivery-insight`, `render-blocking-insight`, `network-dependency-tree-insight`). Sin desbordes horizontales a 360, 390, 768, 1280 y 1440 px (`scrollWidth` = ancho). Capturas de página completa: `capturas/2026-11-27_inicio_390.png` y `capturas/2026-11-27_inicio_1280.png`.

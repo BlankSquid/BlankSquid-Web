@@ -5,6 +5,12 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 
 ## [Unreleased]
 
+### Changed (ajuste color e íconos, 2026-11-27, solo local)
+
+- Botones principales: Amarillo Flash #FFD400, texto #111111, hover #F5B800. Franja del hero morada con tramo amarillo en corte diagonal.
+- Tarjetas de categoría: placa amarilla con ícono junto al nombre, borde superior morado, sin números 01–12. `data/catalogo.json` v3 con campo `icono`; el generador incrusta los SVG de `img/iconos/` (aria-hidden).
+- Aún no se actualizó el borrador de Netlify (falta el sí de Diego). Sin `--prod`.
+
 ### Borradores (2026-11-26)
 
 - Sitio `blanksquid` en BlankSquid.co. Borradores `6b09185e4d128321bdef9cba` y `6b09186cf64234fbd59de41b` (alias `borrador`). 0 créditos de producción.

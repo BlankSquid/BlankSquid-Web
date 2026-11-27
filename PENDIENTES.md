@@ -6,7 +6,9 @@ Ninguno de estos marcadores se muestra en el sitio: viven solo aquí (y en comen
 
 | Pendiente | Dueño | Notas |
 | --- | --- | --- |
+| Actualizar el mismo borrador de Netlify con el ajuste v2 (amarillo + íconos) | Diego, un sí aparte | Ya está en local. No se corrió `preview.sh`. El alias `borrador` sigue con la versión anterior. |
 | Publicar como producción, quitar `noindex` / `Disallow` | Diego, un sí aparte cada vez | Hoy el sitio es borrador no indexable. |
+| [PENDIENTE: confirmar paleta e íconos] | Diego | Morado, lila, Amarillo Flash #FFD400, Amarillo profundo #F5B800 y el set de 12 íconos de Skin son propuesta (no están en el PDF del kit). |
 
 ## Resuelto el 2026-11-26
 
