@@ -33,7 +33,7 @@ python3 -m http.server 8765      # http://127.0.0.1:8765/
 ## Editar categorías
 
 1. Edita `data/catalogo.json` (campos `id`, `nombre`, `descripcion`, `imagen` [reservado, sin uso], `icono` [SVG en `img/iconos/`], `orden`, `visible`). **Sin precios, SKU, marcas ni afirmaciones sanitarias.**
-2. Corre `python3 scripts/generar_catalogo.py` (reescribe el bloque entre `<!-- catalogo:inicio -->` y `<!-- catalogo:fin -->` en `index.html`; rechaza campos de precio). `--check` verifica que no esté desfasado.
+2. Corre `python3 scripts/generar_catalogo.py` (v4: campos opcionales `iconos`, `productos`, `marcas`; `mostrar_marcas` true/false en el JSON, por defecto false; `--con-marcas`/`--sin-marcas` solo para esa corrida) (reescribe el bloque entre `<!-- catalogo:inicio -->` y `<!-- catalogo:fin -->` en `index.html`; rechaza campos de precio). `--check` verifica que no esté desfasado.
 3. Haz commit de `data/catalogo.json` e `index.html`.
 
 ## Cambiar el destino de «Cotiza por DM» (cuando Diego pase el número de WhatsApp)

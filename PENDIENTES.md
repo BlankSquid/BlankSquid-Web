@@ -48,3 +48,12 @@ Ninguno de estos marcadores se muestra en el sitio: viven solo aquí (y en comen
 ## Fuera de alcance (siguiente fase)
 
 Catálogo completo como página propia, ficha de producto, contacto, aviso de privacidad, blog, tienda, dominio propio, publicar como producción, conectar HubSpot CRM (contenedor `#hubspot-placeholder` ya listo; sin script), formulario y analítica.
+
+## Catálogo v4 (2026-12-11, solo local)
+
+| Pendiente | Dueño | Notas |
+| --- | --- | --- |
+| [PENDIENTE: ¿se muestran las marcas?] | Diego | Sumi transmitió que sí; Mate, que no. Las marcas están en `data/catalogo.json`. Para mostrarlas: `"mostrar_marcas": true` y correr `python3 scripts/generar_catalogo.py`. Hoy `index.html` está sin marcas. |
+| [PENDIENTE: aftercare.svg nuevo de Skin] | Skin | Skin lo está rehaciendo con el mismo nombre en `img/iconos/nuevos/`. Cuando llegue, volver a correr el generador. |
+| [PENDIENTE: subir el catálogo v4 al borrador] | Diego (sí explícito) | Solo local. El borrador se sube cuando Diego lo apruebe; producción nunca sin su «sí» aparte. |
+| [PENDIENTE: aprobar listas de productos tentativos] | Diego | Incluye «Agujas de barra (por confirmar)» y «Máquinas PMU» (opcional). |

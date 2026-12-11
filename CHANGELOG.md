@@ -5,6 +5,17 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 
 ## [Unreleased]
 
+### Changed (catálogo v4, 2026-12-11, solo local)
+
+- `data/catalogo.json` v4: 7 tarjetas (Cartuchos, Agujas, Desechables, Tintas, Máquinas, Fuentes pedales y cables, PMU), con los textos pedidos por Diego vía Mate. Alcohol, Mesas, Pedales y Vendas dejan de ser tarjetas; sus SVG siguen en `img/iconos/`.
+- Desechables lleva una fila de 9 íconos pequeños (`"iconos"`) y ocupa 2 columnas (ancho completo entre 768 y 1119 px, donde la grilla pasa a 2 columnas).
+- Cada tarjeta lleva su lista de productos tentativos (`"productos"`) de Sumi, y las marcas tentativas quedan guardadas en el JSON, solo como texto.
+- Interruptor de marcas: `"mostrar_marcas"` en el JSON (por defecto `false`) y banderas `--con-marcas` / `--sin-marcas` para generar una variante sin tocar el JSON. `index.html` queda **sin marcas** hasta que Diego decida.
+- Nota visible bajo el catálogo: «Lista tentativa: puede cambiar. Cotiza por DM lo que buscas.» (con marcas: «Lista y marcas tentativas: pueden cambiar…»).
+- El generador busca cada ícono primero en `img/iconos/nuevos/` y luego en `img/iconos/`; si falta, no rompe y lista los faltantes. Sigue rechazando precio y SKU (ya no rechaza marcas); rechaza «World Famous» y logos en los datos.
+- Íconos nuevos de Skin integrados: `img/iconos/nuevos/` (desechables, stencil, barreras, grips, limpieza, aftercare, fuentes, pmu).
+- Capturas locales: `capturas/2026-12-11_catalogo_v4_{390,1280}_{con,sin}-marcas.png`. Sin deploy: el borrador de Netlify no se tocó.
+
 ### Changed (ajuste color e íconos, 2026-11-27)
 
 - Botones principales: Amarillo Flash #FFD400, texto #111111, hover #F5B800. Franja del hero morada con tramo amarillo en corte diagonal.
