@@ -236,3 +236,12 @@ Auditorías que no llegan a 100:
 - **Validación:** el generador ya no rechaza los campos de marca; sigue rechazando precio/SKU (también dentro de un producto) y textos con `$`, MXN o USD. Además rechaza «World Famous» y cualquier `<img>`/`<svg>` dentro de los datos.
 - **Grilla:** 2 columnas en móvil y entre 768 y 1119 px; 4 columnas desde 1120 px. Con 7 tarjetas y Desechables ancha no quedan huecos; en escritorio la última fila es Tintas, Máquinas, Fuentes y PMU.
 - **Textos fuera del catálogo:** no se tocaron, incluidos los de «salones de microblading».
+
+## 2026-12-11 · Marcas sí, y catálogo v4 subido al borrador
+
+- **Marcas:** Diego dijo «Que sí utilice marcas, solo dejemos fuera los precios por el momento» (lo transmitió Sumi). Eso resuelve el choque con la instrucción de Mate de ir sin marcas. `"mostrar_marcas": true` en `data/catalogo.json`. Marcas solo como texto, sin logos y sin World Famous. Sin precios ni SKU.
+- **Subida al borrador:** Diego, directo en el chat de Dexter, 11-dic-2026 19:43 (hora de Monterrey): «Dexter súbe la página».
+- **Qué se hizo:** `./scripts/preview.sh --alias=borrador`, sin `--prod`. Deploy `6b1ca6fe0e62e4b5734b04db`, alias https://borrador--blanksquid.netlify.app. Sin cambios de configuración, dominio ni DNS.
+- **Verificación:** el borrador responde 200 y su HTML coincide con el `index.html` local (SHA-1 `20730928cf5e1cef2be694aeebb2c61e5c54d7cb`). Muestra «Marcas tentativas» y «Lista y marcas tentativas». `https://blanksquid.netlify.app/` responde 404: **no hay producción**. La salida de Netlify dijo «Context: production», pero la URL publicada es la del alias `borrador` y producción sigue sin publicar.
+- **Producción:** sigue necesitando un «sí» aparte de Diego.
+

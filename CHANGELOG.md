@@ -16,6 +16,13 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 - Íconos nuevos de Skin integrados: `img/iconos/nuevos/` (desechables, stencil, barreras, grips, limpieza, aftercare, fuentes, pmu).
 - Capturas locales: `capturas/2026-12-11_catalogo_v4_{390,1280}_{con,sin}-marcas.png`. Sin deploy: el borrador de Netlify no se tocó.
 
+### Deploy (borrador, catálogo v4 con marcas, 2026-12-11)
+
+- Diego aprobó subir la página («Dexter súbe la página», 19:43) y antes había dicho «Que sí utilice marcas, solo dejemos fuera los precios por el momento». `"mostrar_marcas": true`.
+- `./scripts/preview.sh --alias=borrador` (sin `--prod`): deploy `6b1ca6fe0e62e4b5734b04db` → https://borrador--blanksquid.netlify.app. Responde 200, con «Marcas tentativas» y la nota «Lista y marcas tentativas»; el HTML es idéntico al `index.html` local. `https://blanksquid.netlify.app/` sigue en 404: sin producción.
+- Ícono nuevo de aftercare de Skin (tubo de crema) visible en la fila de Desechables.
+- Capturas del borrador publicado: `capturas/2026-12-11_borrador_v4_390.png` y `_1280.png`.
+
 ### Changed (ajuste color e íconos, 2026-11-27)
 
 - Botones principales: Amarillo Flash #FFD400, texto #111111, hover #F5B800. Franja del hero morada con tramo amarillo en corte diagonal.
