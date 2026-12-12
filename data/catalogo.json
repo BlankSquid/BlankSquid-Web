@@ -517,7 +517,7 @@
   {
    "id": "tintas",
    "nombre": "Tintas",
-   "descripcion": "Negro, gris y color para tu paleta.",
+   "descripcion": "Negro, gris, blanco y color para armar tu paleta.",
    "imagen": "",
    "icono": "tintas.svg",
    "orden": 4,
@@ -576,13 +576,59 @@
      "foto": ""
     },
     {
-     "slug": "tintas-de-color-eternal-ink",
-     "nombre": "Tintas de color",
+     "slug": "colores-sueltos-eternal-ink",
+     "nombre": "Colores sueltos",
      "marca": "Eternal Ink",
-     "descripcion": "Gama de tintas de color de Eternal Ink para tatuar.",
+     "descripcion": "Tintas de color de Eternal Ink que se cotizan por color suelto.",
      "variantes": [
-      "colores",
-      "presentación (1 oz u otra)"
+      "qué colores buscas",
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "sets-de-color-eternal-ink",
+     "nombre": "Sets de color",
+     "marca": "Eternal Ink",
+     "descripcion": "Sets de tintas de color de Eternal Ink.",
+     "variantes": [
+      "set",
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "tinta-blanca-dynamic",
+     "nombre": "Tinta blanca",
+     "marca": "Dynamic",
+     "descripcion": "Tinta blanca Dynamic Heavy White para luces y resaltes.",
+     "variantes": [
+      "presentación"
+     ],
+     "modelos": [
+      "Heavy White"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "tintas-de-color-fusion",
+     "nombre": "Tintas de color",
+     "marca": "Fusion",
+     "descripcion": "Tintas de color de Fusion para tatuar.",
+     "variantes": [
+      "qué colores buscas",
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "tintas-de-color-radiant",
+     "nombre": "Tintas de color",
+     "marca": "Radiant",
+     "descripcion": "Tintas de color de Radiant para tatuar.",
+     "variantes": [
+      "qué colores buscas",
+      "presentación"
      ],
      "foto": ""
     },
@@ -592,7 +638,7 @@
      "marca": "Intenze",
      "descripcion": "Tintas de color de Intenze para tatuar.",
      "variantes": [
-      "colores",
+      "qué colores buscas",
       "presentación"
      ],
      "foto": ""
@@ -603,7 +649,7 @@
      "marca": "Solid Ink",
      "descripcion": "Tintas de color de Solid Ink para tatuar.",
      "variantes": [
-      "colores",
+      "qué colores buscas",
       "presentación"
      ],
      "foto": ""
