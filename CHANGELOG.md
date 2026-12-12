@@ -5,6 +5,10 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 
 ## [Unreleased]
 
+### Deploy (borrador v5, 2026-12-11 20:10)
+
+- Con el «Confirmado» de Diego (20:10) se subió la v5 al borrador con `./scripts/preview.sh --alias=borrador` (sin `--prod`): deploy `6b1cad301859b6d1ea7f59aa` en https://borrador--blanksquid.netlify.app (incluye `categoria/` y `producto/`). Inicio, categoría Cartuchos y producto responden 200; rastreador: 82 páginas, 103 URLs internas, 0 errores. Producción `https://blanksquid.netlify.app/` sigue en 404.
+
 ### Added (catálogo v5: páginas de categoría y de producto, 2026-12-11, solo local)
 
 - Pedido de Diego («necesito que la página funcione…»): cada tarjeta del inicio lleva a `categoria/<slug>/` (cuadrícula de productos estilo tienda: recuadro con imagen o ícono, nombre, marca y botón «Ver producto») y cada recuadro lleva a `producto/<slug>/` (nombre, marca, categoría, descripción, modelos o configuraciones, «Cómo hacer tu pedido» y el botón «Cotiza por DM» al mismo canal de siempre).
