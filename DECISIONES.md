@@ -287,4 +287,5 @@ Auditorías que no llegan a 100:
 - **Bloque del inicio:** logo, «El periódico del tatuaje · Edición No. 1» (textos del copy) y botón «Leer BlInk». No hay texto de adelanto en el copy, así que no se inventó ninguno. El bloque dice «Edición No. 1» sin «Borrador»; la página conserva «Edición No. 1 · Borrador» y la etiqueta «Borrador · Edición de prueba».
 - **Botón:** el estilo de enlaces de BlInk pintaba el texto de negro; se forzó blanco sobre morado.
 - **Columna Piel:** sigue completa en la página propia, con el texto aprobado por Diego el 12-dic 00:09. `--check` no revisa palabras sanitarias en el HTML, así que no hubo que cambiar nada.
+- **Deploy:** borrador v8, deploy `6b1ce70184b4b8c33dea737e` (alias `borrador`, sin `--prod`). Producción sigue en 404.
 

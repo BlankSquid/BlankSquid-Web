@@ -5,6 +5,10 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 
 ## [Unreleased]
 
+### Deploy (borrador v8 BlInk en página propia, 2026-12-12 00:18)
+
+- Por el pedido de Diego (00:15) se subió la v8 al borrador con `./scripts/preview.sh --alias=borrador` (sin `--prod`): deploy `6b1ce70184b4b8c33dea737e` en https://borrador--blanksquid.netlify.app. `/blink/` responde 200 con la edición completa, la columna Piel y las imágenes; el botón «Leer BlInk» y el menú llevan a `blink/`. Rastreador sobre el sitio publicado: 87 páginas, 113 URLs internas, 0 errores. Producción `https://blanksquid.netlify.app/` sigue en 404.
+
 ### Changed (BlInk en página propia, v8, 2026-12-12 00:15, local)
 
 - Pedido de Diego (00:15): «mejor agrega un botón para ir directo a otra ventana que sea exclusiva para Blink». La edición completa de BlInk pasó a `blink/index.html`, con el encabezado, el menú y el pie del sitio y el enlace «← Volver al inicio». Las anclas internas (Piel, Línea fina, Ojo al mercado, Cartón) siguen funcionando dentro de esa página.
