@@ -79,3 +79,12 @@ Catálogo completo como página propia, ficha de producto, contacto, aviso de pr
 - Fotos: img/productos/<slug>.webp y img/productos/mini/<slug>.webp; fuentes en data/fotos_fuentes.json (solo borrador, falta el permiso de los proveedores).
 - Pruebas: `python3 scripts/generar_catalogo.py --check`; `python3 -m http.server 8771` y luego `python3 scripts/revisar_enlaces.py http://127.0.0.1:8771/`; `node scripts/auditar_v10.mjs http://127.0.0.1:8771/ producto/<slug>/ 320,390,1440`.
 
+
+## Fotos por variante (v11)
+1. Sumi deja las fotos en /workspace/knowledge/sumi/fotos_variantes/ (idealmente con manifest.json).
+2. \`python3 scripts/fotos_variantes.py\` convierte a img/productos/variantes/<slug>/<variante>.webp (máx. 1200 px) y mini/ (160 px), y registra fuentes en data/fotos_fuentes.json → "variantes".
+3. \`python3 scripts/generar_catalogo.py\` y luego \`--check\`.
+Manifest aceptado, forma A: {"<slug>": {"<nombre exacto de la variante>": {"archivo": "<ruta relativa>", "fuente_imagen": "…", "pagina_producto": "…", "tipo_fuente": "oficial"}}}.
+Forma B: [{"slug": "…", "variante": "…", "archivo": "…", "fuente_imagen": "…", "pagina_producto": "…", "tipo_fuente": "…"}].
+Sin manifest: archivos <slug>/<variante>.<ext> o <slug>__<variante>.<ext> (<variante> = nombre en minúsculas, sin acentos, con guiones).
+También se puede poner "foto": "img/productos/variantes/<slug>/<variante>.webp" directo en el item de catalogo.json.

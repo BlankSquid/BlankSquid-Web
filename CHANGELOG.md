@@ -133,3 +133,10 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 
 
 - 2026-12-12 12:0x: borrador v10 (página de producto nueva, catálogo v6 con correcciones de Sumi y fotos de producto) subido al alias borrador con OK de Diego 12:06; deploy 6b1d8d2bbe92bf1361effb26. Producción sin tocar (404).
+
+## v11 · 2026-12-12 (solo local, sin subir)
+- Las opciones de variante/color pasan de chips de texto a tarjetas con miniatura y nombre, justo debajo de la foto principal (pedido de Diego vía Sumi, 12:22). Fila con scroll horizontal en celular y en varias líneas en escritorio; la tarjeta elegida lleva borde morado; radios nativos (teclado y lectores de pantalla).
+- Al elegir una variante cambia la foto principal (src, alt, width y height); la caja no cambia de tamaño.
+- Foto por variante opcional: "foto" en opciones[].grupos[].items[] de catalogo.json, o registrada por scripts/fotos_variantes.py desde /workspace/knowledge/sumi/fotos_variantes/ en data/fotos_fuentes.json → "variantes". Sin foto de variante se usa la foto principal; sin foto, el ícono de la categoría.
+- --check falla si una foto de variante referenciada o registrada no existe.
+- Capturas: capturas/2026-12-12_v11_*.png.
