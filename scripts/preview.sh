@@ -34,10 +34,10 @@ python3 "$ROOT/scripts/generar_catalogo.py" --check
 PUBLISH="$ROOT/.netlify-publish"
 rm -rf "$PUBLISH"
 mkdir -p "$PUBLISH"
-# Solo lo que debe verse en el preview; nada de docs, scripts, capturas ni .git.
+# Solo lo que debe verse en el preview (incluye categoria/ y producto/); nada de docs, scripts, capturas ni .git.
 cp -a "$ROOT/index.html" "$ROOT/404.html" "$ROOT/robots.txt" "$ROOT/og-image.png" \
       "$ROOT/favicon-32.png" "$ROOT/apple-touch-icon.png" "$ROOT/icon-512.png" "$PUBLISH/"
-cp -a "$ROOT/css" "$ROOT/js" "$ROOT/img" "$ROOT/fonts" "$PUBLISH/"
+cp -a "$ROOT/css" "$ROOT/js" "$ROOT/img" "$ROOT/fonts" "$ROOT/categoria" "$ROOT/producto" "$PUBLISH/"
 
 echo "Subiendo borrador (sin --prod) desde $PUBLISH"
 # shellcheck disable=SC2068

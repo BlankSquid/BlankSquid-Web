@@ -1,318 +1,943 @@
 {
-  "version": 4,
-  "mostrar_marcas": true,
-  "fuente": "Catálogo v4: 7 tarjetas pedidas por Diego vía Mate (11-dic-2026). Listas de productos tentativos y marcas tentativas de Sumi (revisión 2026-12-11-revision-catalogo-web.md y mensajes del 11-dic), pedidas por Diego. Marcas solo como texto, sin logos (Diego, 11-dic, vía Sumi: «Que sí utilice marcas, solo dejemos fuera los precios por el momento»). Sin World Famous, sin SKU ni precios.",
-  "nota": "Fuente editable del adelanto de catálogo. NO agregues precios ni SKU. 'imagen' está reservado y sin uso. 'icono' es el SVG principal (id.svg): se busca primero en img/iconos/nuevos/ y luego en img/iconos/. 'iconos' (opcional) es una lista de nombres SIN .svg para la fila de íconos pequeños. 'productos' (opcional) es la lista tentativa: cada elemento es un texto o un objeto {\"nombre\": texto, \"marcas\": [textos]}. 'marcas' (opcional, a nivel tarjeta) son marcas tentativas que aplican a toda la tarjeta. Marcas solo en texto, sin logos. 'mostrar_marcas' (true/false) decide si se ven las marcas; por defecto false hasta que Diego decida. Las banderas --con-marcas / --sin-marcas solo sirven para generar variantes (p. ej. capturas) y no cambian el JSON. Después de editar, corre: python3 scripts/generar_catalogo.py",
-  "categorias": [
+ "version": 5,
+ "mostrar_marcas": true,
+ "fuente": "Catálogo v5 (11-dic-2026): 7 categorías pedidas por Diego vía Mate; productos y marcas de Sumi (/workspace/knowledge/tatuador/2026-12-11-revision-catalogo-web.md, /workspace/knowledge/blank-squid/catalogo_productos.md y marcas_maquinas_tintas.md). Marcas solo como texto, sin logos. Sin precios, SKU ni World Famous.",
+ "nota": "Fuente editable del catálogo. NO agregues precios ni SKU. Cada categoría genera categoria/<slug>/index.html y cada producto genera producto/<slug>/index.html. Campos de producto: slug (único en todo el sitio), nombre, marca (vacía si no lleva), descripcion (1 a 3 frases, sin especificaciones inventadas ni afirmaciones sanitarias), variantes (lo que el cliente debe indicar al pedir), modelos (opcional), foto (opcional: ruta dentro de img/productos/; vacío = recuadro con el ícono de la categoría). 'icono' e 'iconos' como en v4. Después de editar, corre: python3 scripts/generar_catalogo.py",
+ "categorias": [
+  {
+   "id": "cartuchos",
+   "nombre": "Cartuchos",
+   "descripcion": "Los de cada sesión.",
+   "imagen": "",
+   "icono": "cartuchos.svg",
+   "orden": 1,
+   "visible": true,
+   "slug": "cartuchos",
+   "productos": [
     {
-      "id": "cartuchos",
-      "nombre": "Cartuchos",
-      "descripcion": "Los de cada sesión.",
-      "imagen": "",
-      "icono": "cartuchos.svg",
-      "orden": 1,
-      "visible": true,
-      "productos": [
-        {
-          "nombre": "RL (liner)"
-        },
-        {
-          "nombre": "RS (shader)"
-        },
-        {
-          "nombre": "M1 (magnum)"
-        },
-        {
-          "nombre": "RM (magnum curvo)"
-        }
-      ],
-      "marcas": [
-        "Kwadron",
-        "Cheyenne (Craft y Safety)",
-        "Bishop Da Vinci",
-        "Emalla",
-        "Empire",
-        "Dragonhawk/Mast"
-      ]
+     "slug": "cartuchos-para-tatuar-kwadron",
+     "nombre": "Cartuchos para tatuar",
+     "marca": "Kwadron",
+     "descripcion": "Cartuchos para tatuar de Kwadron para tatuar. Los cartuchos se cotizan en las configuraciones RL, RS, M1 y RM.",
+     "variantes": [
+      "configuración (RL, RS, M1 o RM)",
+      "calibre o tamaño que usas"
+     ],
+     "modelos": [
+      "RL (liner)",
+      "RS (shader)",
+      "M1 (magnum)",
+      "RM (magnum curvo)"
+     ],
+     "foto": ""
     },
     {
-      "id": "agujas",
-      "nombre": "Agujas",
-      "descripcion": "Para el setup que ya usas.",
-      "imagen": "",
-      "icono": "agujas.svg",
-      "orden": 2,
-      "visible": true,
-      "productos": [
-        {
-          "nombre": "Agujas de barra (por confirmar)",
-          "marcas": [
-            "Kingpin",
-            "Dragonhawk"
-          ]
-        }
-      ]
+     "slug": "cartuchos-craft-cheyenne",
+     "nombre": "Cartuchos Craft",
+     "marca": "Cheyenne",
+     "descripcion": "Cartuchos Craft de Cheyenne para tatuar. Los cartuchos se cotizan en las configuraciones RL, RS, M1 y RM.",
+     "variantes": [
+      "configuración (RL, RS, M1 o RM)",
+      "calibre o tamaño que usas"
+     ],
+     "modelos": [
+      "RL (liner)",
+      "RS (shader)",
+      "M1 (magnum)",
+      "RM (magnum curvo)"
+     ],
+     "foto": ""
     },
     {
-      "id": "desechables",
-      "nombre": "Desechables",
-      "descripcion": "Lo de cada cliente: guantes, stencil, film, green soap, segunda piel y más.",
-      "imagen": "",
-      "icono": "desechables.svg",
-      "orden": 3,
-      "visible": true,
-      "iconos": [
-        "guantes",
-        "cubrebocas",
-        "ink-caps",
-        "stencil",
-        "barreras",
-        "grips",
-        "limpieza",
-        "aftercare",
-        "piel-sintetica"
-      ],
-      "productos": [
-        {
-          "nombre": "Guantes de nitrilo",
-          "marcas": [
-            "Ambiderm",
-            "Adenna",
-            "Gorilla"
-          ]
-        },
-        {
-          "nombre": "Cubrebocas"
-        },
-        {
-          "nombre": "Ink caps",
-          "marcas": [
-            "Saferly"
-          ]
-        },
-        {
-          "nombre": "Barrier film",
-          "marcas": [
-            "Saferly"
-          ]
-        },
-        {
-          "nombre": "Cubre máquina y cubre clip cord",
-          "marcas": [
-            "TATSoul",
-            "Saferly"
-          ]
-        },
-        {
-          "nombre": "Grips desechables",
-          "marcas": [
-            "Cheyenne",
-            "Kwadron"
-          ]
-        },
-        {
-          "nombre": "Papel transfer térmico",
-          "marcas": [
-            "Spirit",
-            "Dragonhawk"
-          ]
-        },
-        {
-          "nombre": "Gel de stencil",
-          "marcas": [
-            "Stencil Stuff",
-            "Electrum",
-            "Spirit"
-          ]
-        },
-        {
-          "nombre": "Green soap",
-          "marcas": [
-            "Clean Cosmetics",
-            "Tattoo Goo"
-          ]
-        },
-        {
-          "nombre": "Desinfectante de superficies o toallitas",
-          "marcas": [
-            "Metrex CaviCide/CaviWipes",
-            "Madacide"
-          ]
-        },
-        {
-          "nombre": "Alcohol"
-        },
-        {
-          "nombre": "Contenedor de punzocortantes RPBI"
-        },
-        {
-          "nombre": "Película segunda piel",
-          "marcas": [
-            "Saniderm",
-            "Dermalize",
-            "Second Skin"
-          ]
-        },
-        {
-          "nombre": "Butter o vaselina",
-          "marcas": [
-            "Butter: Hustle Butter, Mad Rabbit, Tattoo Goo"
-          ]
-        },
-        {
-          "nombre": "Piel sintética",
-          "marcas": [
-            "Reelskin",
-            "A Pound of Flesh"
-          ]
-        }
-      ]
+     "slug": "cartuchos-safety-cheyenne",
+     "nombre": "Cartuchos Safety",
+     "marca": "Cheyenne",
+     "descripcion": "Cartuchos Safety de Cheyenne para tatuar. Los cartuchos se cotizan en las configuraciones RL, RS, M1 y RM.",
+     "variantes": [
+      "configuración (RL, RS, M1 o RM)",
+      "calibre o tamaño que usas"
+     ],
+     "modelos": [
+      "RL (liner)",
+      "RS (shader)",
+      "M1 (magnum)",
+      "RM (magnum curvo)"
+     ],
+     "foto": ""
     },
     {
-      "id": "tintas",
-      "nombre": "Tintas",
-      "descripcion": "Negro, gris y color para tu paleta.",
-      "imagen": "",
-      "icono": "tintas.svg",
-      "orden": 4,
-      "visible": true,
-      "productos": [
-        {
-          "nombre": "Negro de línea"
-        },
-        {
-          "nombre": "Negro de relleno"
-        },
-        {
-          "nombre": "Sets de greywash (grises)"
-        },
-        {
-          "nombre": "Colores básicos"
-        },
-        {
-          "nombre": "Mixing solution",
-          "marcas": [
-            "Dynamic",
-            "Eternal"
-          ]
-        }
-      ],
-      "marcas": [
-        "Dynamic (negros y greywash)",
-        "Eternal Ink (color y sets Gray Wash)",
-        "Intenze",
-        "Solid Ink",
-        "Kuro Sumi (negro de línea)",
-        "Panthera (negro)"
-      ]
+     "slug": "cartuchos-para-tatuar-bishop-da-vinci",
+     "nombre": "Cartuchos para tatuar",
+     "marca": "Bishop Da Vinci",
+     "descripcion": "Cartuchos para tatuar de Bishop Da Vinci para tatuar. Los cartuchos se cotizan en las configuraciones RL, RS, M1 y RM.",
+     "variantes": [
+      "configuración (RL, RS, M1 o RM)",
+      "calibre o tamaño que usas"
+     ],
+     "modelos": [
+      "RL (liner)",
+      "RS (shader)",
+      "M1 (magnum)",
+      "RM (magnum curvo)"
+     ],
+     "foto": ""
     },
     {
-      "id": "maquinas",
-      "nombre": "Máquinas",
-      "descripcion": "Cotiza la que te late. Mesas bajo pedido.",
-      "imagen": "",
-      "icono": "maquinas.svg",
-      "orden": 5,
-      "visible": true,
-      "productos": [
-        {
-          "nombre": "Tipo pen"
-        },
-        {
-          "nombre": "Rotativas"
-        },
-        {
-          "nombre": "Inalámbricas con batería"
-        },
-        {
-          "nombre": "Mesas o camillas bajo pedido",
-          "marcas": [
-            "TATSoul",
-            "Comfort Soul"
-          ]
-        }
-      ],
-      "marcas": [
-        "Cheyenne (Sol Nova, Hawk Pen)",
-        "FK Irons (Spektra Flux)",
-        "Bishop (Power Wand)",
-        "EZ (P2S, Evo)",
-        "Bronc",
-        "Dragonhawk/Mast (Mast Tour, Fold)"
-      ]
+     "slug": "cartuchos-para-tatuar-emalla",
+     "nombre": "Cartuchos para tatuar",
+     "marca": "Emalla",
+     "descripcion": "Cartuchos para tatuar de Emalla para tatuar. Los cartuchos se cotizan en las configuraciones RL, RS, M1 y RM.",
+     "variantes": [
+      "configuración (RL, RS, M1 o RM)",
+      "calibre o tamaño que usas"
+     ],
+     "modelos": [
+      "RL (liner)",
+      "RS (shader)",
+      "M1 (magnum)",
+      "RM (magnum curvo)"
+     ],
+     "foto": ""
     },
     {
-      "id": "fuentes",
-      "nombre": "Fuentes, pedales y cables",
-      "descripcion": "Lo que le da pulso a tu máquina.",
-      "imagen": "",
-      "icono": "fuentes.svg",
-      "orden": 6,
-      "visible": true,
-      "productos": [
-        {
-          "nombre": "Fuentes de poder",
-          "marcas": [
-            "Critical",
-            "Cheyenne"
-          ]
-        },
-        {
-          "nombre": "Pedales",
-          "marcas": [
-            "EZ",
-            "TATSoul",
-            "Critical"
-          ]
-        },
-        {
-          "nombre": "Cable RCA o clip cord",
-          "marcas": [
-            "EZ",
-            "Critical"
-          ]
-        }
-      ]
+     "slug": "cartuchos-para-tatuar-empire",
+     "nombre": "Cartuchos para tatuar",
+     "marca": "Empire",
+     "descripcion": "Cartuchos para tatuar de Empire para tatuar. Los cartuchos se cotizan en las configuraciones RL, RS, M1 y RM.",
+     "variantes": [
+      "configuración (RL, RS, M1 o RM)",
+      "calibre o tamaño que usas"
+     ],
+     "modelos": [
+      "RL (liner)",
+      "RS (shader)",
+      "M1 (magnum)",
+      "RM (magnum curvo)"
+     ],
+     "foto": ""
     },
     {
-      "id": "pmu",
-      "nombre": "PMU",
-      "descripcion": "Cartuchos, pigmentos y hojas para micropigmentación.",
-      "imagen": "",
-      "icono": "pmu.svg",
-      "orden": 7,
-      "visible": true,
-      "productos": [
-        {
-          "nombre": "Cartuchos de micropigmentación",
-          "marcas": [
-            "Biomaser",
-            "Mast PMU",
-            "Tina Davies"
-          ]
-        },
-        {
-          "nombre": "Pigmentos para cejas, labios y delineado",
-          "marcas": [
-            "Perma Blend",
-            "Tina Davies",
-            "Li Pigments"
-          ]
-        },
-        {
-          "nombre": "Hojas de microblading",
-          "marcas": [
-            "Tina Davies"
-          ]
-        },
-        {
-          "nombre": "Máquinas PMU",
-          "marcas": [
-            "Microbeau",
-            "Bronc PMU"
-          ]
-        }
-      ]
+     "slug": "cartuchos-para-tatuar-dragonhawk-mast",
+     "nombre": "Cartuchos para tatuar",
+     "marca": "Dragonhawk/Mast",
+     "descripcion": "Cartuchos para tatuar de Dragonhawk/Mast para tatuar. Los cartuchos se cotizan en las configuraciones RL, RS, M1 y RM.",
+     "variantes": [
+      "configuración (RL, RS, M1 o RM)",
+      "calibre o tamaño que usas"
+     ],
+     "modelos": [
+      "RL (liner)",
+      "RS (shader)",
+      "M1 (magnum)",
+      "RM (magnum curvo)"
+     ],
+     "foto": ""
     }
-  ]
+   ]
+  },
+  {
+   "id": "agujas",
+   "nombre": "Agujas",
+   "descripcion": "Para el setup que ya usas.",
+   "imagen": "",
+   "icono": "agujas.svg",
+   "orden": 2,
+   "visible": true,
+   "slug": "agujas",
+   "productos": [
+    {
+     "slug": "agujas-de-barra-kingpin",
+     "nombre": "Agujas de barra",
+     "marca": "Kingpin",
+     "descripcion": "Agujas de barra de Kingpin: agujas soldadas en barra para máquinas de bobina o rotativas.",
+     "variantes": [
+      "configuración",
+      "calibre o tamaño"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "agujas-de-barra-dragonhawk",
+     "nombre": "Agujas de barra",
+     "marca": "Dragonhawk",
+     "descripcion": "Agujas de barra de Dragonhawk: agujas soldadas en barra para máquinas de bobina o rotativas.",
+     "variantes": [
+      "configuración",
+      "calibre o tamaño"
+     ],
+     "foto": ""
+    }
+   ]
+  },
+  {
+   "id": "desechables",
+   "nombre": "Desechables",
+   "descripcion": "Lo de cada cliente: guantes, stencil, film, green soap, segunda piel y más.",
+   "imagen": "",
+   "icono": "desechables.svg",
+   "orden": 3,
+   "visible": true,
+   "iconos": [
+    "guantes",
+    "cubrebocas",
+    "ink-caps",
+    "stencil",
+    "barreras",
+    "grips",
+    "limpieza",
+    "aftercare",
+    "piel-sintetica"
+   ],
+   "slug": "desechables",
+   "productos": [
+    {
+     "slug": "guantes-de-nitrilo-ambiderm",
+     "nombre": "Guantes de nitrilo",
+     "marca": "Ambiderm",
+     "descripcion": "Guantes de nitrilo desechables de Ambiderm para trabajar en la estación con cada cliente. Presentación de referencia: caja de 100 piezas.",
+     "variantes": [
+      "talla",
+      "color"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "guantes-de-nitrilo-adenna",
+     "nombre": "Guantes de nitrilo",
+     "marca": "Adenna",
+     "descripcion": "Guantes de nitrilo desechables de Adenna para trabajar en la estación con cada cliente. Presentación de referencia: caja de 100 piezas.",
+     "variantes": [
+      "talla",
+      "color"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "guantes-de-nitrilo-gorilla",
+     "nombre": "Guantes de nitrilo",
+     "marca": "Gorilla",
+     "descripcion": "Guantes de nitrilo desechables de Gorilla para trabajar en la estación con cada cliente. Presentación de referencia: caja de 100 piezas.",
+     "variantes": [
+      "talla",
+      "color"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "cubrebocas",
+     "nombre": "Cubrebocas",
+     "marca": "",
+     "descripcion": "Cubrebocas desechables para la estación de trabajo.",
+     "variantes": [
+      "cantidad de cajas o piezas"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "ink-caps-saferly",
+     "nombre": "Ink caps",
+     "marca": "Saferly",
+     "descripcion": "Vasitos desechables para tinta, para separar cada color o mezcla durante la sesión.",
+     "variantes": [
+      "tamaño"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "barrier-film-saferly",
+     "nombre": "Barrier film",
+     "marca": "Saferly",
+     "descripcion": "Rollos de film adhesivo de barrera para cubrir las superficies de la estación.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "cubre-maquina-y-cubre-clip-cord-tatsoul",
+     "nombre": "Cubre máquina y cubre clip cord",
+     "marca": "TATSoul",
+     "descripcion": "Fundas desechables de TATSoul para la máquina y el clip cord.",
+     "variantes": [
+      "pieza (cubre máquina o cubre clip cord)",
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "cubre-maquina-y-cubre-clip-cord-saferly",
+     "nombre": "Cubre máquina y cubre clip cord",
+     "marca": "Saferly",
+     "descripcion": "Fundas desechables de Saferly para la máquina y el clip cord.",
+     "variantes": [
+      "pieza (cubre máquina o cubre clip cord)",
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "grips-desechables-cheyenne",
+     "nombre": "Grips desechables",
+     "marca": "Cheyenne",
+     "descripcion": "Grips desechables de Cheyenne para usar con cartuchos.",
+     "variantes": [
+      "tamaño o diámetro"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "grips-desechables-kwadron",
+     "nombre": "Grips desechables",
+     "marca": "Kwadron",
+     "descripcion": "Grips desechables de Kwadron para usar con cartuchos.",
+     "variantes": [
+      "tamaño o diámetro"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "papel-transfer-termico-spirit",
+     "nombre": "Papel transfer térmico",
+     "marca": "Spirit",
+     "descripcion": "Papel transfer térmico de Spirit, en hojas o rollo, para pasar el stencil a la piel.",
+     "variantes": [
+      "hojas o rollo",
+      "tamaño"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "papel-transfer-termico-dragonhawk",
+     "nombre": "Papel transfer térmico",
+     "marca": "Dragonhawk",
+     "descripcion": "Papel transfer térmico de Dragonhawk, en hojas o rollo, para pasar el stencil a la piel.",
+     "variantes": [
+      "hojas o rollo",
+      "tamaño"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "gel-de-stencil-stencil-stuff",
+     "nombre": "Gel de stencil",
+     "marca": "Stencil Stuff",
+     "descripcion": "Gel de stencil de Stencil Stuff para transferir y fijar el stencil.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "gel-de-stencil-electrum",
+     "nombre": "Gel de stencil",
+     "marca": "Electrum",
+     "descripcion": "Gel de stencil de Electrum para transferir y fijar el stencil.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "gel-de-stencil-spirit",
+     "nombre": "Gel de stencil",
+     "marca": "Spirit",
+     "descripcion": "Gel de stencil de Spirit para transferir y fijar el stencil.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "green-soap-clean-cosmetics",
+     "nombre": "Green soap",
+     "marca": "Clean Cosmetics",
+     "descripcion": "Green soap de Clean Cosmetics, el jabón verde que se usa en la estación de tatuaje.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "green-soap-tattoo-goo",
+     "nombre": "Green soap",
+     "marca": "Tattoo Goo",
+     "descripcion": "Green soap de Tattoo Goo, el jabón verde que se usa en la estación de tatuaje.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "desinfectante-de-superficies-metrex-cavicide",
+     "nombre": "Desinfectante de superficies",
+     "marca": "Metrex CaviCide",
+     "descripcion": "Desinfectante de superficies CaviCide, de Metrex, para la estación de trabajo.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "toallitas-desinfectantes-metrex-caviwipes",
+     "nombre": "Toallitas desinfectantes",
+     "marca": "Metrex CaviWipes",
+     "descripcion": "Toallitas CaviWipes, de Metrex, para limpiar y desinfectar superficies de la estación.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "desinfectante-de-superficies-madacide",
+     "nombre": "Desinfectante de superficies",
+     "marca": "Madacide",
+     "descripcion": "Desinfectante de superficies Madacide para la estación de trabajo.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "alcohol",
+     "nombre": "Alcohol",
+     "marca": "",
+     "descripcion": "Alcohol de uso general en la estación de tatuaje.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "contenedor-de-punzocortantes-rpbi",
+     "nombre": "Contenedor de punzocortantes RPBI",
+     "marca": "",
+     "descripcion": "Contenedor rígido rojo para desechar punzocortantes (RPBI).",
+     "variantes": [
+      "capacidad"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "pelicula-segunda-piel-saniderm",
+     "nombre": "Película segunda piel",
+     "marca": "Saniderm",
+     "descripcion": "Película de segunda piel de Saniderm: vendaje adhesivo transpirable, en rollo u hojas, para cubrir el tatuaje.",
+     "variantes": [
+      "rollo u hojas",
+      "ancho o tamaño"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "pelicula-segunda-piel-dermalize",
+     "nombre": "Película segunda piel",
+     "marca": "Dermalize",
+     "descripcion": "Película de segunda piel de Dermalize: vendaje adhesivo transpirable, en rollo u hojas, para cubrir el tatuaje.",
+     "variantes": [
+      "rollo u hojas",
+      "ancho o tamaño"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "pelicula-segunda-piel-second-skin",
+     "nombre": "Película segunda piel",
+     "marca": "Second Skin",
+     "descripcion": "Película de segunda piel de Second Skin: vendaje adhesivo transpirable, en rollo u hojas, para cubrir el tatuaje.",
+     "variantes": [
+      "rollo u hojas",
+      "ancho o tamaño"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "butter-para-tatuaje-hustle-butter",
+     "nombre": "Butter para tatuaje",
+     "marca": "Hustle Butter",
+     "descripcion": "Butter de Hustle Butter, un bálsamo para usar durante y después de la sesión de tatuaje.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "butter-para-tatuaje-mad-rabbit",
+     "nombre": "Butter para tatuaje",
+     "marca": "Mad Rabbit",
+     "descripcion": "Butter de Mad Rabbit, un bálsamo para usar durante y después de la sesión de tatuaje.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "butter-para-tatuaje-tattoo-goo",
+     "nombre": "Butter para tatuaje",
+     "marca": "Tattoo Goo",
+     "descripcion": "Butter de Tattoo Goo, un bálsamo para usar durante y después de la sesión de tatuaje.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "vaselina",
+     "nombre": "Vaselina",
+     "marca": "",
+     "descripcion": "Vaselina para usar durante la sesión de tatuaje.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "piel-sintetica-reelskin",
+     "nombre": "Piel sintética",
+     "marca": "Reelskin",
+     "descripcion": "Láminas de piel sintética de Reelskin para practicar.",
+     "variantes": [
+      "tamaño",
+      "cantidad de láminas"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "piel-sintetica-a-pound-of-flesh",
+     "nombre": "Piel sintética",
+     "marca": "A Pound of Flesh",
+     "descripcion": "Láminas de piel sintética de A Pound of Flesh para practicar.",
+     "variantes": [
+      "tamaño",
+      "cantidad de láminas"
+     ],
+     "foto": ""
+    }
+   ]
+  },
+  {
+   "id": "tintas",
+   "nombre": "Tintas",
+   "descripcion": "Negro, gris y color para tu paleta.",
+   "imagen": "",
+   "icono": "tintas.svg",
+   "orden": 4,
+   "visible": true,
+   "slug": "tintas",
+   "productos": [
+    {
+     "slug": "tinta-negra-dynamic",
+     "nombre": "Tinta negra",
+     "marca": "Dynamic",
+     "descripcion": "Tintas negras de Dynamic para tatuar, para línea y relleno.",
+     "variantes": [
+      "presentación (1 oz u 8 oz)",
+      "tono de negro"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "negro-de-linea-kuro-sumi",
+     "nombre": "Negro de línea",
+     "marca": "Kuro Sumi",
+     "descripcion": "Negro de línea Kuro Sumi para tatuar contornos.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "tinta-negra-panthera",
+     "nombre": "Tinta negra",
+     "marca": "Panthera",
+     "descripcion": "Tinta negra Panthera para tatuar.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "sets-de-greywash-dynamic",
+     "nombre": "Sets de greywash",
+     "marca": "Dynamic",
+     "descripcion": "Sets de grises (greywash) de Dynamic para trabajar en negro y gris.",
+     "variantes": [
+      "set o presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "sets-gray-wash-eternal-ink",
+     "nombre": "Sets Gray Wash",
+     "marca": "Eternal Ink",
+     "descripcion": "Sets de grises Gray Wash de Eternal Ink para trabajar en negro y gris.",
+     "variantes": [
+      "set o presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "tintas-de-color-eternal-ink",
+     "nombre": "Tintas de color",
+     "marca": "Eternal Ink",
+     "descripcion": "Gama de tintas de color de Eternal Ink para tatuar.",
+     "variantes": [
+      "colores",
+      "presentación (1 oz u otra)"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "tintas-de-color-intenze",
+     "nombre": "Tintas de color",
+     "marca": "Intenze",
+     "descripcion": "Tintas de color de Intenze para tatuar.",
+     "variantes": [
+      "colores",
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "tintas-de-color-solid-ink",
+     "nombre": "Tintas de color",
+     "marca": "Solid Ink",
+     "descripcion": "Tintas de color de Solid Ink para tatuar.",
+     "variantes": [
+      "colores",
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "mixing-solution-dynamic",
+     "nombre": "Mixing solution",
+     "marca": "Dynamic",
+     "descripcion": "Solución para diluir tintas y crear grises, de Dynamic.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "mixing-solution-eternal-ink",
+     "nombre": "Mixing solution",
+     "marca": "Eternal Ink",
+     "descripcion": "Solución para diluir tintas y crear grises, de Eternal Ink.",
+     "variantes": [
+      "presentación"
+     ],
+     "foto": ""
+    }
+   ]
+  },
+  {
+   "id": "maquinas",
+   "nombre": "Máquinas",
+   "descripcion": "Cotiza la que te late. Mesas bajo pedido.",
+   "imagen": "",
+   "icono": "maquinas.svg",
+   "orden": 5,
+   "visible": true,
+   "slug": "maquinas",
+   "productos": [
+    {
+     "slug": "maquina-para-tatuar-cheyenne",
+     "nombre": "Máquina para tatuar",
+     "marca": "Cheyenne",
+     "descripcion": "Máquinas para tatuar de Cheyenne. Dinos si buscas tipo pen, rotativa o inalámbrica con batería y te cotizamos.",
+     "variantes": [
+      "modelo",
+      "tipo (pen, rotativa o inalámbrica con batería)"
+     ],
+     "modelos": [
+      "Sol Nova",
+      "Hawk Pen"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "maquina-para-tatuar-fk-irons",
+     "nombre": "Máquina para tatuar",
+     "marca": "FK Irons",
+     "descripcion": "Máquinas para tatuar de FK Irons. Dinos si buscas tipo pen, rotativa o inalámbrica con batería y te cotizamos.",
+     "variantes": [
+      "modelo",
+      "tipo (pen, rotativa o inalámbrica con batería)"
+     ],
+     "modelos": [
+      "Spektra Flux"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "maquina-para-tatuar-bishop",
+     "nombre": "Máquina para tatuar",
+     "marca": "Bishop",
+     "descripcion": "Máquinas para tatuar de Bishop. Dinos si buscas tipo pen, rotativa o inalámbrica con batería y te cotizamos.",
+     "variantes": [
+      "modelo",
+      "tipo (pen, rotativa o inalámbrica con batería)"
+     ],
+     "modelos": [
+      "Power Wand"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "maquina-para-tatuar-ez",
+     "nombre": "Máquina para tatuar",
+     "marca": "EZ",
+     "descripcion": "Máquinas para tatuar de EZ. Dinos si buscas tipo pen, rotativa o inalámbrica con batería y te cotizamos.",
+     "variantes": [
+      "modelo",
+      "tipo (pen, rotativa o inalámbrica con batería)"
+     ],
+     "modelos": [
+      "P2S",
+      "Evo"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "maquina-para-tatuar-bronc",
+     "nombre": "Máquina para tatuar",
+     "marca": "Bronc",
+     "descripcion": "Máquinas para tatuar de Bronc. Dinos si buscas tipo pen, rotativa o inalámbrica con batería y te cotizamos.",
+     "variantes": [
+      "modelo",
+      "tipo (pen, rotativa o inalámbrica con batería)"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "maquina-para-tatuar-dragonhawk-mast",
+     "nombre": "Máquina para tatuar",
+     "marca": "Dragonhawk/Mast",
+     "descripcion": "Máquinas para tatuar de Dragonhawk/Mast. Dinos si buscas tipo pen, rotativa o inalámbrica con batería y te cotizamos.",
+     "variantes": [
+      "modelo",
+      "tipo (pen, rotativa o inalámbrica con batería)"
+     ],
+     "modelos": [
+      "Mast Tour",
+      "Fold"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "mesa-o-camilla-tatsoul",
+     "nombre": "Mesa o camilla",
+     "marca": "TATSoul",
+     "descripcion": "Mesas y camillas de TATSoul para el estudio. Se cotizan bajo pedido.",
+     "variantes": [
+      "modelo",
+      "medidas o características que buscas"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "mesa-o-camilla-comfort-soul",
+     "nombre": "Mesa o camilla",
+     "marca": "Comfort Soul",
+     "descripcion": "Mesas y camillas de Comfort Soul para el estudio. Se cotizan bajo pedido.",
+     "variantes": [
+      "modelo",
+      "medidas o características que buscas"
+     ],
+     "foto": ""
+    }
+   ]
+  },
+  {
+   "id": "fuentes",
+   "nombre": "Fuentes, pedales y cables",
+   "descripcion": "Lo que le da pulso a tu máquina.",
+   "imagen": "",
+   "icono": "fuentes.svg",
+   "orden": 6,
+   "visible": true,
+   "slug": "fuentes",
+   "productos": [
+    {
+     "slug": "fuente-de-poder-critical",
+     "nombre": "Fuente de poder",
+     "marca": "Critical",
+     "descripcion": "Fuente de poder digital de Critical para máquinas con cable.",
+     "variantes": [
+      "modelo de máquina con la que la usarás"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "fuente-de-poder-cheyenne",
+     "nombre": "Fuente de poder",
+     "marca": "Cheyenne",
+     "descripcion": "Fuente de poder digital de Cheyenne para máquinas con cable.",
+     "variantes": [
+      "modelo de máquina con la que la usarás"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "pedal-ez",
+     "nombre": "Pedal",
+     "marca": "EZ",
+     "descripcion": "Pedal de EZ para máquinas de tatuar, con cable o inalámbrico.",
+     "variantes": [
+      "con cable o inalámbrico"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "pedal-tatsoul",
+     "nombre": "Pedal",
+     "marca": "TATSoul",
+     "descripcion": "Pedal de TATSoul para máquinas de tatuar, con cable o inalámbrico.",
+     "variantes": [
+      "con cable o inalámbrico"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "pedal-critical",
+     "nombre": "Pedal",
+     "marca": "Critical",
+     "descripcion": "Pedal de Critical para máquinas de tatuar, con cable o inalámbrico.",
+     "variantes": [
+      "con cable o inalámbrico"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "cable-rca-o-clip-cord-ez",
+     "nombre": "Cable RCA o clip cord",
+     "marca": "EZ",
+     "descripcion": "Cable de conexión EZ, en clip cord o RCA.",
+     "variantes": [
+      "tipo de conector (clip cord o RCA)"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "cable-rca-o-clip-cord-critical",
+     "nombre": "Cable RCA o clip cord",
+     "marca": "Critical",
+     "descripcion": "Cable de conexión Critical, en clip cord o RCA.",
+     "variantes": [
+      "tipo de conector (clip cord o RCA)"
+     ],
+     "foto": ""
+    }
+   ]
+  },
+  {
+   "id": "pmu",
+   "nombre": "PMU",
+   "descripcion": "Cartuchos, pigmentos y hojas para micropigmentación.",
+   "imagen": "",
+   "icono": "pmu.svg",
+   "orden": 7,
+   "visible": true,
+   "slug": "pmu",
+   "productos": [
+    {
+     "slug": "cartuchos-de-micropigmentacion-biomaser",
+     "nombre": "Cartuchos de micropigmentación",
+     "marca": "Biomaser",
+     "descripcion": "Cartuchos de micropigmentación (PMU) de Biomaser.",
+     "variantes": [
+      "configuración",
+      "calibre o tamaño"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "cartuchos-de-micropigmentacion-mast-pmu",
+     "nombre": "Cartuchos de micropigmentación",
+     "marca": "Mast PMU",
+     "descripcion": "Cartuchos de micropigmentación (PMU) de Mast PMU.",
+     "variantes": [
+      "configuración",
+      "calibre o tamaño"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "cartuchos-de-micropigmentacion-tina-davies",
+     "nombre": "Cartuchos de micropigmentación",
+     "marca": "Tina Davies",
+     "descripcion": "Cartuchos de micropigmentación (PMU) de Tina Davies.",
+     "variantes": [
+      "configuración",
+      "calibre o tamaño"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "pigmentos-para-cejas-labios-y-delineado-perma-blend",
+     "nombre": "Pigmentos para cejas, labios y delineado",
+     "marca": "Perma Blend",
+     "descripcion": "Pigmentos de Perma Blend para micropigmentación de cejas, labios y delineado.",
+     "variantes": [
+      "tono",
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "pigmentos-para-cejas-labios-y-delineado-tina-davies",
+     "nombre": "Pigmentos para cejas, labios y delineado",
+     "marca": "Tina Davies",
+     "descripcion": "Pigmentos de Tina Davies para micropigmentación de cejas, labios y delineado.",
+     "variantes": [
+      "tono",
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "pigmentos-para-cejas-labios-y-delineado-li-pigments",
+     "nombre": "Pigmentos para cejas, labios y delineado",
+     "marca": "Li Pigments",
+     "descripcion": "Pigmentos de Li Pigments para micropigmentación de cejas, labios y delineado.",
+     "variantes": [
+      "tono",
+      "presentación"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "hojas-de-microblading-tina-davies",
+     "nombre": "Hojas de microblading",
+     "marca": "Tina Davies",
+     "descripcion": "Hojas de microblading de Tina Davies.",
+     "variantes": [
+      "forma de la hoja (por ejemplo U o flex)",
+      "cantidad"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "maquina-para-micropigmentacion-microbeau",
+     "nombre": "Máquina para micropigmentación",
+     "marca": "Microbeau",
+     "descripcion": "Máquinas para micropigmentación (PMU) de Microbeau.",
+     "variantes": [
+      "modelo"
+     ],
+     "foto": ""
+    },
+    {
+     "slug": "maquina-para-micropigmentacion-bronc-pmu",
+     "nombre": "Máquina para micropigmentación",
+     "marca": "Bronc PMU",
+     "descripcion": "Máquinas para micropigmentación (PMU) de Bronc PMU.",
+     "variantes": [
+      "modelo"
+     ],
+     "foto": ""
+    }
+   ]
+  }
+ ]
 }
