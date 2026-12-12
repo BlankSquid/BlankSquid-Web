@@ -76,7 +76,7 @@ Catálogo completo como página propia, ficha de producto, contacto, aviso de pr
 | --- | --- | --- |
 | Subir BlInk al borrador | Diego (sí directo) | No se subió. Además falta decidir la columna Piel. |
 | Columna Piel: publicar o no el texto de higiene y seguridad | Diego | Hoy dice «Columna en revisión.». |
-| Cambiar los marcadores por las imágenes de Nex | Dexter, cuando lleguen | Guardar en `img/blink/`: `ed01-tira-p1.webp`, `ed01-tira-p2.webp`, `ed01-tira-p3.webp` (1:1, 1024×1024, ≤ 150 KB) y `ed01-meme.webp` (1:1, 1024×1024, ≤ 150 KB). Opcionales para redes, no van en la web: `ed01-tira-horizontal.webp` (~3:1) y `ed01-meme-4x5.webp` (4:5). Luego poner dentro de cada `.blink__slot` un `<img src="img/blink/…" alt="…" width="1024" height="1024" loading="lazy" decoding="async">`, quitar la etiqueta del marcador y el `role="img"`/`aria-label` de la caja, y ajustar el CSS para que la imagen llene la caja (`object-fit: cover`). |
+| ~~Cambiar los marcadores por las imágenes de Nex~~ | Dexter | Hecho en local el 2026-12-11: `img/blink/ed01-tira-p1.webp`, `ed01-tira-p2.webp`, `ed01-tira-p3.webp`, `ed01-meme.webp` (1:1) y `ed01-meme-4x5.webp` (celular, vía `<picture>`). Falta el QA de Skin y el OK de Diego sobre las imágenes. |
 | Medir el crema real | Skin / Diego | Se usa `#F2EBDD`. |
 | URL de La Lista (Línea fina) | Echo | No se enlazó. |
 | Aviso de privacidad, herramienta de correo y enlace de WhatsApp | Diego | Sin ellos el formulario no puede enviar. |

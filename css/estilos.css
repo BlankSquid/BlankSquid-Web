@@ -477,3 +477,10 @@ a { color: inherit; }
   .blink__recreo-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
   .blink__meme { margin-top: 0; }
 }
+
+/* BlInk: imágenes reales de la tira y el meme (sustituyen los marcadores) */
+.blink__slot--img { background: #fff; overflow: hidden; }
+.blink__slot--img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.blink__slot--img picture { display: block; width: 100%; height: 100%; }
+.blink__slot--meme { aspect-ratio: 4 / 5; }
+@media (min-width: 768px) { .blink__slot--meme { aspect-ratio: 1 / 1; } }

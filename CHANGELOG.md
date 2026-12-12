@@ -5,6 +5,10 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 
 ## [Unreleased]
 
+### Changed (BlInk: imágenes de la tira y el meme, 2026-12-11 23:57, solo local)
+
+- Los marcadores de Zona de Recreo se cambiaron por las imágenes de Nex, convertidas a WebP con Pillow: tres paneles (en fila desde 768 px, apilados en celular) y el meme (1:1 desde 768 px, 4:5 en celular con `<picture>`). La columna Piel sigue igual («Columna en revisión.»). No se subió nada.
+
 ### Added (sección BlInk, edición 01, 2026-12-11 23:49, solo local)
 
 - Sección `#blink` en el inicio, entre `#catalogo` y `#en-monterrey`, con formato de periódico: cabezal negro con el logo BlInk de Diego, «El periódico del tatuaje», «Edición No. 1 · Borrador», etiqueta «Borrador · Edición de prueba», índice de anclas, editorial, tres columnas, Zona de Recreo, Suscríbete y cierre con Fuentes. Link «BlInk» en el menú del inicio y de las 81 páginas generadas.
