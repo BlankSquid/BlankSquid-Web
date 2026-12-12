@@ -5,6 +5,10 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 
 ## [Unreleased]
 
+### Deploy (borrador v7 BlInk, 2026-12-12 00:10)
+
+- Diego aprobó el texto de la columna Piel y la subida de BlInk al borrador (2026-12-12 00:09, «Súbela con la columna Piel completa, apruebo ese texto»). Se subió con `./scripts/preview.sh --alias=borrador` (sin `--prod`): deploy `6b1ce56cc88d087d63ea786a` en https://borrador--blanksquid.netlify.app. `#blink` muestra la columna Piel completa y las imágenes (200). Rastreador sobre el sitio publicado: 86 páginas, 112 URLs internas, 0 errores. Producción `https://blanksquid.netlify.app/` sigue en 404.
+
 ### Changed (BlInk: imágenes de la tira y el meme, 2026-12-11 23:57, solo local)
 
 - Los marcadores de Zona de Recreo se cambiaron por las imágenes de Nex, convertidas a WebP con Pillow: tres paneles (en fila desde 768 px, apilados en celular) y el meme (1:1 desde 768 px, 4:5 en celular con `<picture>`). La columna Piel sigue igual («Columna en revisión.»). No se subió nada.
