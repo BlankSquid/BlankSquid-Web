@@ -484,3 +484,8 @@ a { color: inherit; }
 .blink__slot--img picture { display: block; width: 100%; height: 100%; }
 .blink__slot--meme { aspect-ratio: 4 / 5; }
 @media (min-width: 768px) { .blink__slot--meme { aspect-ratio: 1 / 1; } }
+
+/* BlInk: fuentes al pie de la columna Piel */
+.blink__col-fuentes { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--blink-niebla); font-size: 16px; line-height: 24px; }
+.blink__col-fuentes ul { margin: 0; padding-left: 1.2em; list-style: disc; }
+.blink__col-fuentes li { margin-bottom: 6px; overflow-wrap: anywhere; }

@@ -274,3 +274,9 @@ Auditorías que no llegan a 100:
 - **Marcadores de imagen:** cajas grises sin `<img>`, porque un `src` a un archivo inexistente daría 404 y el rastreador lo marcaría. Cada caja lleva `role="img"` con el alt provisional del brief.
 - **Fuentes:** solo las locales del sitio. Sin amarillo en BlInk.
 
+## 2026-12-12 · Columna Piel completa en BlInk (aprobada por Diego)
+
+- **Aprobación:** Diego, 2026-12-12 00:09: «Súbela con la columna Piel completa, apruebo ese texto». Se reemplazó «Columna en revisión.» por el cuerpo completo de la columna Piel, tal cual la parte «COPY WEB» de `edicion_01.md`, con sus tres fuentes al pie de la columna.
+- **`--check`:** no hizo falta cambiarlo. La revisión de afirmaciones sanitarias (`CLAIMS`, que incluye «estéril») solo se aplica a los textos de `data/catalogo.json`; en `index.html` solo revisa la palabra «tentativo/a» y los enlaces internos. `--check` pasó con el texto de Piel. El catálogo y los productos siguen rechazando esas palabras igual que antes.
+- **Excepción:** queda limitada a la sección BlInk y a este texto aprobado. No se extiende al catálogo.
+
