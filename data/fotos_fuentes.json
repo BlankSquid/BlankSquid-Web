@@ -885,5 +885,275 @@
       "tipo_fuente": "oficial",
       "original": "1254x1254"
     }
+  },
+  "variantes": {
+    "tinta-negra-dynamic": {
+      "Black": {
+        "archivo": "img/productos/variantes/tinta-negra-dynamic/black.webp",
+        "mini": "img/productos/variantes/tinta-negra-dynamic/mini/black.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://cdn.shopify.com/s/files/1/1898/6511/files/Black-front.jpg?v=1775770030",
+        "pagina_producto": "https://dynamiccolor.com/products/black",
+        "tipo_fuente": "oficial",
+        "original": "2048x2048"
+      },
+      "Triple Black": {
+        "archivo": "img/productos/variantes/tinta-negra-dynamic/triple-black.webp",
+        "mini": "img/productos/variantes/tinta-negra-dynamic/mini/triple-black.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://cdn.shopify.com/s/files/1/1898/6511/files/triple-black-front_0041e6af-a09f-4855-b7ec-19b0d9c2aec3.jpg?v=1775771060",
+        "pagina_producto": "https://dynamiccolor.com/products/triple-black",
+        "tipo_fuente": "oficial",
+        "original": "2048x2048"
+      },
+      "Union Black": {
+        "archivo": "img/productos/variantes/tinta-negra-dynamic/union-black.webp",
+        "mini": "img/productos/variantes/tinta-negra-dynamic/mini/union-black.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://cdn.shopify.com/s/files/1/1898/6511/files/80.jpg?v=1775771554",
+        "pagina_producto": "https://dynamiccolor.com/products/union-black",
+        "tipo_fuente": "oficial",
+        "original": "1920x1920"
+      },
+      "Ganga x Dynamic Black": {
+        "archivo": "img/productos/variantes/tinta-negra-dynamic/ganga-x-dynamic-black.webp",
+        "mini": "img/productos/variantes/tinta-negra-dynamic/mini/ganga-x-dynamic-black.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://cdn.shopify.com/s/files/1/1898/6511/files/ganga1_highres.jpg?v=1775763898",
+        "pagina_producto": "https://dynamiccolor.com/products/ganga-black-tattoo",
+        "tipo_fuente": "oficial",
+        "original": "3840x3840"
+      },
+      "BLKout": {
+        "archivo": "img/productos/variantes/tinta-negra-dynamic/blkout.webp",
+        "mini": "img/productos/variantes/tinta-negra-dynamic/mini/blkout.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://cdn.shopify.com/s/files/1/1898/6511/files/Blk-out-front.jpg?v=1775762985",
+        "pagina_producto": "https://dynamiccolor.com/products/dynamic-blkout",
+        "tipo_fuente": "oficial",
+        "original": "2048x2048"
+      }
+    },
+    "sets-de-greywash-dynamic": {
+      "Dynamic Greywash 1 oz Bottle Set": {
+        "archivo": "img/productos/variantes/sets-de-greywash-dynamic/dynamic-greywash-1-oz-bottle-set.webp",
+        "mini": "img/productos/variantes/sets-de-greywash-dynamic/mini/dynamic-greywash-1-oz-bottle-set.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://cdn.shopify.com/s/files/1/1898/6511/files/Greywash_MixingSolution-1oz-set.jpg?v=1775764171",
+        "pagina_producto": "https://dynamiccolor.com/products/dynamic-greywash-set",
+        "tipo_fuente": "oficial",
+        "original": "2048x2048"
+      },
+      "Dynamic Greywash 4 oz Bottle Set": {
+        "archivo": "img/productos/variantes/sets-de-greywash-dynamic/dynamic-greywash-4-oz-bottle-set.webp",
+        "mini": "img/productos/variantes/sets-de-greywash-dynamic/mini/dynamic-greywash-4-oz-bottle-set.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://cdn.shopify.com/s/files/1/1898/6511/files/greywash-front-open-box.jpg?v=1775771174",
+        "pagina_producto": "https://dynamiccolor.com/products/dynamic-greywash-tattoo-ink",
+        "tipo_fuente": "oficial",
+        "original": "2048x2048"
+      },
+      "Dynamic Make Your Own Greywash 8 oz Set": {
+        "archivo": "img/productos/variantes/sets-de-greywash-dynamic/dynamic-make-your-own-greywash-8-oz-set.webp",
+        "mini": "img/productos/variantes/sets-de-greywash-dynamic/mini/dynamic-make-your-own-greywash-8-oz-set.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://cdn.shopify.com/s/files/1/1898/6511/files/blackandmixing1.jpg?v=1775763348",
+        "pagina_producto": "https://dynamiccolor.com/products/make-your-own-greywash",
+        "tipo_fuente": "oficial",
+        "original": "2048x2048"
+      },
+      "Dynamic Smoke Opaque Greys Set": {
+        "archivo": "img/productos/variantes/sets-de-greywash-dynamic/dynamic-smoke-opaque-greys-set.webp",
+        "mini": "img/productos/variantes/sets-de-greywash-dynamic/mini/dynamic-smoke-opaque-greys-set.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://cdn.shopify.com/s/files/1/1898/6511/files/allbottles-smoke.jpg?v=1775763515",
+        "pagina_producto": "https://dynamiccolor.com/products/dynamic-smoke-opaque-greys-set",
+        "tipo_fuente": "oficial",
+        "original": "2048x2048"
+      }
+    },
+    "tinta-blanca-dynamic": {
+      "Dynamic Non Mixing Heavy White": {
+        "archivo": "img/productos/variantes/tinta-blanca-dynamic/dynamic-non-mixing-heavy-white.webp",
+        "mini": "img/productos/variantes/tinta-blanca-dynamic/mini/dynamic-non-mixing-heavy-white.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://cdn.shopify.com/s/files/1/1898/6511/files/Heavy-white-dynamic-8oz.jpg?v=1769632315",
+        "pagina_producto": "https://dynamiccolor.com/products/non-mixing-heavy-white",
+        "tipo_fuente": "oficial",
+        "original": "3840x3840"
+      },
+      "Dynamic White": {
+        "archivo": "img/productos/variantes/tinta-blanca-dynamic/dynamic-white.webp",
+        "mini": "img/productos/variantes/tinta-blanca-dynamic/mini/dynamic-white.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://cdn.shopify.com/s/files/1/1898/6511/files/White-8oz-front-bottle.jpg?v=1775770047",
+        "pagina_producto": "https://dynamiccolor.com/products/white",
+        "tipo_fuente": "oficial",
+        "original": "2048x2048"
+      },
+      "Dynamic Triple White": {
+        "archivo": "img/productos/variantes/tinta-blanca-dynamic/dynamic-triple-white.webp",
+        "mini": "img/productos/variantes/tinta-blanca-dynamic/mini/dynamic-triple-white.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://cdn.shopify.com/s/files/1/1898/6511/files/triple-white-dynamic-8ozjpg.jpg?v=1775771215",
+        "pagina_producto": "https://dynamiccolor.com/products/triple-white",
+        "tipo_fuente": "oficial",
+        "original": "3840x3840"
+      }
+    },
+    "colores-sueltos-eternal-ink": {
+      "Lining Black": {
+        "archivo": "img/productos/variantes/colores-sueltos-eternal-ink/lining-black.webp",
+        "mini": "img/productos/variantes/colores-sueltos-eternal-ink/mini/lining-black.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://www.eternaltattooink.com/cdn/shop/products/Eternal_Ink_E01_LiningBlack_1oz_Swatch.jpg",
+        "pagina_producto": "https://www.eternaltattooink.com/pages/standard-colors-1",
+        "tipo_fuente": "oficial",
+        "original": "1296x1296"
+      },
+      "White": {
+        "archivo": "img/productos/variantes/colores-sueltos-eternal-ink/white.webp",
+        "mini": "img/productos/variantes/colores-sueltos-eternal-ink/mini/white.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://www.eternaltattooink.com/cdn/shop/products/Eternal_Ink_E31_White_1oz_Swatch.jpg",
+        "pagina_producto": "https://www.eternaltattooink.com/pages/standard-colors-1",
+        "tipo_fuente": "oficial",
+        "original": "1296x1296"
+      },
+      "Lipstick Red": {
+        "archivo": "img/productos/variantes/colores-sueltos-eternal-ink/lipstick-red.webp",
+        "mini": "img/productos/variantes/colores-sueltos-eternal-ink/mini/lipstick-red.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://www.eternaltattooink.com/cdn/shop/products/Eternal_Ink_E41_LipstickRed_1oz_Swatch.jpg",
+        "pagina_producto": "https://www.eternaltattooink.com/pages/standard-colors-1",
+        "tipo_fuente": "oficial",
+        "original": "1296x1296"
+      },
+      "Bumble Bee": {
+        "archivo": "img/productos/variantes/colores-sueltos-eternal-ink/bumble-bee.webp",
+        "mini": "img/productos/variantes/colores-sueltos-eternal-ink/mini/bumble-bee.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://www.eternaltattooink.com/cdn/shop/products/Eternal_Ink_E62_BumbleBee_1oz_Swatch.jpg",
+        "pagina_producto": "https://www.eternaltattooink.com/pages/standard-colors-1",
+        "tipo_fuente": "oficial",
+        "original": "1296x1296"
+      },
+      "Bright Orange": {
+        "archivo": "img/productos/variantes/colores-sueltos-eternal-ink/bright-orange.webp",
+        "mini": "img/productos/variantes/colores-sueltos-eternal-ink/mini/bright-orange.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://www.eternaltattooink.com/cdn/shop/products/Eternal_Ink_E08_BrightOrange_1oz_Swatch.jpg",
+        "pagina_producto": "https://www.eternaltattooink.com/pages/standard-colors-1",
+        "tipo_fuente": "oficial",
+        "original": "1296x1296"
+      },
+      "Lime Green": {
+        "archivo": "img/productos/variantes/colores-sueltos-eternal-ink/lime-green.webp",
+        "mini": "img/productos/variantes/colores-sueltos-eternal-ink/mini/lime-green.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://www.eternaltattooink.com/cdn/shop/products/Eternal_Ink_E20_LimeGreen_1oz_Swatch.jpg",
+        "pagina_producto": "https://www.eternaltattooink.com/pages/standard-colors-1",
+        "tipo_fuente": "oficial",
+        "original": "1296x1296"
+      },
+      "True Blue": {
+        "archivo": "img/productos/variantes/colores-sueltos-eternal-ink/true-blue.webp",
+        "mini": "img/productos/variantes/colores-sueltos-eternal-ink/mini/true-blue.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://www.eternaltattooink.com/cdn/shop/products/Eternal_Ink_E14_TrueBlue_1oz_Swatch.jpg",
+        "pagina_producto": "https://www.eternaltattooink.com/pages/standard-colors-1",
+        "tipo_fuente": "oficial",
+        "original": "1296x1296"
+      },
+      "Dark Brown": {
+        "archivo": "img/productos/variantes/colores-sueltos-eternal-ink/dark-brown.webp",
+        "mini": "img/productos/variantes/colores-sueltos-eternal-ink/mini/dark-brown.webp",
+        "ancho": 1200,
+        "alto": 1200,
+        "mini_ancho": 160,
+        "mini_alto": 160,
+        "chica": false,
+        "fuente_imagen": "https://www.eternaltattooink.com/cdn/shop/products/Eternal_Ink_E25_DarkBrown_1oz_Swatch.jpg",
+        "pagina_producto": "https://www.eternaltattooink.com/pages/standard-colors-1",
+        "tipo_fuente": "oficial",
+        "original": "1296x1296"
+      }
+    }
   }
 }

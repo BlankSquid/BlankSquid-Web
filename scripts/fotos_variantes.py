@@ -10,7 +10,7 @@ Formato esperado del manifest (manifest.json en esa carpeta), dos formas aceptad
   B) [{"slug": "…", "variante": "…", "archivo": "…", "fuente_imagen": "…", "pagina_producto": "…", "tipo_fuente": "…"}]
 Si no hay manifest.json, se aceptan archivos sueltos <slug>/<variante>.<ext> o <slug>__<variante>.<ext>,
 donde <variante> es el nombre de la variante en minúsculas, sin acentos y con guiones.
-Uso: python3 scripts/fotos_variantes.py"""
+Uso: python3 scripts/fotos_variantes.py [--solo slug1,slug2]"""
 import json
 import re
 import sys
@@ -22,6 +22,8 @@ ORIGEN = Path("/workspace/knowledge/sumi/fotos_variantes")
 DESTINO = RAIZ / "img" / "productos" / "variantes"
 FUENTES = RAIZ / "data" / "fotos_fuentes.json"
 EXT = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+# Llaves del manifest de Sumi que no son slugs del catálogo (slugs nuevos cancelados el 12-dic 13:00).
+ALIAS = {"eternal-colores-base": "colores-sueltos-eternal-ink"}
 
 
 def clave(s):
@@ -81,8 +83,15 @@ def main():
     from PIL import Image
     ops = opciones_por_slug()
     lista, modo = entradas(ops)
+    lista = [(ALIAS.get(slug, slug), var, arch, meta) for slug, var, arch, meta in lista]
+    # --solo slug1,slug2: procesa solo esos productos y conserva lo ya registrado de los demás.
+    solo = None
+    if "--solo" in sys.argv:
+        solo = set(sys.argv[sys.argv.index("--solo") + 1].split(","))
     nuevas, avisos = {}, []
     for slug, var, arch, meta in lista:
+        if solo is not None and slug not in solo:
+            continue
         if slug not in ops:
             avisos.append(f"{slug}: no es un producto con opciones")
             continue
@@ -118,6 +127,10 @@ def main():
             "fuente_imagen": meta.get("fuente_imagen", ""), "pagina_producto": meta.get("pagina_producto", ""),
             "tipo_fuente": meta.get("tipo_fuente", ""), "original": f"{w0}x{h0}",
         }
+    if solo is not None:
+        previas = dict(fuentes.get("variantes", {}))
+        previas.update(nuevas)
+        nuevas = previas
     fuentes["variantes"] = nuevas
     FUENTES.write_text(json.dumps(fuentes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Fotos de variante ({modo}): {sum(len(v) for v in nuevas.values())} en {len(nuevas)} productos")
