@@ -638,3 +638,4 @@ html:has(.pg-producto) { scroll-padding-top: calc(var(--header-h) + 60px); }
   .bloque, .pedido { max-width: 960px; }
 }
 
+.pp__cat a, .enlace { min-width: 44px; justify-content: center; }

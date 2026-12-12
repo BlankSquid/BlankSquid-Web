@@ -82,3 +82,11 @@ Catálogo completo como página propia, ficha de producto, contacto, aviso de pr
 | Aviso de privacidad, herramienta de correo y enlace de WhatsApp | Diego | Sin ellos el formulario no puede enviar. |
 | Validación del Tatuador de Línea fina (y de Piel) | Sumi | El copy la marca pendiente. |
 
+
+
+## Pendientes v10 (2026-12-12)
+- Permiso de cada proveedor para sus fotos antes de producción.
+- Fichas «sin verificar» (14) y [DUDA]: Sumi o Diego (Empire, Clean Cosmetics, Saferly, Metrex, Second Skin, Bishop, fuente Cheyenne, mixing Eternal, grip Kwadron, guantes Adenna).
+- Kuro Sumi: confirmar si se vende Outlining Ink o Fine Line Black. Alcohol: tipo y concentración.
+- Producción: necesita el «sí» de Diego.
+

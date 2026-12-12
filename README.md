@@ -71,3 +71,11 @@ El sitio `blanksquid` (ID `e2215a0b-9193-41eb-8f8b-c5c03c7af798`) ya existe y es
 ## Fuera de alcance (siguiente fase)
 
 Catálogo completo como página propia, ficha de producto, contacto, aviso de privacidad, blog, tienda, dominio propio, publicar como producción y conectar HubSpot CRM (el contenedor `#hubspot-placeholder` ya existe, vacío y oculto).
+
+
+## Página de producto v10 (2026-12-12)
+- Datos en data/catalogo.json v6 (campos: tipo, estado, presentaciones, especificaciones, modelos_detalle, detalles, opciones, complementarios, fuente). Ver la «nota» dentro del JSON.
+- scripts/aplicar_fichas_sumi.py: de un solo uso; registra cómo se armó la v6 desde las fichas de Sumi.
+- Fotos: img/productos/<slug>.webp y img/productos/mini/<slug>.webp; fuentes en data/fotos_fuentes.json (solo borrador, falta el permiso de los proveedores).
+- Pruebas: `python3 scripts/generar_catalogo.py --check`; `python3 -m http.server 8771` y luego `python3 scripts/revisar_enlaces.py http://127.0.0.1:8771/`; `node scripts/auditar_v10.mjs http://127.0.0.1:8771/ producto/<slug>/ 320,390,1440`.
+

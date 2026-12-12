@@ -121,3 +121,13 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 ### Added (base local, 2026-11-26)
 
 - `netlify.toml`, `scripts/preview.sh` (solo borradores; rechaza `--prod`), `robots.txt` (Disallow), `.env.example` sin valores y documentación.
+
+
+## v10 · 2026-12-12 (solo local, sin deploy)
+- Catálogo v6: fichas de Sumi (18 verificadas, 42 parciales, 4 genéricas, 14 sin verificar), correcciones aplicadas, complementarios (máx. 2) y listas de colores/variantes.
+- Página de producto tipo Amazon: pestañas fijas (Explorar, Detalles, Opiniones, Arriba), galería lista para fotos, selector de opción con chips, cantidad 1/2/3+, «Pedir por Instagram» (copia y abre DM), Lo más destacado + Ver más, acordeones de Especificaciones y Detalles adicionales, Comprados juntos (+ «Pedir los 3»), Productos similares, Opiniones vacías, anterior/siguiente y fuente.
+- Fotos de producto en webp (página y miniaturas de tarjetas), solo borrador.
+- --check: valida los campos nuevos, rechaza precio con valor, [DUDA], rutas internas, REACH/FDA/regulación, estéril/sterile, antimicrob, germicid, «Vegan» fuera de Spirit, «Comprar ahora»/carrito y calificaciones numéricas; también falla si una imagen referenciada no existe o no está en data/fotos_fuentes.json.
+- js/producto.js (solo páginas de producto). scripts/auditar_v10.mjs: desborde, texto < 14 px, áreas táctiles < 44 px, errores de consola y prueba del botón.
+- Capturas: capturas/2026-12-12_v10_*.png.
+

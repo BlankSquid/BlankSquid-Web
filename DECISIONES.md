@@ -289,3 +289,20 @@ Auditorías que no llegan a 100:
 - **Columna Piel:** sigue completa en la página propia, con el texto aprobado por Diego el 12-dic 00:09. `--check` no revisa palabras sanitarias en el HTML, así que no hubo que cambiar nada.
 - **Deploy:** borrador v8, deploy `6b1ce70184b4b8c33dea737e` (alias `borrador`, sin `--prod`). Producción sigue en 404.
 
+
+
+## 2026-12-12 · Página de producto v10 y catálogo v6 (decisiones de Diego)
+1. **Correcciones de Sumi:** se aplican TODAS las de revision_json (nombres, productos, modelos). Registro: data/correcciones_2026-12-12.md. Los slugs/URLs no cambian.
+2. **Empire y Clean Cosmetics** (Sumi no los encontró) se quedan en el catálogo con «Pregunta por detalles».
+3. **«Vegan»** se queda en Spirit: es el nombre oficial de la versión. --check solo lo permite en productos Spirit.
+4. **Botón de pedido:** sin carrito, sin «Comprar ahora» y sin pagos. «Pedir por Instagram» copia el texto (producto, marca, opción, cantidad), avisa «Texto copiado, pégalo en el chat» y abre https://ig.me/m/blanksquid.tats. Si no se puede copiar, deja el texto visible.
+5. **Colores:** se muestran los verificados, incluidos los 4 con aviso de retiro (Dynamic Highlighter Yellow, Dynamic Baby Blue, Intenze Lemon Yellow, Solid Diablo Red), sin insignia. Las listas incompletas llevan «Pregunta por más colores». Nota: en el catálogo no hay un producto de colores Dynamic, así que Highlighter Yellow y Baby Blue no aparecen en ninguna ficha.
+- Datos faltantes: «sin verificar», [DUDA] o vacío = «Pregunta por detalles». Sin precios, reseñas ni calificaciones inventadas. El modelo admite `precio` por opción, pero --check falla si trae un valor (hasta que Diego decida precios).
+- Sin claims de salud ni regulatorios: se quitaron «Sterile» (agujas Dragonhawk), «Antimicrobial» (jabón Tattoo Goo, que queda como «Jabón de aftercare Tattoo Goo»), «Germicidal» (MadaCide-FD), «Sun Block» (Dermalize Total Black) y las menciones REACH/regulación UE.
+- Selector con chips de texto: no hay códigos de color verificados, así que no se inventan muestras de color.
+
+## 2026-12-12 · Fotos de producto (pedido de Diego vía Sumi, 11:43)
+- 68 fotos de Sumi (sitios de marca o distribuidores) en img/productos/<slug>.webp (1200 px máx.) e img/productos/mini/ (400 px). La fuente de cada una está en data/fotos_fuentes.json.
+- **Las fotos de marca se permiten SOLO en el borrador.** Antes de producción hay que pedir permiso a cada proveedor. Traen el logo de la marca.
+- Las 10 sin foto conservan el ícono de la categoría. Las 4 menores de 600 px (las 2 de Spirit, Dermalize y el butter de Tattoo Goo) se muestran a su tamaño, sin ampliar.
+
