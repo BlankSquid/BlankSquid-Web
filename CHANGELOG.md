@@ -5,6 +5,19 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 
 ## [Unreleased]
 
+### Added (catálogo v5: páginas de categoría y de producto, 2026-12-11, solo local)
+
+- Pedido de Diego («necesito que la página funcione…»): cada tarjeta del inicio lleva a `categoria/<slug>/` (cuadrícula de productos estilo tienda: recuadro con imagen o ícono, nombre, marca y botón «Ver producto») y cada recuadro lleva a `producto/<slug>/` (nombre, marca, categoría, descripción, modelos o configuraciones, «Cómo hacer tu pedido» y el botón «Cotiza por DM» al mismo canal de siempre).
+- `data/catalogo.json` v5: 7 categorías y 74 productos, uno por marca cuando el producto tiene varias (p. ej. guantes de nitrilo Ambiderm, Adenna y Gorilla). Sin precios, SKU, logos ni World Famous.
+- `scripts/generar_catalogo.py` genera inicio, 7 páginas de categoría y 74 de producto, y `--check` valida todo (precio, `$`, World Famous, «tentativo», afirmaciones sanitarias, fotos y enlaces internos rotos).
+- `scripts/revisar_enlaces.py`: rastreador local que revisa que cada enlace y recurso interno responda 200.
+- `scripts/preview.sh` ahora copia también `categoria/` y `producto/`. No se corrió: nada se subió.
+
+### Removed
+
+- Todas las etiquetas y notas «tentativo/a» del sitio («Productos tentativos», «Marcas tentativas», «Lista y marcas tentativas»). Las listas de la v4 en el inicio se sustituyen por el enlace «Ver productos (N)».
+- Interruptor `--con-marcas` / `--sin-marcas`: Diego decidió que sí van marcas; `"mostrar_marcas"` debe ser `true`.
+
 ### Changed (catálogo v4, 2026-12-11, solo local)
 
 - `data/catalogo.json` v4: 7 tarjetas (Cartuchos, Agujas, Desechables, Tintas, Máquinas, Fuentes pedales y cables, PMU), con los textos pedidos por Diego vía Mate. Alcohol, Mesas, Pedales y Vendas dejan de ser tarjetas; sus SVG siguen en `img/iconos/`.

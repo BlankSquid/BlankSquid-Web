@@ -10,11 +10,13 @@ Sitio estático de una sola página de BlankSquid, la distribuidora de insumos p
 ## Estructura
 
 ```
-index.html            inicio (catálogo generado entre marcadores desde data/catalogo.json)
+index.html            inicio (tarjetas de categoría generadas entre marcadores desde data/catalogo.json)
+categoria/<slug>/     una página por categoría (generada): cuadrícula de productos
+producto/<slug>/      una página por producto (generada): descripción y cómo pedir
 404.html  robots.txt  og-image.png  favicon-32.png  apple-touch-icon.png  icon-512.png
 css/estilos.css       estilos (tokens, breakpoints 768 y 1120 px)
 js/menu.js            único JS: menú móvil
-data/catalogo.json    categorías editables, SIN precios
+data/catalogo.json    categorías y productos editables (v5), SIN precios
 fonts/                Barlow Condensed 700 y Montserrat 400/600 (WOFF2, subset latino) + licencias OFL
 img/logos/            SVG oficiales (secundario en header, principal en pie, Blank en hero)
 img/ilustraciones/    poses de Blank (WebP, de Skin)
@@ -30,11 +32,12 @@ cd /workspace/projects/blanksquid-web
 python3 -m http.server 8765      # http://127.0.0.1:8765/
 ```
 
-## Editar categorías
+## Editar categorías y productos
 
-1. Edita `data/catalogo.json` (campos `id`, `nombre`, `descripcion`, `imagen` [reservado, sin uso], `icono` [SVG en `img/iconos/`], `orden`, `visible`). **Sin precios, SKU, marcas ni afirmaciones sanitarias.**
-2. Corre `python3 scripts/generar_catalogo.py` (v4: campos opcionales `iconos`, `productos`, `marcas`; `mostrar_marcas` true/false en el JSON, por defecto false; `--con-marcas`/`--sin-marcas` solo para esa corrida) (reescribe el bloque entre `<!-- catalogo:inicio -->` y `<!-- catalogo:fin -->` en `index.html`; rechaza campos de precio). `--check` verifica que no esté desfasado.
-3. Haz commit de `data/catalogo.json` e `index.html`.
+1. Edita `data/catalogo.json` (v5). Categoría: `id`/`slug`, `nombre`, `descripcion`, `icono`, `iconos` (fila de íconos, opcional), `orden`, `visible`, `productos`. Producto: `slug` (único), `nombre`, `marca` (vacía si no lleva), `descripcion` (1–3 frases), `variantes` (lo que el cliente indica al pedir), `modelos` (opcional), `foto` (opcional, en `img/productos/`). **Sin precios, SKU, logos, World Famous ni afirmaciones sanitarias.**
+2. Corre `python3 scripts/generar_catalogo.py`: reescribe el bloque del inicio y las carpetas `categoria/` y `producto/` (borra las páginas que ya no tienen datos). `--check` falla si algo está desfasado, trae palabras o campos prohibidos o hay enlaces rotos.
+3. Revisa en local: `python3 -m http.server 8767` y, en otra terminal, `python3 scripts/revisar_enlaces.py http://127.0.0.1:8767/`.
+4. Haz commit del JSON y de lo generado.
 
 ## Cambiar el destino de «Cotiza por DM» (cuando Diego pase el número de WhatsApp)
 

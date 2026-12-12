@@ -57,3 +57,16 @@ Catálogo completo como página propia, ficha de producto, contacto, aviso de pr
 | [PENDIENTE: aftercare.svg nuevo de Skin] | Skin | Skin lo está rehaciendo con el mismo nombre en `img/iconos/nuevos/`. Cuando llegue, volver a correr el generador. |
 | [PENDIENTE: subir el catálogo v4 al borrador] | Diego (sí explícito) | Solo local. El borrador se sube cuando Diego lo apruebe; producción nunca sin su «sí» aparte. |
 | [PENDIENTE: aprobar listas de productos tentativos] | Diego | Incluye «Agujas de barra (por confirmar)» y «Máquinas PMU» (opcional). |
+
+## Catálogo v5 (2026-12-11, solo local, esperando capturas y OK de Diego)
+
+| Pendiente | Dueño | Notas |
+| --- | --- | --- |
+| Revisar las 74 descripciones y los nombres de producto | Sumi o Diego | Son textos cortos y neutros hechos desde `catalogo_productos.md`; nadie con conocimiento del producto los ha validado. |
+| Fotos de producto | Diego / Skin | Hoy todos los recuadros llevan el ícono de la categoría. Para agregar una: poner el archivo en `img/productos/` y llenar `foto` en el JSON. |
+| Confirmar si se llevan «Agujas de barra» | Diego | Antes iban «por confirmar»; en la v5 salen como producto normal (Kingpin, Dragonhawk) porque Diego pidió quitar lo tentativo. |
+| Confirmar «Máquinas PMU» (Microbeau, Bronc PMU) y las mesas y camillas (TATSoul, Comfort Soul) | Diego | Venían como opcionales o «bajo pedido». |
+| Subir la v5 al borrador | Diego (sí explícito) | No se ha subido. Producción, con «sí» aparte. |
+| Texto de introducción del catálogo («Un adelanto de lo que cotizamos…») | Echo / Mate | Sigue el texto aprobado; con catálogo completo quizá convenga cambiar «adelanto». |
+| Datos de pago y entrega | Diego | El pedido hoy es solo por DM de Instagram; no hay WhatsApp, pago ni entrega publicados. |
+

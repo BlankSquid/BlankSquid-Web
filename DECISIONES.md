@@ -245,3 +245,19 @@ Auditorías que no llegan a 100:
 - **Verificación:** el borrador responde 200 y su HTML coincide con el `index.html` local (SHA-1 `20730928cf5e1cef2be694aeebb2c61e5c54d7cb`). Muestra «Marcas tentativas» y «Lista y marcas tentativas». `https://blanksquid.netlify.app/` responde 404: **no hay producción**. La salida de Netlify dijo «Context: production», pero la URL publicada es la del alias `borrador` y producción sigue sin publicar.
 - **Producción:** sigue necesitando un «sí» aparte de Diego.
 
+## 2026-12-11 · Catálogo v5: categorías y productos como páginas (solo local, sin deploy)
+
+- **Pedido:** Diego, 19:53: que al tocar una categoría se vea una lista de productos individuales (estilo tienda, como su captura de referencia), sin foto si no hay, sin marcarlo como tentativo, con producto, nombre y marca en cada recuadro, y que cada recuadro lleve a una ventana del producto con descripción y lo necesario para pedir. Primero capturas, luego su aprobación para subir. No se corrió `preview.sh` ni ningún comando de Netlify.
+- **Sin base de datos ni JS:** HTML estático generado por `scripts/generar_catalogo.py`. Rutas relativas (`../../css/…`, `../../producto/<slug>/`), así que funcionan igual con `python3 -m http.server` y en Netlify (URL con barra final, `index.html` por carpeta).
+- **Un producto por marca:** donde una línea tiene varias marcas se separó (Guantes de nitrilo — Ambiderm / Adenna / Gorilla). Cubrebocas, alcohol, vaselina y contenedor RPBI van sin marca (línea de marca vacía), como pidió Diego, sin la palabra «certificados».
+- **Cartuchos:** un producto por marca (Kwadron; Cheyenne Craft y Cheyenne Safety; Bishop Da Vinci; Emalla; Empire; Dragonhawk/Mast) y las configuraciones RL, RS, M1 y RM como lista dentro de la página, porque los archivos de Sumi no dicen qué marca tiene qué configuración y no se inventó esa tabla. Mismo criterio en Máquinas (un producto por marca con sus modelos de referencia).
+- **Sin foto:** el recuadro muestra el ícono de la categoría sobre gris neutro, con `aria-hidden`. `foto` es opcional por producto (`img/productos/`); si se llena, `--check` exige que el archivo exista.
+- **Descripciones:** 1–3 frases tomadas de las descripciones de `catalogo_productos.md` (qué es y para qué se usa), sin especificaciones, sin precios y sin afirmaciones sanitarias. El generador rechaza «estéril», «certificado», «hipoalergénico», «seguro para la piel» y similares.
+- **Cómo hacer tu pedido:** se usa el único canal que el sitio tiene hoy (DM de Instagram `ig.me/m/blanksquid.tats`). Pasos: tocar «Cotiza por DM», escribir producto y marca, indicar cantidad y la variante que aplique (campo `variantes` por producto), y esperar la respuesta con la cotización. No se inventaron teléfonos, WhatsApp, formas de pago, tiempos ni zonas de entrega.
+- **Inicio:** las tarjetas ya no muestran la lista de productos; el título es el enlace (toda la tarjeta es clicable) y abajo dice «Ver productos (N)». Se conserva la fila de íconos de Desechables. Se quitó la nota «Lista y marcas tentativas». El texto de introducción («Un adelanto de lo que cotizamos…») y los textos de microblading no se tocaron.
+- **Marcas:** `"mostrar_marcas"` queda en `true` y es obligatorio; las banderas `--con-marcas`/`--sin-marcas` se retiraron, porque con marcas ocultas varios productos quedarían con el mismo nombre.
+- **--check ampliado:** valida datos (precio, SKU, `$`, MXN, World Famous, «tentativo», afirmaciones sanitarias, logos, slugs únicos, fotos) y que las páginas generadas coincidan con el JSON y no tengan enlaces ni anclas rotos.
+- **Rastreador:** `scripts/revisar_enlaces.py` contra `http.server` local: 82 páginas HTML, 103 URLs internas, 0 errores.
+- **`preview.sh`:** ahora copia `categoria/` y `producto/` al directorio de subida. Sigue rechazando `--prod`.
+- **Sigue siendo borrador:** `noindex` en las páginas nuevas (igual que el inicio). Producción requiere un «sí» aparte de Diego.
+
