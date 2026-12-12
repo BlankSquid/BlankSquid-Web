@@ -261,3 +261,16 @@ Auditorías que no llegan a 100:
 - **`preview.sh`:** ahora copia `categoria/` y `producto/` al directorio de subida. Sigue rechazando `--prod`.
 - **Sigue siendo borrador:** `noindex` en las páginas nuevas (igual que el inicio). Producción requiere un «sí» aparte de Diego.
 
+## 2026-12-11 · Sección BlInk, edición 01 (solo local, sin deploy)
+
+- **Pedido:** Echo transmitió el pedido de Diego (t85u) de agregar BlInk al borrador. La tarea llegó como «solo local» porque Diego no había aprobado la subida directamente.
+- **Columna Piel retenida:** el copy cita a la FDA sobre tintas contaminadas y la palabra «estéril», y habla de formaldehído y reacciones alérgicas. La regla del sitio es no publicar afirmaciones de salud ni de seguridad sanitaria. Se dejaron la etiqueta PIEL y el título, y el cuerpo dice «Columna en revisión.» hasta que Diego lo apruebe expresamente. El brief pedía no esconderlo sin consultar a Echo; queda reportado.
+- **Fuente de Línea fina:** se quitó la URL de La Lista porque el propio copy la marca [PENDIENTE: abrir y confirmar]; se dejó el texto «Fuente de la tendencia: nota viral del 3–5 dic 2026 reseñada por el Tatuador (La Lista)».
+- **Índice:** el copy dice «Cartón» como cuarto enlace y el brief dice «Zona de Recreo»; se usó «Cartón» (copy tal cual), apuntando a `#blink-recreo`.
+- **Formulario:** opción sin JS del brief. No hay `js/blink.js`.
+- **Cierre:** el brief lo llama `footer.blink__close`, pero el generador copia el primer `<footer>` de `index.html` a las páginas de categoría y producto. Al regenerar, ese cierre reemplazó el pie del sitio en las 81 páginas. Se cambió a `<div class="blink__close">` y se regeneró; el pie volvió a su lugar.
+- **Logo:** recorte de márgenes negros vacíos (con 24 px de margen) y WebP calidad 90: 36 KB, diferencia máxima de 12/255 por canal, sin cambios visibles. No se usó ningún derivado de Skin.
+- **Crema `#F2EBDD`:** propuesta de Skin, pendiente de medir contra la demo de Diego.
+- **Marcadores de imagen:** cajas grises sin `<img>`, porque un `src` a un archivo inexistente daría 404 y el rastreador lo marcaría. Cada caja lleva `role="img"` con el alt provisional del brief.
+- **Fuentes:** solo las locales del sitio. Sin amarillo en BlInk.
+

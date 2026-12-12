@@ -5,6 +5,15 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 
 ## [Unreleased]
 
+### Added (sección BlInk, edición 01, 2026-12-11 23:49, solo local)
+
+- Sección `#blink` en el inicio, entre `#catalogo` y `#en-monterrey`, con formato de periódico: cabezal negro con el logo BlInk de Diego, «El periódico del tatuaje», «Edición No. 1 · Borrador», etiqueta «Borrador · Edición de prueba», índice de anclas, editorial, tres columnas, Zona de Recreo, Suscríbete y cierre con Fuentes. Link «BlInk» en el menú del inicio y de las 81 páginas generadas.
+- Copy de `edicion_01.md` (parte «COPY WEB») tal cual, salvo la columna Piel: su texto trata de higiene y seguridad sanitaria y no se publica sin OK expreso de Diego; la columna muestra su etiqueta, su título y «Columna en revisión.».
+- Formulario sin envío y sin JS: sin `action`, sin atributo de Netlify, botón `type="button"` con `aria-disabled="true"` y el aviso fijo «Esto es un borrador. Aún no estamos enviando nada.».
+- Logo: copia del original de Diego, recortada en los márgenes negros y convertida a WebP (36 KB), en `img/logos/blink-logo.webp`.
+- Imágenes de la tira y el meme: marcadores grises; los archivos de Nex aún no están.
+- No se subió nada a Netlify.
+
 ### Deploy (borrador v6 Tintas, 2026-12-11 23:38)
 
 - Con el sí de Diego (23:37, «Sí, Dexter puede subir al borrador los cambios de la tarjeta Tintas (con marcas, sin precios, no producción)») se subió la v6 al borrador con `./scripts/preview.sh --alias=borrador` (sin `--prod`): deploy `6b1cddca3a2a472cf9655378` en https://borrador--blanksquid.netlify.app. `/categoria/tintas/` (14 productos) y `/producto/tinta-blanca-dynamic/` responden 200; el slug viejo `/producto/tintas-de-color-eternal-ink/` da 404 y nada enlaza a él. Rastreador sobre el sitio publicado: 86 páginas, 107 URLs internas, 0 errores. Producción `https://blanksquid.netlify.app/` sigue en 404.
