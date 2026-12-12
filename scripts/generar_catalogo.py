@@ -227,7 +227,7 @@ def base_inicio():
 def reescribir(fragmento, root):
     """Convierte las rutas del header/footer de index.html a rutas desde una subcarpeta."""
     fragmento = re.sub(r'href="#', f'href="{root}#', fragmento)
-    fragmento = re.sub(r'(src|href)="(img|css|js|fonts)/', lambda m: f'{m.group(1)}="{root}{m.group(2)}/', fragmento)
+    fragmento = re.sub(r'(src|href)="(img|css|js|fonts|blink)/', lambda m: f'{m.group(1)}="{root}{m.group(2)}/', fragmento)
     return fragmento
 
 

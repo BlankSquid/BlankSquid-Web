@@ -280,3 +280,11 @@ Auditorías que no llegan a 100:
 - **`--check`:** no hizo falta cambiarlo. La revisión de afirmaciones sanitarias (`CLAIMS`, que incluye «estéril») solo se aplica a los textos de `data/catalogo.json`; en `index.html` solo revisa la palabra «tentativo/a» y los enlaces internos. `--check` pasó con el texto de Piel. El catálogo y los productos siguen rechazando esas palabras igual que antes.
 - **Excepción:** queda limitada a la sección BlInk y a este texto aprobado. No se extiende al catálogo.
 
+## 2026-12-12 · BlInk en su propia página (v8)
+
+- **Pedido:** Diego, 00:15: «Cambia para que no esté todo hasta abajo, mejor agrega un botón para ir directo a otra ventana que sea exclusiva para Blink».
+- **Página:** `blink/index.html`, escrita a mano (el generador no la toca). Encabezado y pie copiados del inicio con rutas `../`. El menú «BlInk» dentro de esa página apunta a `./`.
+- **Bloque del inicio:** logo, «El periódico del tatuaje · Edición No. 1» (textos del copy) y botón «Leer BlInk». No hay texto de adelanto en el copy, así que no se inventó ninguno. El bloque dice «Edición No. 1» sin «Borrador»; la página conserva «Edición No. 1 · Borrador» y la etiqueta «Borrador · Edición de prueba».
+- **Botón:** el estilo de enlaces de BlInk pintaba el texto de negro; se forzó blanco sobre morado.
+- **Columna Piel:** sigue completa en la página propia, con el texto aprobado por Diego el 12-dic 00:09. `--check` no revisa palabras sanitarias en el HTML, así que no hubo que cambiar nada.
+

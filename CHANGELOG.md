@@ -5,6 +5,13 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 
 ## [Unreleased]
 
+### Changed (BlInk en página propia, v8, 2026-12-12 00:15, local)
+
+- Pedido de Diego (00:15): «mejor agrega un botón para ir directo a otra ventana que sea exclusiva para Blink». La edición completa de BlInk pasó a `blink/index.html`, con el encabezado, el menú y el pie del sitio y el enlace «← Volver al inicio». Las anclas internas (Piel, Línea fina, Ojo al mercado, Cartón) siguen funcionando dentro de esa página.
+- En el inicio, entre el catálogo y «En Monterrey», queda un bloque corto: logo BlInk, «El periódico del tatuaje · Edición No. 1» y el botón morado «Leer BlInk» hacia `blink/`.
+- El enlace «BlInk» del menú apunta a `blink/` en el inicio y a `../../blink/` en las páginas de categoría y producto. El generador ahora ajusta también las rutas `blink/` del encabezado.
+- `scripts/preview.sh` copia también `blink/`.
+
 ### Deploy (borrador v7 BlInk, 2026-12-12 00:10)
 
 - Diego aprobó el texto de la columna Piel y la subida de BlInk al borrador (2026-12-12 00:09, «Súbela con la columna Piel completa, apruebo ese texto»). Se subió con `./scripts/preview.sh --alias=borrador` (sin `--prod`): deploy `6b1ce56cc88d087d63ea786a` en https://borrador--blanksquid.netlify.app. `#blink` muestra la columna Piel completa y las imágenes (200). Rastreador sobre el sitio publicado: 86 páginas, 112 URLs internas, 0 errores. Producción `https://blanksquid.netlify.app/` sigue en 404.

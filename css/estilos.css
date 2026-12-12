@@ -489,3 +489,14 @@ a { color: inherit; }
 .blink__col-fuentes { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--blink-niebla); font-size: 16px; line-height: 24px; }
 .blink__col-fuentes ul { margin: 0; padding-left: 1.2em; list-style: disc; }
 .blink__col-fuentes li { margin-bottom: 6px; overflow-wrap: anywhere; }
+
+/* BlInk: bloque corto en el inicio + página propia blink/ (v8) */
+.blink--teaser .blink-teaser { text-align: center; }
+.blink-teaser__cta { margin: 0 !important; padding: 24px 20px 28px; display: flex; justify-content: center; }
+.blink-teaser__btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; width: 100%; max-width: 360px; }
+.blink-teaser__btn:hover { background: #7a2ef0; }
+.blink-teaser .blink__title a { display: inline-block; }
+.blink-volver { padding-top: 18px; }
+.blink-volver a { color: var(--blanco); font-weight: 600; }
+.blink-page, body:has(> main#contenido > .blink-volver) { background: var(--negro); }
+.blink a.blink__btn, .blink a.blink__btn:visited { color: #fff; }
