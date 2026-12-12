@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mesa o camilla · TATSoul | BlankSquid</title>
-<meta name="description" content="Mesa o camilla · TATSoul. Mesas y camillas de TATSoul para el estudio. Se cotizan bajo pedido. Cotiza por DM en BlankSquid, Monterrey.">
+<title>TATSoul Tattoo Client Chairs · TATSoul | BlankSquid</title>
+<meta name="description" content="TATSoul Tattoo Client Chairs · TATSoul. Sillones y camas TATSoul para el estudio. Se cotizan bajo pedido. Pide por Instagram en BlankSquid, Monterrey.">
 <meta name="theme-color" content="#111111">
 <!-- BORRADOR: sin indexar hasta que Diego apruebe publicar (igual que index.html). -->
 <meta name="robots" content="noindex, nofollow">
@@ -15,7 +15,7 @@
 <link rel="preload" href="../../fonts/montserrat-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/estilos.css">
 </head>
-<body>
+<body class="pg-producto">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <header id="encabezado" class="header">
@@ -39,30 +39,91 @@
 </header>
 
 <main id="contenido">
-  <section class="section light pp-sec">
+  <section class="section light pp-sec" id="arriba">
     <div class="wrap">
-      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="../../">Inicio</a></li><li><a href="../../#catalogo">Catálogo</a></li><li><a href="../../categoria/maquinas/">Máquinas</a></li><li><span aria-current="page">Mesa o camilla</span></li></ol></nav>
-      <div class="pp">
-        <div class="pp__img"><span class="ph" aria-hidden="true"><svg class="ph__svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(35 12 12)"><rect x="9" y="1.5" width="6" height="12.5" rx="3"/><path d="M9 9.5h6M10 14l1.2 4h1.6L14 14M12 18v4.5"/></g></svg></span></div>
+      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="../../">Inicio</a></li><li><a href="../../#catalogo">Catálogo</a></li><li><a href="../../categoria/maquinas/">Máquinas</a></li><li><span aria-current="page">TATSoul Tattoo Client Chairs</span></li></ol></nav>
+    </div>
+    <nav class="tabs" aria-label="Secciones del producto">
+      <div class="wrap tabs__row">
+        <a class="tabs__a" href="#explorar">Explorar</a>
+        <a class="tabs__a" href="#detalles">Detalles</a>
+        <a class="tabs__a" href="#opiniones">Opiniones</a>
+        <a class="tabs__a tabs__arriba" href="#arriba" aria-label="Volver arriba">↑ Arriba</a>
+      </div>
+    </nav>
+    <div class="wrap">
+      <div class="pp" id="explorar" data-estado="parcial">
+        <div class="pp-galeria" data-galeria>
+          <div class="pp__img"><img class="prod__foto" src="../../img/productos/mesa-o-camilla-tatsoul.webp" alt="TATSoul Tattoo Client Chairs TATSoul" width="700" height="700" fetchpriority="high" decoding="async"></div>
+          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <ul class="pp-galeria__mini" hidden></ul>
+        </div>
         <div class="pp__info">
-          <p class="pp__cat"><a href="../../categoria/maquinas/">Máquinas</a></p>
-          <h1 class="pp__h1">Mesa o camilla</h1>
+          <p class="pp__cat"><a href="../../categoria/maquinas/">Máquinas</a> <span class="pp__tipo">· Mesa o camilla</span></p>
+          <h1 class="pp__h1">TATSoul Tattoo Client Chairs</h1>
           <p class="pp__marca"><span>Marca:</span> TATSoul</p>
-          <p class="pp__desc">Mesas y camillas de TATSoul para el estudio. Se cotizan bajo pedido.</p>
+          <p class="pp__desc">Sillones y camas TATSoul para el estudio. Se cotizan bajo pedido.</p>
           
-          <a class="btn btn--primary pp__cta" href="https://ig.me/m/blanksquid.tats" rel="noopener">Cotiza por DM</a>
+          <form class="compra" data-compra data-nombre="TATSoul Tattoo Client Chairs" data-marca="TATSoul" data-etiqueta="" data-indica="modelo, medidas o características que buscas" onsubmit="return false">
+          
+          <fieldset class="cant">
+            <legend class="sel__l">Cantidad</legend>
+            <div class="cant__ops">
+              <label class="chip"><input type="radio" name="cantidad" value="1" checked><span>1</span></label>
+              <label class="chip"><input type="radio" name="cantidad" value="2"><span>2</span></label>
+              <label class="chip"><input type="radio" name="cantidad" value="3+"><span>3+</span></label>
+              <label class="cant__num"><span class="sr">Cantidad exacta</span><input type="number" name="cantidad_num" min="3" max="999" value="3" inputmode="numeric"></label>
+            </div>
+          </fieldset>
+          <a class="btn btn--primary btn-ig pp__cta" href="https://ig.me/m/blanksquid.tats" rel="noopener" data-pedido>Pedir por Instagram</a>
+          <p class="toast" role="status" aria-live="polite" data-toast hidden></p>
+          <details class="texto-pedido" data-texto-wrap><summary>Ver el texto del pedido</summary><textarea readonly rows="6" data-texto aria-label="Texto del pedido">Hola BlankSquid, quiero pedir: TATSoul Tattoo Client Chairs · TATSoul</textarea></details>
+          </form>
         </div>
       </div>
+      <nav class="prevsig" aria-label="Otros productos de Máquinas">
+        <a class="prevsig__a" href="../../producto/maquina-para-tatuar-dragonhawk-mast/" rel="prev"><span class="prevsig__f" aria-hidden="true">←</span><span><span class="prevsig__l">Anterior</span><span class="prevsig__n">Mast Tour y Mast Fold 2 Pro</span></span></a>
+        <a class="prevsig__a prevsig__a--sig" href="../../producto/mesa-o-camilla-comfort-soul/" rel="next"><span><span class="prevsig__l">Siguiente</span><span class="prevsig__n">ComfortSoul Solara Elite</span></span><span class="prevsig__f" aria-hidden="true">→</span></a>
+      </nav>
+      <section class="bloque" aria-labelledby="juntos-t">
+        <h2 id="juntos-t" class="bloque__t">Comprados juntos habitualmente</h2>
+        <div class="juntos"><a class="mini" href="../../producto/mesa-o-camilla-tatsoul/"><span class="mini__eti">Este producto</span><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/mesa-o-camilla-tatsoul.webp" alt="TATSoul Tattoo Client Chairs TATSoul" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">TATSoul Tattoo Client Chairs</span><span class="mini__m">TATSoul</span></a><span class="juntos__mas" aria-hidden="true">+</span><a class="mini" href="../../producto/pedal-tatsoul/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/pedal-tatsoul.webp" alt="TATSoul Gen 2 Premium Foot Switch TATSoul" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">TATSoul Gen 2 Premium Foot Switch</span><span class="mini__m">TATSoul</span></a><span class="juntos__mas" aria-hidden="true">+</span><a class="mini" href="../../producto/barrier-film-saferly/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/barrier-film-saferly.webp" alt="Barrier film Saferly" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Barrier film</span><span class="mini__m">Saferly</span></a></div>
+        <ul class="juntos__razones"><li><strong>TATSoul Gen 2 Premium Foot Switch:</strong> Parte de armar la estación completa.</li><li><strong>Barrier film:</strong> Para cubrir la camilla o mesa entre clientes.</li></ul>
+        <a class="btn btn--primary btn-ig" href="https://ig.me/m/blanksquid.tats" rel="noopener" data-pedido-combo="TATSoul Tattoo Client Chairs (TATSoul) | TATSoul Gen 2 Premium Foot Switch (TATSoul) | Barrier film (Saferly)">Pedir los 3 por Instagram</a>
+      </section>
+
+      <section class="bloque" id="detalles" aria-labelledby="destacado-t">
+        <h2 id="destacado-t" class="bloque__t">Lo más destacado</h2>
+        <table class="tabla tabla--dest"><tbody><tr><th scope="row">Marca</th><td>TATSoul</td></tr><tr><th scope="row">Tipo</th><td>Mesa o camilla</td></tr><tr><th scope="row">Presentación</th><td><span class="pregunta">Pregunta por detalles</span></td></tr><tr><th scope="row">Al pedir, indica</th><td>modelo, medidas o características que buscas</td></tr></tbody></table>
+        <h3 class="pp__sub">Acerca de este producto</h3><ul class="pp__lista"><li>Estaciones que pasan de asiento a cama horizontal (full-conversion).</li></ul>
+        <details class="acor"><summary>Especificaciones del producto</summary><div class="acor__c"><p><span class="pregunta">Pregunta por detalles</span></p></div></details>
+        <details class="acor"><summary>Detalles adicionales</summary><div class="acor__c"><h3 class="pp__sub">Categoría</h3><p><a class="enlace" href="../../categoria/maquinas/">Máquinas</a></p></div></details>
+        <p class="fuente">Fuente: TATSoul (sitio oficial): <a href="https://www.tatsoul.com/collections/tattoo-client-chairs" rel="noopener nofollow">tatsoul.com</a>. Consultado el 12-dic-2026.</p>
+      </section>
 
       <section class="pedido" aria-labelledby="pedido-t">
         <h2 id="pedido-t" class="pedido__t">Cómo hacer tu pedido</h2>
         <ol class="pedido__pasos">
-          <li>Toca <strong>Cotiza por DM</strong>: se abre el mensaje directo de Instagram de @blanksquid.tats.</li>
-          <li>Escribe el producto y la marca: <strong>Mesa o camilla (TATSoul)</strong>.</li>
-          <li>Indica cantidad y, según aplique: modelo, medidas o características que buscas.</li>
-          <li>Te respondemos por el mismo mensaje con la cotización.</li>
+          <li>Elige la cantidad. Si hace falta, indica también: modelo, medidas o características que buscas.</li>
+          <li>Toca <strong>Pedir por Instagram</strong>: copiamos el texto de tu pedido y se abre el chat de @blanksquid.tats.</li>
+          <li>Pega el texto en el chat y envíalo.</li>
+          <li>Te respondemos por el mismo chat con la cotización y la disponibilidad.</li>
         </ol>
-        <p class="pedido__nota">En el sitio no mostramos precios: se cotiza por mensaje.</p>
+        <p class="pedido__nota">No hay pagos en línea: todo se cotiza y se confirma por mensaje.</p>
+      </section>
+
+      <section class="bloque" id="opiniones" aria-labelledby="opiniones-t">
+        <h2 id="opiniones-t" class="bloque__t">Opiniones de clientes</h2>
+        <div class="opiniones">
+          <p class="opiniones__est"><span class="estrella" aria-hidden="true">★</span><span class="estrella" aria-hidden="true">★</span><span class="estrella" aria-hidden="true">★</span><span class="estrella" aria-hidden="true">★</span><span class="estrella" aria-hidden="true">★</span><span class="sr">Sin calificaciones todavía</span></p>
+          <p class="opiniones__t">Aún no hay opiniones</p>
+          <p class="opiniones__d">Cuando haya opiniones reales de clientes, aparecerán aquí.</p>
+        </div>
+      </section>
+
+      <section class="bloque" aria-labelledby="similares-t">
+        <h2 id="similares-t" class="bloque__t">Productos similares</h2>
+        <ul class="tira"><li><a class="mini" href="../../producto/maquina-para-tatuar-cheyenne/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/maquina-para-tatuar-cheyenne.webp" alt="Cheyenne SOL Nova Unlimited y HAWK Pen 2 Cheyenne" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Cheyenne SOL Nova Unlimited y HAWK Pen 2</span><span class="mini__m">Cheyenne</span></a></li><li><a class="mini" href="../../producto/maquina-para-tatuar-fk-irons/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/maquina-para-tatuar-fk-irons.webp" alt="FK Irons Flux Max FK Irons" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">FK Irons Flux Max</span><span class="mini__m">FK Irons</span></a></li><li><a class="mini" href="../../producto/maquina-para-tatuar-bishop/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/maquina-para-tatuar-bishop.webp" alt="Máquina para tatuar Bishop" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Máquina para tatuar</span><span class="mini__m">Bishop</span></a></li><li><a class="mini" href="../../producto/maquina-para-tatuar-ez/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/maquina-para-tatuar-ez.webp" alt="EZ EvoTech y Portex Generation 2S (P2S) EZ Tattoo" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">EZ EvoTech y Portex Generation 2S (P2S)</span><span class="mini__m">EZ Tattoo</span></a></li><li><a class="mini" href="../../producto/maquina-para-tatuar-bronc/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/maquina-para-tatuar-bronc.webp" alt="BRONC V2 Wireless Tattoo Pen Bronc" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">BRONC V2 Wireless Tattoo Pen</span><span class="mini__m">Bronc</span></a></li><li><a class="mini" href="../../producto/maquina-para-tatuar-dragonhawk-mast/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/maquina-para-tatuar-dragonhawk-mast.webp" alt="Mast Tour y Mast Fold 2 Pro Mast (Dragonhawk)" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Mast Tour y Mast Fold 2 Pro</span><span class="mini__m">Mast (Dragonhawk)</span></a></li><li><a class="mini" href="../../producto/mesa-o-camilla-comfort-soul/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/mesa-o-camilla-comfort-soul.webp" alt="ComfortSoul Solara Elite ComfortSoul" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">ComfortSoul Solara Elite</span><span class="mini__m">ComfortSoul</span></a></li></ul>
       </section>
 
       <p class="pag-volver"><a class="btn btn--ghost-dark" href="../../categoria/maquinas/">← Ver todos los de Máquinas</a></p>
@@ -91,5 +152,6 @@
 </footer>
 
 <script src="../../js/menu.js" defer></script>
+<script src="../../js/producto.js" defer></script>
 </body>
 </html>

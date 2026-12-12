@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pedal · EZ | BlankSquid</title>
-<meta name="description" content="Pedal · EZ. Pedal de EZ para máquinas de tatuar, con cable o inalámbrico. Cotiza por DM en BlankSquid, Monterrey.">
+<title>Pedales EZ · EZ Tattoo | BlankSquid</title>
+<meta name="description" content="Pedales EZ · EZ Tattoo. Pedales EZ con cable o inalámbricos. Dinos tu máquina para confirmar compatibilidad. Pide por Instagram en BlankSquid, Monterrey.">
 <meta name="theme-color" content="#111111">
 <!-- BORRADOR: sin indexar hasta que Diego apruebe publicar (igual que index.html). -->
 <meta name="robots" content="noindex, nofollow">
@@ -15,7 +15,7 @@
 <link rel="preload" href="../../fonts/montserrat-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../css/estilos.css">
 </head>
-<body>
+<body class="pg-producto">
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 <header id="encabezado" class="header">
@@ -39,30 +39,96 @@
 </header>
 
 <main id="contenido">
-  <section class="section light pp-sec">
+  <section class="section light pp-sec" id="arriba">
     <div class="wrap">
-      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="../../">Inicio</a></li><li><a href="../../#catalogo">Catálogo</a></li><li><a href="../../categoria/fuentes/">Fuentes, pedales y cables</a></li><li><span aria-current="page">Pedal</span></li></ol></nav>
-      <div class="pp">
-        <div class="pp__img"><span class="ph" aria-hidden="true"><svg class="ph__svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="13" height="14" rx="1.5"/><rect x="5" y="8" width="8" height="4.5" rx=".5"/><path d="M6 16h2.5M10.5 16h2"/><path d="M15.5 15.5H18a2.5 2.5 0 0 1 2.5 2.5v3.5"/></svg></span></div>
+      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="../../">Inicio</a></li><li><a href="../../#catalogo">Catálogo</a></li><li><a href="../../categoria/fuentes/">Fuentes, pedales y cables</a></li><li><span aria-current="page">Pedales EZ</span></li></ol></nav>
+    </div>
+    <nav class="tabs" aria-label="Secciones del producto">
+      <div class="wrap tabs__row">
+        <a class="tabs__a" href="#explorar">Explorar</a>
+        <a class="tabs__a" href="#detalles">Detalles</a>
+        <a class="tabs__a" href="#opiniones">Opiniones</a>
+        <a class="tabs__a tabs__arriba" href="#arriba" aria-label="Volver arriba">↑ Arriba</a>
+      </div>
+    </nav>
+    <div class="wrap">
+      <div class="pp" id="explorar" data-estado="verificada">
+        <div class="pp-galeria" data-galeria>
+          <div class="pp__img"><img class="prod__foto" src="../../img/productos/pedal-ez.webp" alt="Pedales EZ EZ Tattoo" width="1200" height="1200" fetchpriority="high" decoding="async"></div>
+          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <ul class="pp-galeria__mini" hidden></ul>
+        </div>
         <div class="pp__info">
-          <p class="pp__cat"><a href="../../categoria/fuentes/">Fuentes, pedales y cables</a></p>
-          <h1 class="pp__h1">Pedal</h1>
-          <p class="pp__marca"><span>Marca:</span> EZ</p>
-          <p class="pp__desc">Pedal de EZ para máquinas de tatuar, con cable o inalámbrico.</p>
+          <p class="pp__cat"><a href="../../categoria/fuentes/">Fuentes, pedales y cables</a> <span class="pp__tipo">· Pedal</span></p>
+          <h1 class="pp__h1">Pedales EZ</h1>
+          <p class="pp__marca"><span>Marca:</span> EZ Tattoo</p>
+          <p class="pp__desc">Pedales EZ con cable o inalámbricos. Dinos tu máquina para confirmar compatibilidad.</p>
           
-          <a class="btn btn--primary pp__cta" href="https://ig.me/m/blanksquid.tats" rel="noopener">Cotiza por DM</a>
+          <form class="compra" data-compra data-nombre="Pedales EZ" data-marca="EZ Tattoo" data-etiqueta="Modelo" data-indica="modelo" onsubmit="return false">
+          <fieldset class="sel" data-sel>
+            <legend class="sel__l">Modelo: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(3 opciones)</span></legend>
+            <p class="sel__inc" data-sel-incluye hidden></p>
+            <div class="chips"><p class="chips__t">Inalámbrico</p><div class="chips__g"><label class="chip"><input type="radio" name="opcion" value="EZ Wireless Footswitch (MT)"><span>EZ Wireless Footswitch (MT)</span></label></div><p class="chips__t">Con cable</p><div class="chips__g"><label class="chip"><input type="radio" name="opcion" value="EZ Pro-design Solid Foot Switch"><span>EZ Pro-design Solid Foot Switch</span></label><label class="chip"><input type="radio" name="opcion" value="EZ Delta"><span>EZ Delta</span></label></div></div>
+            
+          </fieldset>
+          <fieldset class="cant">
+            <legend class="sel__l">Cantidad</legend>
+            <div class="cant__ops">
+              <label class="chip"><input type="radio" name="cantidad" value="1" checked><span>1</span></label>
+              <label class="chip"><input type="radio" name="cantidad" value="2"><span>2</span></label>
+              <label class="chip"><input type="radio" name="cantidad" value="3+"><span>3+</span></label>
+              <label class="cant__num"><span class="sr">Cantidad exacta</span><input type="number" name="cantidad_num" min="3" max="999" value="3" inputmode="numeric"></label>
+            </div>
+          </fieldset>
+          <a class="btn btn--primary btn-ig pp__cta" href="https://ig.me/m/blanksquid.tats" rel="noopener" data-pedido>Pedir por Instagram</a>
+          <p class="toast" role="status" aria-live="polite" data-toast hidden></p>
+          <details class="texto-pedido" data-texto-wrap><summary>Ver el texto del pedido</summary><textarea readonly rows="6" data-texto aria-label="Texto del pedido">Hola BlankSquid, quiero pedir: Pedales EZ · EZ Tattoo</textarea></details>
+          </form>
         </div>
       </div>
+      <nav class="prevsig" aria-label="Otros productos de Fuentes, pedales y cables">
+        <a class="prevsig__a" href="../../producto/fuente-de-poder-cheyenne/" rel="prev"><span class="prevsig__f" aria-hidden="true">←</span><span><span class="prevsig__l">Anterior</span><span class="prevsig__n">Fuente de poder</span></span></a>
+        <a class="prevsig__a prevsig__a--sig" href="../../producto/pedal-tatsoul/" rel="next"><span><span class="prevsig__l">Siguiente</span><span class="prevsig__n">TATSoul Gen 2 Premium Foot Switch</span></span><span class="prevsig__f" aria-hidden="true">→</span></a>
+      </nav>
+      <section class="bloque" aria-labelledby="juntos-t">
+        <h2 id="juntos-t" class="bloque__t">Comprados juntos habitualmente</h2>
+        <div class="juntos"><a class="mini" href="../../producto/pedal-ez/"><span class="mini__eti">Este producto</span><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/pedal-ez.webp" alt="Pedales EZ EZ Tattoo" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Pedales EZ</span><span class="mini__m">EZ Tattoo</span></a><span class="juntos__mas" aria-hidden="true">+</span><a class="mini" href="../../producto/fuente-de-poder-cheyenne/"><span class="mini__img"><img src="../../img/iconos/nuevos/fuentes.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="mini__n">Fuente de poder</span><span class="mini__m">Cheyenne</span></a><span class="juntos__mas" aria-hidden="true">+</span><a class="mini" href="../../producto/cable-rca-o-clip-cord-ez/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/cable-rca-o-clip-cord-ez.webp" alt="Cables EZ RCA y clip cord EZ Tattoo" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Cables EZ RCA y clip cord</span><span class="mini__m">EZ Tattoo</span></a></div>
+        <ul class="juntos__razones"><li><strong>Fuente de poder:</strong> El pedal se conecta a la fuente de poder.</li><li><strong>Cables EZ RCA y clip cord:</strong> Misma marca; cable de la máquina.</li></ul>
+        <a class="btn btn--primary btn-ig" href="https://ig.me/m/blanksquid.tats" rel="noopener" data-pedido-combo="Pedales EZ (EZ Tattoo) | Fuente de poder (Cheyenne) | Cables EZ RCA y clip cord (EZ Tattoo)">Pedir los 3 por Instagram</a>
+      </section>
+
+      <section class="bloque" id="detalles" aria-labelledby="destacado-t">
+        <h2 id="destacado-t" class="bloque__t">Lo más destacado</h2>
+        <table class="tabla tabla--dest"><tbody><tr><th scope="row">Marca</th><td>EZ Tattoo</td></tr><tr><th scope="row">Tipo</th><td>Pedal</td></tr><tr><th scope="row">Presentación</th><td>Inalámbrico: EZ Wireless Footswitch (MT)<br>Con cable: EZ Pro-design Solid Foot Switch; EZ Delta</td></tr><tr><th scope="row">Modelo</th><td>3 opciones verificadas</td></tr><tr><th scope="row">Al pedir, indica</th><td>modelo</td></tr></tbody></table>
+        <h3 class="pp__sub">Acerca de este producto</h3><ul class="pp__lista"><li>Pedal inalámbrico para pens EZ compatibles.</li><li>Pedal con cable que se pisa desde cualquier lado.</li></ul><details class="mas"><summary><span class="mas__a">Ver más</span><span class="mas__c">Ver menos</span></summary><ul class="pp__lista"><li>Pedal Delta de aluminio.</li></ul></details>
+        <details class="acor"><summary>Especificaciones del producto</summary><div class="acor__c"><table class="tabla"><tbody><tr><th scope="row">Wireless (MT) – compatibilidad (según la marca)</th><td>P3 Pro, P3 Pro Turbo, P2S Pro, EvoTech Pro, entre otras</td></tr><tr><th scope="row">Pro-design Solid</th><td>Se acciona desde cualquier lado (360°); incluye adaptador RCA a 6.35 mm</td></tr><tr><th scope="row">Delta</th><td>Aluminio</td></tr></tbody></table></div></details>
+        <details class="acor"><summary>Detalles adicionales</summary><div class="acor__c"><h3 class="pp__sub">Presentaciones</h3><ul class="pp__lista"><li>Inalámbrico: EZ Wireless Footswitch (MT)</li><li>Con cable: EZ Pro-design Solid Foot Switch; EZ Delta</li></ul><h3 class="pp__sub">Categoría</h3><p><a class="enlace" href="../../categoria/fuentes/">Fuentes, pedales y cables</a></p></div></details>
+        <p class="fuente">Fuente: EZ Tattoo (sitio oficial): <a href="https://eztattoosupply.com/collections/foot-switch" rel="noopener nofollow">eztattoosupply.com</a>. Consultado el 12-dic-2026.</p>
+      </section>
 
       <section class="pedido" aria-labelledby="pedido-t">
         <h2 id="pedido-t" class="pedido__t">Cómo hacer tu pedido</h2>
         <ol class="pedido__pasos">
-          <li>Toca <strong>Cotiza por DM</strong>: se abre el mensaje directo de Instagram de @blanksquid.tats.</li>
-          <li>Escribe el producto y la marca: <strong>Pedal (EZ)</strong>.</li>
-          <li>Indica cantidad y, según aplique: con cable o inalámbrico.</li>
-          <li>Te respondemos por el mismo mensaje con la cotización.</li>
+          <li>Elige modelo y la cantidad. Si hace falta, indica también: modelo.</li>
+          <li>Toca <strong>Pedir por Instagram</strong>: copiamos el texto de tu pedido y se abre el chat de @blanksquid.tats.</li>
+          <li>Pega el texto en el chat y envíalo.</li>
+          <li>Te respondemos por el mismo chat con la cotización y la disponibilidad.</li>
         </ol>
-        <p class="pedido__nota">En el sitio no mostramos precios: se cotiza por mensaje.</p>
+        <p class="pedido__nota">No hay pagos en línea: todo se cotiza y se confirma por mensaje.</p>
+      </section>
+
+      <section class="bloque" id="opiniones" aria-labelledby="opiniones-t">
+        <h2 id="opiniones-t" class="bloque__t">Opiniones de clientes</h2>
+        <div class="opiniones">
+          <p class="opiniones__est"><span class="estrella" aria-hidden="true">★</span><span class="estrella" aria-hidden="true">★</span><span class="estrella" aria-hidden="true">★</span><span class="estrella" aria-hidden="true">★</span><span class="estrella" aria-hidden="true">★</span><span class="sr">Sin calificaciones todavía</span></p>
+          <p class="opiniones__t">Aún no hay opiniones</p>
+          <p class="opiniones__d">Cuando haya opiniones reales de clientes, aparecerán aquí.</p>
+        </div>
+      </section>
+
+      <section class="bloque" aria-labelledby="similares-t">
+        <h2 id="similares-t" class="bloque__t">Productos similares</h2>
+        <ul class="tira"><li><a class="mini" href="../../producto/fuente-de-poder-critical/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/fuente-de-poder-critical.webp" alt="Baterías y bases Critical Connect Critical Tattoo" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Baterías y bases Critical Connect</span><span class="mini__m">Critical Tattoo</span></a></li><li><a class="mini" href="../../producto/fuente-de-poder-cheyenne/"><span class="mini__img"><img src="../../img/iconos/nuevos/fuentes.svg" alt="" width="48" height="48" loading="lazy" decoding="async"></span><span class="mini__n">Fuente de poder</span><span class="mini__m">Cheyenne</span></a></li><li><a class="mini" href="../../producto/pedal-tatsoul/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/pedal-tatsoul.webp" alt="TATSoul Gen 2 Premium Foot Switch TATSoul" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">TATSoul Gen 2 Premium Foot Switch</span><span class="mini__m">TATSoul</span></a></li><li><a class="mini" href="../../producto/pedal-critical/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/pedal-critical.webp" alt="Critical Connect Foot Switch Critical Tattoo" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Critical Connect Foot Switch</span><span class="mini__m">Critical Tattoo</span></a></li><li><a class="mini" href="../../producto/cable-rca-o-clip-cord-ez/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/cable-rca-o-clip-cord-ez.webp" alt="Cables EZ RCA y clip cord EZ Tattoo" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Cables EZ RCA y clip cord</span><span class="mini__m">EZ Tattoo</span></a></li><li><a class="mini" href="../../producto/cable-rca-o-clip-cord-critical/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/cable-rca-o-clip-cord-critical.webp" alt="Critical Standard 90 degree RCA Cord Critical Tattoo" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Critical Standard 90 degree RCA Cord</span><span class="mini__m">Critical Tattoo</span></a></li></ul>
       </section>
 
       <p class="pag-volver"><a class="btn btn--ghost-dark" href="../../categoria/fuentes/">← Ver todos los de Fuentes, pedales y cables</a></p>
@@ -91,5 +157,6 @@
 </footer>
 
 <script src="../../js/menu.js" defer></script>
+<script src="../../js/producto.js" defer></script>
 </body>
 </html>

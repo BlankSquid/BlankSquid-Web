@@ -41,12 +41,19 @@ FIN = "<!-- catalogo:fin -->"
 DM = "https://ig.me/m/blanksquid.tats"  # mismo canal que usa el resto del sitio
 PROHIBIDOS = {"precio", "price", "precio_mxn", "costo", "sku"}
 CAMPOS_CATEGORIA = {"id", "slug", "nombre", "descripcion", "imagen", "icono", "iconos", "orden", "visible", "productos"}
-CAMPOS_PRODUCTO = {"slug", "nombre", "marca", "descripcion", "variantes", "modelos", "foto"}
+CAMPOS_PRODUCTO = {"slug", "nombre", "tipo", "marca", "estado", "descripcion", "variantes", "modelos", "presentaciones",
+                   "especificaciones", "modelos_detalle", "detalles", "opciones", "complementarios", "fuente", "foto"}
+ESTADOS = {"verificada", "parcial", "generica", "sin_verificar"}
+PREGUNTA = "Pregunta por detalles"
 EXCLUIDAS = ("world famous",)
 PRECIO_EN_TEXTO = re.compile(r"\$|\bMXN\b|\bUSD\b", re.I)
 LOGO_EN_TEXTO = re.compile(r"<\s*(img|svg|picture)\b", re.I)
 TENTATIVO = re.compile(r"tentativ", re.I)
-CLAIMS = re.compile(r"est[eé]ril|certificad|hipoalerg|seguro para la piel|sin riesgo|antis[eé]ptic", re.I)
+CLAIMS = re.compile(r"est[eé]ril|steril|certificad|certified|hipoalerg|hypoallerg|seguro para la piel|sin riesgo|antis[eé]ptic|antimicrob|antibacter|germicid|"
+                    r"dermatol[oó]g|no t[oó]xic|cumple con|regulaci[oó]n|\bFDA\b|aprobad[oa] por|sun ?block|\bvegan[oa]\b", re.I)
+REACH = re.compile(r"\bREACH\b")
+VEGAN = re.compile(r"\bvegan\b", re.I)
+INTERNO = re.compile(r"\[DUDA|/workspace|\bSKU\b", re.I)
 SVG_PELIGROSO = re.compile(r"<script|javascript:|xlink:href|<foreignObject|\bon[a-z]+\s*=", re.I)
 NOMBRE_ICONO = re.compile(r"^[a-z0-9][a-z0-9-]*\.svg$")
 ID_ICONO = re.compile(r"^[a-z0-9][a-z0-9-]*$")
@@ -128,9 +135,15 @@ def img_fila(nombre_id, cat_id, root):
 
 
 # ---------------------------------------------------------------- validación de datos
-def revisar_texto(x, donde):
+def revisar_texto(x, donde, vegan_ok=False):
     if not isinstance(x, str):
         err(f"{donde} debe ser texto")
+    if REACH.search(x):
+        err(f"{donde} menciona REACH (afirmación regulatoria que no se publica): {x!r}")
+    if INTERNO.search(x):
+        err(f"{donde} trae una marca interna ([DUDA], ruta o SKU) que no va al sitio: {x!r}")
+    if VEGAN.search(x) and not vegan_ok:
+        err(f"{donde} dice «Vegan»; solo se permite como nombre de versión en productos Spirit: {x!r}")
     if PRECIO_EN_TEXTO.search(x):
         err(f"{donde} parece traer un precio: {x!r}")
     if any(e in x.lower() for e in EXCLUIDAS):
@@ -197,8 +210,9 @@ def validar(datos):
             for campo in ("nombre", "descripcion"):
                 if not isinstance(p.get(campo), str) or not p[campo].strip():
                     err(f"el producto {ps} necesita '{campo}'")
-                revisar_texto(p[campo], f"'{campo}' del producto {ps}")
+                revisar_texto(p[campo], f"'{campo}' del producto {ps}", vegan_ok="spirit" in ps)
             revisar_texto(p.get("marca", ""), f"'marca' del producto {ps}")
+            validar_ficha(p, ps)
             lista_textos(p.get("variantes", []), f"'variantes' del producto {ps}", vacia_ok=True)
             if "modelos" in p:
                 lista_textos(p["modelos"], f"'modelos' del producto {ps}")
@@ -208,7 +222,83 @@ def validar(datos):
                     err(f"'foto' del producto {ps} debe estar en img/productos/ y ser webp, jpg o png: {foto!r}")
                 if not (RAIZ / foto).is_file():
                     err(f"no existe la foto {foto} del producto {ps}")
+                info = FOTOS_FUENTES.get(ps)
+                if not info or info["archivo"] != foto or not (RAIZ / info["mini"]).is_file():
+                    err(f"la foto de {ps} no está registrada en data/fotos_fuentes.json o le falta la miniatura")
+    todos = {p["slug"] for c in cats for p in c["productos"]}
+    for c in cats:
+        for p in c["productos"]:
+            for x in p.get("complementarios", []):
+                if x["slug"] not in todos or x["slug"] == p["slug"]:
+                    err(f"complementario inválido en {p['slug']}: {x['slug']!r}")
     return cats
+
+
+def textos(v):
+    """Todos los textos dentro de una estructura (para revisarlos)."""
+    if isinstance(v, str):
+        yield v
+    elif isinstance(v, dict):
+        for k, x in v.items():
+            yield k
+            yield from textos(x)
+    elif isinstance(v, list):
+        for x in v:
+            yield from textos(x)
+
+
+def validar_ficha(p, ps):
+    vegan_ok = "spirit" in ps
+    est = p.get("estado")
+    if est not in ESTADOS:
+        err(f"el producto {ps} necesita 'estado' en {sorted(ESTADOS)}")
+    for campo in ("tipo",):
+        if not isinstance(p.get(campo), str) or not p[campo].strip():
+            err(f"el producto {ps} necesita '{campo}'")
+        revisar_texto(p[campo], f"'{campo}' del producto {ps}")
+    for campo in ("presentaciones", "detalles"):
+        if not isinstance(p.get(campo, []), list) or not all(isinstance(x, str) and x.strip() for x in p.get(campo, [])):
+            err(f"'{campo}' del producto {ps} debe ser una lista de textos")
+        for x in p.get(campo, []):
+            revisar_texto(x, f"'{campo}' del producto {ps}", vegan_ok)
+    esp = p.get("especificaciones", {})
+    if not isinstance(esp, dict):
+        err(f"'especificaciones' del producto {ps} debe ser un objeto")
+    for x in textos(esp):
+        revisar_texto(x, f"'especificaciones' del producto {ps}", vegan_ok)
+    for m in p.get("modelos_detalle", []):
+        for x in textos(m):
+            revisar_texto(x, f"'modelos_detalle' del producto {ps}", vegan_ok)
+    if est == "sin_verificar" and (p.get("presentaciones") or esp or p.get("detalles")):
+        err(f"el producto {ps} está «sin verificar»: no lleva presentaciones, especificaciones ni detalles")
+    op = p.get("opciones")
+    if op:
+        if set(op) - {"etiqueta", "grupos", "incompleta", "nota", "fuente"}:
+            err(f"'opciones' del producto {ps} tiene campos desconocidos")
+        revisar_texto(op["etiqueta"], f"'opciones' de {ps}")
+        if not op.get("grupos") or not all(g.get("items") for g in op["grupos"]):
+            err(f"'opciones' del producto {ps} necesita grupos con items")
+        for g in op["grupos"]:
+            revisar_texto(g.get("titulo", ""), f"'opciones' de {ps}")
+            for i in g["items"]:
+                if set(i) - {"nombre", "incluye", "precio"}:
+                    err(f"una opción de {ps} tiene campos desconocidos: {sorted(i)}")
+                if i.get("precio") is not None:
+                    err(f"la opción {i['nombre']!r} de {ps} trae precio: los precios están desactivados hasta que Diego los decida")
+                revisar_texto(i["nombre"], f"opción de {ps}", vegan_ok)
+                revisar_texto(i.get("incluye", ""), f"opción de {ps}", vegan_ok)
+        if op.get("nota"):
+            revisar_texto(op["nota"], f"'opciones' de {ps}")
+    comp = p.get("complementarios", [])
+    if not isinstance(comp, list) or len(comp) > 2:
+        err(f"el producto {ps} admite máximo 2 complementarios")
+    for x in comp:
+        revisar_texto(x.get("razon", ""), f"complementario de {ps}")
+    fu = p.get("fuente")
+    if fu:
+        for u in fu.get("urls", []):
+            if not str(u.get("url", "")).startswith("https://"):
+                err(f"fuente no https en {ps}: {u!r}")
 
 
 # ---------------------------------------------------------------- piezas comunes de página
@@ -238,7 +328,7 @@ def trozo(texto, patron, nombre):
     return m.group(0)
 
 
-def pagina(titulo, descripcion, root, cuerpo):
+def pagina(titulo, descripcion, root, cuerpo, js_extra="", clase_body=""):
     inicio = base_inicio()
     header = reescribir(trozo(inicio, r'<header id="encabezado".*?</header>', "el encabezado"), root)
     footer = reescribir(trozo(inicio, r"<footer.*?</footer>", "el pie"), root)
@@ -259,7 +349,7 @@ def pagina(titulo, descripcion, root, cuerpo):
 <link rel="preload" href="{root}fonts/montserrat-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}css/estilos.css">
 </head>
-<body>
+<body{f' class="{clase_body}"' if clase_body else ""}>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
 {header}
@@ -271,7 +361,7 @@ def pagina(titulo, descripcion, root, cuerpo):
 {footer}
 
 <script src="{root}js/menu.js" defer></script>
-</body>
+{f'<script src="{root}{js_extra}" defer></script>' + chr(10) if js_extra else ""}</body>
 </html>
 """
 
@@ -286,10 +376,26 @@ def migas(root, pasos):
     return f'<nav class="migas" aria-label="Ruta de navegación"><ol>{"".join(items)}</ol></nav>'
 
 
-def recuadro_img(c, p, root):
-    """Foto del producto si existe; si no, recuadro neutro con el ícono de la categoría (sin foto inventada)."""
-    if p.get("foto"):
-        return f'<img class="prod__foto" src="{root}{p["foto"]}" alt="{ea(p["nombre"] + (" " + p["marca"] if p.get("marca") else ""))}" loading="lazy" decoding="async">'
+FOTOS_FUENTES = json.loads((RAIZ / "data" / "fotos_fuentes.json").read_text(encoding="utf-8"))["fotos"] if (RAIZ / "data" / "fotos_fuentes.json").is_file() else {}
+
+
+def foto_tag(p, root, mini=False, clase="prod__foto", lazy=True):
+    info = FOTOS_FUENTES.get(p["slug"])
+    if not info or not p.get("foto"):
+        return ""
+    src = info["mini"] if mini else info["archivo"]
+    w, h = (info["mini_ancho"], info["mini_alto"]) if mini else (info["ancho"], info["alto"])
+    chica = " foto--chica" if info.get("chica") else ""
+    alt = ea(p["nombre"] + (" " + p["marca"] if p.get("marca") else ""))
+    carga = ' loading="lazy"' if lazy else ' fetchpriority="high"'
+    return f'<img class="{clase}{chica}" src="{root}{src}" alt="{alt}" width="{w}" height="{h}"{carga} decoding="async">'
+
+
+def recuadro_img(c, p, root, mini=True, lazy=True):
+    """Foto del producto si existe (miniatura en tarjetas); si no, recuadro neutro con el ícono de la categoría."""
+    tag = foto_tag(p, root, mini=mini, lazy=lazy)
+    if tag:
+        return tag
     svg = svg_inline(c["icono"], f"recuadro de {c['id']}", clase="ph__svg")
     return f'<span class="ph" aria-hidden="true">{svg or ""}</span>'
 
@@ -352,61 +458,286 @@ def pagina_categoria(c, cats):
     return pagina(c["nombre"], desc, root, cuerpo)
 
 
-def pagina_producto(c, p):
+def fecha_txt(f):
+    meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", f or "")
+    return f"{int(m.group(3))}-{meses[int(m.group(2)) - 1]}-{m.group(1)}" if m else ""
+
+
+def dominio(u):
+    return re.sub(r"^https?://(www\.)?", "", u).split("/")[0]
+
+
+def icono_rel(c):
+    hallado = resolver(c["icono"], f"miniatura de {c['id']}")
+    return hallado[1] if hallado else ""
+
+
+def mini(c, p, root, etiqueta=""):
+    rel = icono_rel(c)
+    img = f'<img src="{root}{rel}" alt="" width="48" height="48" loading="lazy" decoding="async">' if rel else ""
+    if p.get("foto"):
+        img = foto_tag(p, root, mini=True, clase="mini__foto")
+    marca = f'<span class="mini__m">{e(p["marca"])}</span>' if p.get("marca") else ""
+    eti = f'<span class="mini__eti">{e(etiqueta)}</span>' if etiqueta else ""
+    return (f'<a class="mini" href="{root}producto/{p["slug"]}/">{eti}<span class="mini__img">{img}</span>'
+            f'<span class="mini__n">{e(p["nombre"])}</span>{marca}</a>')
+
+
+def fila(k, v):
+    return f"<tr><th scope=\"row\">{e(k)}</th><td>{v}</td></tr>"
+
+
+def pregunta():
+    return f'<span class="pregunta">{PREGUNTA}</span>'
+
+
+def selector(p):
+    op = p.get("opciones")
+    if not op:
+        return ""
+    total = sum(len(g["items"]) for g in op["grupos"])
+    bloques = []
+    n = 0
+    for g in op["grupos"]:
+        chips = []
+        for i in g["items"]:
+            n += 1
+            inc = f' data-incluye="{ea(i["incluye"])}"' if i.get("incluye") else ""
+            chips.append(f'<label class="chip"><input type="radio" name="opcion" value="{ea(i["nombre"])}"{inc}><span>{e(i["nombre"])}</span></label>')
+        tit = f'<p class="chips__t">{e(g["titulo"])}</p>' if g.get("titulo") else ""
+        bloques.append(f'{tit}<div class="chips__g">{"".join(chips)}</div>')
+    caja = " chips--scroll" if total > 24 else ""
+    nota = ""
+    if op.get("incompleta"):
+        nota = f'<p class="chips__nota">{e(op.get("nota") or "Pregunta por más colores")}: esta lista solo trae los verificados.</p>'
+    fu = ""
+    if op.get("fuente"):
+        t = "PDF de la marca en la tienda de un distribuidor" if op["fuente"]["tipo"] == "distribuidor" else "sitio oficial"
+        fu = (f'<p class="chips__fuente">Lista de {e(op["etiqueta"].lower())}: <a href="{ea(op["fuente"]["url"])}" rel="noopener nofollow">{t}</a>'
+              f'{", " + fecha_txt(op["fuente"].get("fecha")) if op["fuente"].get("fecha") else ""}</p>')
+    return f"""<fieldset class="sel" data-sel>
+            <legend class="sel__l">{e(op["etiqueta"])}: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">({total} {"opción" if total == 1 else "opciones"})</span></legend>
+            <p class="sel__inc" data-sel-incluye hidden></p>
+            <div class="chips{caja}">{"".join(bloques)}</div>
+            {nota}{fu}
+          </fieldset>"""
+
+
+def tabla_specs(esp):
+    if not esp:
+        return f"<p>{pregunta()}</p>"
+    filas = "".join(fila(k, e(v) if v != PREGUNTA else pregunta()) for k, v in esp.items())
+    return f'<table class="tabla"><tbody>{filas}</tbody></table>'
+
+
+def pagina_producto(c, p, cats, todos):
     root = "../../"
+    prods = c["productos"]
+    idx = next(i for i, x in enumerate(prods) if x["slug"] == p["slug"])
+    ant, sig = prods[idx - 1], prods[(idx + 1) % len(prods)]
+    sv = p["estado"] == "sin_verificar"
     nombre_marca = p["nombre"] + (f' · {p["marca"]}' if p.get("marca") else "")
+    op = p.get("opciones")
+    etiqueta = op["etiqueta"] if op else ""
+    indica = ", ".join(p.get("variantes", []))
     marca_html = f'<p class="pp__marca"><span>Marca:</span> {e(p["marca"])}</p>' if p.get("marca") else ""
-    modelos = ""
+    aviso_sv = (f'<p class="aviso-sv"><strong>{PREGUNTA}.</strong> Aún no confirmamos la ficha oficial de este producto; '
+                f'te damos presentación, medidas y disponibilidad por mensaje.</p>') if sv else ""
+
+    # «Lo más destacado»
+    filas = []
+    filas.append(fila("Marca", e(p["marca"]) if p.get("marca") else pregunta()))
+    filas.append(fila("Tipo", e(p["tipo"])))
+    pres = p.get("presentaciones", [])
+    filas.append(fila("Presentación", "<br>".join(e(x) for x in pres[:3]) if pres else pregunta()))
+    if op:
+        tot = sum(len(g["items"]) for g in op["grupos"])
+        filas.append(fila(etiqueta, f'{tot} {"opción verificada" if tot == 1 else "opciones verificadas"}' + (" (pregunta por más)" if op.get("incompleta") else "")))
     if p.get("modelos"):
-        lis = "".join(f"<li>{e(m)}</li>" for m in p["modelos"])
-        modelos = f'<h2 class="pp__sub">Modelos y configuraciones</h2><ul class="pp__lista">{lis}</ul>'
-    var = p.get("variantes", [])
-    if var:
-        frase_var = "Cantidad y, según aplique: " + ", ".join(var) + "."
+        filas.append(fila("Modelos", e(", ".join(p["modelos"]))))
+    if indica:
+        filas.append(fila("Al pedir, indica", e(indica)))
+    det = p.get("detalles", [])
+    if det:
+        vis = "".join(f"<li>{e(x)}</li>" for x in det[:2])
+        resto = "".join(f"<li>{e(x)}</li>" for x in det[2:])
+        mas = f'<details class="mas"><summary><span class="mas__a">Ver más</span><span class="mas__c">Ver menos</span></summary><ul class="pp__lista">{resto}</ul></details>' if resto else ""
+        bullets = f'<h3 class="pp__sub">Acerca de este producto</h3><ul class="pp__lista">{vis}</ul>{mas}'
     else:
-        frase_var = "Cantidad."
-    mensaje = f"{p['nombre']}" + (f" ({p['marca']})" if p.get("marca") else "")
-    cuerpo = f"""  <section class="section light pp-sec">
+        bullets = f'<h3 class="pp__sub">Acerca de este producto</h3><p>{pregunta()}</p>'
+
+    # Especificaciones
+    esp_html = tabla_specs(p.get("especificaciones", {}))
+    for m in p.get("modelos_detalle", []):
+        esp_html += f'<h3 class="pp__sub">{e(m["modelo"])}</h3>' + tabla_specs(m["especificaciones"])
+
+    # Detalles adicionales
+    adic = []
+    if pres:
+        adic.append('<h3 class="pp__sub">Presentaciones</h3><ul class="pp__lista">' + "".join(f"<li>{e(x)}</li>" for x in pres) + "</ul>")
+    if op and any(i.get("incluye") for g in op["grupos"] for i in g["items"]):
+        adic.append('<h3 class="pp__sub">Qué incluye cada opción</h3><ul class="pp__lista">' + "".join(
+            f"<li><strong>{e(i['nombre'])}:</strong> {e(i['incluye'])}</li>" for g in op["grupos"] for i in g["items"] if i.get("incluye")) + "</ul>")
+    if p.get("modelos"):
+        adic.append('<h3 class="pp__sub">Modelos</h3><ul class="pp__lista">' + "".join(f"<li>{e(x)}</li>" for x in p["modelos"]) + "</ul>")
+    adic.append(f'<h3 class="pp__sub">Categoría</h3><p><a class="enlace" href="{root}categoria/{c["_slug"]}/">{e(c["nombre"])}</a></p>')
+    if sv:
+        adic.append(f"<p>{pregunta()}</p>")
+
+    # Fuente
+    fu = p.get("fuente") or {}
+    if fu.get("tipo") == "generico":
+        fuente_html = f'<p class="fuente">Producto genérico, sin ficha de fabricante. Revisado el {fecha_txt(fu.get("fecha"))}.</p>'
+    elif fu.get("urls"):
+        links = " · ".join(f'<a href="{ea(u["url"])}" rel="noopener nofollow">{e(dominio(u["url"]))}</a>' + ("" if u["tipo"] == "oficial" else f" ({e(u['tipo'])})") for u in fu["urls"])
+        quien = e(p["marca"]) if p.get("marca") else "Marca"
+        tipo = "sitio oficial" if all(u["tipo"] == "oficial" for u in fu["urls"]) else "fuentes"
+        fuente_html = f'<p class="fuente">Fuente: {quien} ({tipo}): {links}. Consultado el {fecha_txt(fu.get("fecha"))}.</p>'
+    else:
+        fuente_html = ""
+
+    # Comprados juntos
+    comps = [todos[x["slug"]] for x in p.get("complementarios", [])]
+    juntos = ""
+    if comps:
+        tiles = [mini(c, p, root, "Este producto")]
+        for (cc, pc), x in zip(comps, p["complementarios"]):
+            tiles.append('<span class="juntos__mas" aria-hidden="true">+</span>' + mini(cc, pc, root))
+        razones = "".join(f'<li><strong>{e(pc["nombre"])}:</strong> {e(x["razon"])}</li>' for (cc, pc), x in zip(comps, p["complementarios"]))
+        lista = [p] + [pc for _, pc in comps]
+        datos = " | ".join(f'{x["nombre"]}' + (f' ({x["marca"]})' if x.get("marca") else "") for x in lista)
+        n = len(lista)
+        juntos = f"""<section class="bloque" aria-labelledby="juntos-t">
+        <h2 id="juntos-t" class="bloque__t">Comprados juntos habitualmente</h2>
+        <div class="juntos">{"".join(tiles)}</div>
+        <ul class="juntos__razones">{razones}</ul>
+        <a class="btn btn--primary btn-ig" href="{DM}" rel="noopener" data-pedido-combo="{ea(datos)}">Pedir los {n} por Instagram</a>
+      </section>"""
+
+    # Similares
+    otros = [x for x in prods if x["slug"] != p["slug"]]
+    similares = ""
+    if otros:
+        similares = f"""<section class="bloque" aria-labelledby="similares-t">
+        <h2 id="similares-t" class="bloque__t">Productos similares</h2>
+        <ul class="tira">{"".join(f"<li>{mini(c, x, root)}</li>" for x in otros)}</ul>
+      </section>"""
+
+    estrellas = "".join('<span class="estrella" aria-hidden="true">★</span>' for _ in range(5))
+    cuerpo = f"""  <section class="section light pp-sec" id="arriba">
     <div class="wrap">
       {migas(root, [("Inicio", root), ("Catálogo", root + "#catalogo"), (c["nombre"], f"{root}categoria/{c['_slug']}/"), (p["nombre"], None)])}
-      <div class="pp">
-        <div class="pp__img">{recuadro_img(c, p, root)}</div>
+    </div>
+    <nav class="tabs" aria-label="Secciones del producto">
+      <div class="wrap tabs__row">
+        <a class="tabs__a" href="#explorar">Explorar</a>
+        <a class="tabs__a" href="#detalles">Detalles</a>
+        <a class="tabs__a" href="#opiniones">Opiniones</a>
+        <a class="tabs__a tabs__arriba" href="#arriba" aria-label="Volver arriba">↑ Arriba</a>
+      </div>
+    </nav>
+    <div class="wrap">
+      <div class="pp" id="explorar" data-estado="{p['estado']}">
+        <div class="pp-galeria" data-galeria>
+          <div class="pp__img">{recuadro_img(c, p, root, mini=False, lazy=False)}</div>
+          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <ul class="pp-galeria__mini" hidden></ul>
+        </div>
         <div class="pp__info">
-          <p class="pp__cat"><a href="{root}categoria/{c['_slug']}/">{e(c["nombre"])}</a></p>
+          <p class="pp__cat"><a href="{root}categoria/{c['_slug']}/">{e(c["nombre"])}</a> <span class="pp__tipo">· {e(p["tipo"])}</span></p>
           <h1 class="pp__h1">{e(p["nombre"])}</h1>
           {marca_html}
           <p class="pp__desc">{e(p["descripcion"])}</p>
-          {modelos}
-          <a class="btn btn--primary pp__cta" href="{DM}" rel="noopener">Cotiza por DM</a>
+          {aviso_sv}
+          <form class="compra" data-compra data-nombre="{ea(p['nombre'])}" data-marca="{ea(p.get('marca', ''))}" data-etiqueta="{ea(etiqueta)}" data-indica="{ea(indica)}" onsubmit="return false">
+          {selector(p)}
+          <fieldset class="cant">
+            <legend class="sel__l">Cantidad</legend>
+            <div class="cant__ops">
+              <label class="chip"><input type="radio" name="cantidad" value="1" checked><span>1</span></label>
+              <label class="chip"><input type="radio" name="cantidad" value="2"><span>2</span></label>
+              <label class="chip"><input type="radio" name="cantidad" value="3+"><span>3+</span></label>
+              <label class="cant__num"><span class="sr">Cantidad exacta</span><input type="number" name="cantidad_num" min="3" max="999" value="3" inputmode="numeric"></label>
+            </div>
+          </fieldset>
+          <a class="btn btn--primary btn-ig pp__cta" href="{DM}" rel="noopener" data-pedido>Pedir por Instagram</a>
+          <p class="toast" role="status" aria-live="polite" data-toast hidden></p>
+          <details class="texto-pedido" data-texto-wrap><summary>Ver el texto del pedido</summary><textarea readonly rows="6" data-texto aria-label="Texto del pedido">Hola BlankSquid, quiero pedir: {e(nombre_marca)}</textarea></details>
+          </form>
         </div>
       </div>
+      <nav class="prevsig" aria-label="Otros productos de {ea(c['nombre'])}">
+        <a class="prevsig__a" href="{root}producto/{ant['slug']}/" rel="prev"><span class="prevsig__f" aria-hidden="true">←</span><span><span class="prevsig__l">Anterior</span><span class="prevsig__n">{e(ant["nombre"])}</span></span></a>
+        <a class="prevsig__a prevsig__a--sig" href="{root}producto/{sig['slug']}/" rel="next"><span><span class="prevsig__l">Siguiente</span><span class="prevsig__n">{e(sig["nombre"])}</span></span><span class="prevsig__f" aria-hidden="true">→</span></a>
+      </nav>
+      {juntos}
+
+      <section class="bloque" id="detalles" aria-labelledby="destacado-t">
+        <h2 id="destacado-t" class="bloque__t">Lo más destacado</h2>
+        <table class="tabla tabla--dest"><tbody>{"".join(filas)}</tbody></table>
+        {bullets}
+        <details class="acor"><summary>Especificaciones del producto</summary><div class="acor__c">{esp_html}</div></details>
+        <details class="acor"><summary>Detalles adicionales</summary><div class="acor__c">{"".join(adic)}</div></details>
+        {fuente_html}
+      </section>
 
       <section class="pedido" aria-labelledby="pedido-t">
         <h2 id="pedido-t" class="pedido__t">Cómo hacer tu pedido</h2>
         <ol class="pedido__pasos">
-          <li>Toca <strong>Cotiza por DM</strong>: se abre el mensaje directo de Instagram de @blanksquid.tats.</li>
-          <li>Escribe el producto{" y la marca" if p.get("marca") else ""}: <strong>{e(mensaje)}</strong>.</li>
-          <li>Indica {e(frase_var[0].lower() + frase_var[1:])}</li>
-          <li>Te respondemos por el mismo mensaje con la cotización.</li>
+          <li>{f"Elige {e(etiqueta.lower())} y la cantidad." if op else "Elige la cantidad."}{f" Si hace falta, indica también: {e(indica)}." if indica else ""}</li>
+          <li>Toca <strong>Pedir por Instagram</strong>: copiamos el texto de tu pedido y se abre el chat de @blanksquid.tats.</li>
+          <li>Pega el texto en el chat y envíalo.</li>
+          <li>Te respondemos por el mismo chat con la cotización y la disponibilidad.</li>
         </ol>
-        <p class="pedido__nota">En el sitio no mostramos precios: se cotiza por mensaje.</p>
+        <p class="pedido__nota">No hay pagos en línea: todo se cotiza y se confirma por mensaje.</p>
       </section>
+
+      <section class="bloque" id="opiniones" aria-labelledby="opiniones-t">
+        <h2 id="opiniones-t" class="bloque__t">Opiniones de clientes</h2>
+        <div class="opiniones">
+          <p class="opiniones__est">{estrellas}<span class="sr">Sin calificaciones todavía</span></p>
+          <p class="opiniones__t">Aún no hay opiniones</p>
+          <p class="opiniones__d">Cuando haya opiniones reales de clientes, aparecerán aquí.</p>
+        </div>
+      </section>
+
+      {similares}
 
       <p class="pag-volver"><a class="btn btn--ghost-dark" href="{root}categoria/{c['_slug']}/">← Ver todos los de {e(c["nombre"])}</a></p>
     </div>
   </section>"""
-    desc = f'{nombre_marca}. {p["descripcion"]} Cotiza por DM en BlankSquid, Monterrey.'
-    return pagina(nombre_marca, desc, root, cuerpo)
+    desc = f'{nombre_marca}. {p["descripcion"]} Pide por Instagram en BlankSquid, Monterrey.'
+    return pagina(nombre_marca, desc, root, cuerpo, js_extra="js/producto.js", clase_body="pg-producto")
+
+
+PROHIBIDO_HTML = re.compile(r"\$|\bMXN\b|\bUSD\b|tentativ|\[DUDA|/workspace|\bSKU\b|Comprar ahora|carrito|\b\d(?:[.,]\d)? de 5\b|\bREACH\b", re.I)
+
+
+def revisar_html_producto(rel, texto):
+    vis = re.sub(r"<[^>]+>", " ", re.sub(r"<svg.*?</svg>", "", texto, flags=re.S))
+    m = PROHIBIDO_HTML.search(vis)
+    if m:
+        err(f"{rel} trae texto no permitido: {m.group(0)!r}")
+    m = CLAIMS.search(vis)
+    if m and not (VEGAN.fullmatch(m.group(0)) and "spirit" in rel):
+        err(f"{rel} trae una afirmación sanitaria/regulatoria: {m.group(0)!r}")
+    if "Pedir por Instagram" not in texto or "Aún no hay opiniones" not in texto:
+        err(f"{rel} no trae el botón «Pedir por Instagram» o el bloque de opiniones")
+
 
 
 # ---------------------------------------------------------------- escritura / comprobación
 def construir(datos):
     cats = validar(datos)
     archivos = {}
+    todos = {p["slug"]: (c, p) for c in cats for p in c["productos"]}
     for c in cats:
         archivos[f"categoria/{c['_slug']}/index.html"] = pagina_categoria(c, cats)
         for p in c["productos"]:
-            archivos[f"producto/{p['slug']}/index.html"] = pagina_producto(c, p)
+            rel = f"producto/{p['slug']}/index.html"
+            archivos[rel] = pagina_producto(c, p, cats, todos)
+            revisar_html_producto(rel, archivos[rel])
     return cats, archivos
 
 
