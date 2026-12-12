@@ -3,6 +3,14 @@
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 Las versiones publicadas a producción (cuando existan) irán aquí; cada una equivale a 15 créditos en el plan Free. **Hasta ahora solo hay borradores en Netlify; ningún deploy de producción.**
 
+## 2026-12-12 · v9 responsive (celular y monitor), solo local, sin subir
+
+- **Pedido:** Diego, 12-dic-2026 11:13 (hora de Monterrey): «También es importante que la página se vea bien tanto en la pantalla de un teléfono como en un monitor de computadora».
+- **Respaldo:** `/workspace/projects/blanksquid-web.bak_2026-12-12_1113`.
+- **Cambios (solo `css/estilos.css`, sin tocar textos, marcas ni productos):** marca en tarjetas de producto de 12 a 14 px; «Ver productos (N)» de 13 a 14 px en celular; migas de pan, «Volver al inicio» de BlInk, enlace de categoría del producto y enlaces de fuentes de BlInk con área táctil de al menos 44 px; casilla de BlInk de 22 a 24 px dentro de una etiqueta de 44 px; párrafos anchos de BlInk (editorial, suscripción y cierre) con máximo de 70 caracteres por línea en monitor; logo del pie limitado al ancho disponible (a 320 px medía 300 px); desde 1600 px, contenedor de 1360 px y texto de 19 px.
+- **Pruebas:** `--check` OK. Rastreador local: 87 páginas, 113 URLs, 0 errores. Sin desborde horizontal en las 87 páginas a 320, 360, 390, 768, 1280, 1440 y 1920 px.
+- **Subida:** no se subió al borrador; falta el OK de Diego.
+
 ## [Unreleased]
 
 ### Deploy (borrador v8 BlInk en página propia, 2026-12-12 00:18)
