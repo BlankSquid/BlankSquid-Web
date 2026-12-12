@@ -1,12 +1,12 @@
-# Sitio estático, sin paso de build.
-# publish apunta a la raíz del repo; scripts/preview.sh sube solo los archivos
-# del sitio (no README, .git, capturas ni scripts) a un directorio temporal.
-# PROHIBIDO: netlify deploy --prod, comprar dominio, ligar GitHub a main,
-# o crear el sitio sin el sí explícito de Diego.
+# Sitio estático. Netlify arma .netlify-publish/ con scripts/build_publish.sh
+# (solo archivos del sitio; sin README, docs, scripts ni capturas).
+# Rama de producción en Netlify: "produccion" (no existe en GitHub a propósito:
+# main y los PR solo generan vistas previas). Producción solo con el sí de Diego.
+# PROHIBIDO: netlify deploy --prod, comprar dominio o crear la rama produccion sin el sí de Diego.
 
 [build]
-  publish = "."
-  command = ""
+  publish = ".netlify-publish"
+  command = "bash scripts/build_publish.sh"
 
 [[headers]]
   for = "/*"
