@@ -3,6 +3,16 @@
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 Las versiones publicadas a producción (cuando existan) irán aquí; cada una equivale a 15 créditos en el plan Free. **Hasta ahora solo hay borradores en Netlify; ningún deploy de producción.**
 
+## 2026-12-12 · v12 recorte solo de Tintas, solo local, sin subir
+
+- **Pedido:** Diego, 12-dic-2026 13:04 (hora de Monterrey): «Solamente recorta la sección de intas, el resto déjalos como están».
+- **Respaldo:** `data/catalogo.json.bak_2026-12-12_1306`.
+- **Tintas pasa de 14 a 7.** Se quitaron: negro-de-linea-kuro-sumi, tinta-negra-panthera, sets-de-color-eternal-ink, tintas-de-color-fusion, tintas-de-color-radiant, tintas-de-color-intenze, tintas-de-color-solid-ink. Quedan: tinta-negra-dynamic (5), sets-de-greywash-dynamic (5), sets-gray-wash-eternal-ink, colores-sueltos-eternal-ink (de 67 a 8 colores), tinta-blanca-dynamic (3), mixing-solution-dynamic y mixing-solution-eternal-ink.
+- Las demás categorías quedan idénticas. El sitio pasa de 78 a 71 productos.
+- Fotos de variante de las tintas que quedan (20), desde el manifest de Sumi; la llave eternal-colores-base se reasigna a colores-sueltos-eternal-ink. scripts/fotos_variantes.py acepta --solo slug1,slug2. «Greywash #20, #40, #60 y #80» no tiene foto propia y usa la foto principal.
+- **Pruebas:** --check OK. Rastreador local: 80 páginas, 251 URLs internas, 0 errores. Las 7 páginas quitadas dan 404 y ningún HTML las enlaza.
+- **Subida:** no se subió; falta el OK de Diego.
+
 ## 2026-12-12 · v9 responsive (celular y monitor), solo local, sin subir
 
 - **Pedido:** Diego, 12-dic-2026 11:13 (hora de Monterrey): «También es importante que la página se vea bien tanto en la pantalla de un teléfono como en un monitor de computadora».

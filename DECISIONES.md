@@ -306,3 +306,7 @@ Auditorías que no llegan a 100:
 - **Las fotos de marca se permiten SOLO en el borrador.** Antes de producción hay que pedir permiso a cada proveedor. Traen el logo de la marca.
 - Las 10 sin foto conservan el ícono de la categoría. Las 4 menores de 600 px (las 2 de Spirit, Dermalize y el butter de Tattoo Goo) se muestran a su tamaño, sin ampliar.
 
+## 2026-12-12 · Recorte solo de Tintas (Diego, 13:04)
+- Diego: «Solamente recorta la sección de intas, el resto déjalos como están». Solo se recorta Tintas con la lista de Sumi (catalogo_surtible.md); cartuchos, agujas, desechables, máquinas, fuentes y PMU no se tocan.
+- Las fotos de variante se importan solo para las tintas que quedan (--solo), para no cambiar las tarjetas de las otras categorías. Los pigmentos de PMU se quedan porque no son la sección Tintas.
+- Sin _redirects: scripts/preview.sh no lo copia al publicar. Local, sin subir.
