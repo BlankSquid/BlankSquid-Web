@@ -5,6 +5,10 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 
 ## [Unreleased]
 
+### Deploy (borrador v6 Tintas, 2026-12-11 23:38)
+
+- Con el sí de Diego (23:37, «Sí, Dexter puede subir al borrador los cambios de la tarjeta Tintas (con marcas, sin precios, no producción)») se subió la v6 al borrador con `./scripts/preview.sh --alias=borrador` (sin `--prod`): deploy `6b1cddca3a2a472cf9655378` en https://borrador--blanksquid.netlify.app. `/categoria/tintas/` (14 productos) y `/producto/tinta-blanca-dynamic/` responden 200; el slug viejo `/producto/tintas-de-color-eternal-ink/` da 404 y nada enlaza a él. Rastreador sobre el sitio publicado: 86 páginas, 107 URLs internas, 0 errores. Producción `https://blanksquid.netlify.app/` sigue en 404.
+
 ### Changed (Tintas v6, 2026-12-11 23:37, solo local)
 
 - Cambios pedidos por Sumi con aprobación de Diego («Sí, dale haz los cambios», 23:36): «Tintas de color – Eternal Ink» se separa en «Colores sueltos – Eternal Ink» y «Sets de color – Eternal Ink»; se agregan «Tinta blanca – Dynamic» (modelo Heavy White), «Tintas de color – Fusion» y «Tintas de color – Radiant»; en Intenze y Solid Ink la variante «colores» pasa a «qué colores buscas»; la descripción de Tintas queda «Negro, gris, blanco y color para armar tu paleta.» en el inicio y en la página de categoría. Tintas pasa de 10 a 14 productos; el sitio, de 74 a 78.
