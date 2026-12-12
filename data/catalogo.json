@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "mostrar_marcas": false,
+  "mostrar_marcas": true,
   "fuente": "Catálogo v4: 7 tarjetas pedidas por Diego vía Mate (11-dic-2026). Listas de productos tentativos y marcas tentativas de Sumi (revisión 2026-12-11-revision-catalogo-web.md y mensajes del 11-dic), pedidas por Diego. Marcas solo como texto, sin logos (Diego, 11-dic, vía Sumi: «Que sí utilice marcas, solo dejemos fuera los precios por el momento»). Sin World Famous, sin SKU ni precios.",
   "nota": "Fuente editable del adelanto de catálogo. NO agregues precios ni SKU. 'imagen' está reservado y sin uso. 'icono' es el SVG principal (id.svg): se busca primero en img/iconos/nuevos/ y luego en img/iconos/. 'iconos' (opcional) es una lista de nombres SIN .svg para la fila de íconos pequeños. 'productos' (opcional) es la lista tentativa: cada elemento es un texto o un objeto {\"nombre\": texto, \"marcas\": [textos]}. 'marcas' (opcional, a nivel tarjeta) son marcas tentativas que aplican a toda la tarjeta. Marcas solo en texto, sin logos. 'mostrar_marcas' (true/false) decide si se ven las marcas; por defecto false hasta que Diego decida. Las banderas --con-marcas / --sin-marcas solo sirven para generar variantes (p. ej. capturas) y no cambian el JSON. Después de editar, corre: python3 scripts/generar_catalogo.py",
   "categorias": [
