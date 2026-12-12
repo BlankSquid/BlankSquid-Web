@@ -131,3 +131,5 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 - js/producto.js (solo páginas de producto). scripts/auditar_v10.mjs: desborde, texto < 14 px, áreas táctiles < 44 px, errores de consola y prueba del botón.
 - Capturas: capturas/2026-12-12_v10_*.png.
 
+
+- 2026-12-12 12:0x: borrador v10 (página de producto nueva, catálogo v6 con correcciones de Sumi y fotos de producto) subido al alias borrador con OK de Diego 12:06; deploy 6b1d8d2bbe92bf1361effb26. Producción sin tocar (404).
