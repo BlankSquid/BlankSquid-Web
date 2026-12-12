@@ -1,4 +1,4 @@
-// Página de producto: selector de opción, cantidad y botón «Pedir por Instagram» (copia el texto y abre el DM).
+// Página de producto: tarjetas de variante (cambian la foto principal), cantidad y botón «Pedir por Instagram» (copia el texto y abre el DM).
 // Sin carrito ni pagos. Si falla el portapapeles, deja el texto visible para copiarlo a mano.
 (function () {
   var f = document.querySelector('[data-compra]');
@@ -10,7 +10,9 @@
   var nombreSel = document.querySelector('[data-sel-nombre]');
   var incSel = document.querySelector('[data-sel-incluye]');
 
-  function elegido() { var r = f.querySelector('input[name="opcion"]:checked'); return r ? r.value : ''; }
+  // Las tarjetas de variante van fuera del <form> (debajo de la foto), por eso se buscan en el documento.
+  function opcionElegida() { return document.querySelector('input[name="opcion"]:checked'); }
+  function elegido() { var r = opcionElegida(); return r ? r.value : ''; }
   function cantidad() {
     var r = f.querySelector('input[name="cantidad"]:checked');
     if (!r) return '1';
@@ -30,7 +32,7 @@
   function actualizar() {
     area.value = texto();
     if (nombreSel) {
-      var r = f.querySelector('input[name="opcion"]:checked');
+      var r = opcionElegida();
       nombreSel.textContent = r ? r.value : 'elige una opción';
       if (incSel) {
         var inc = r && r.getAttribute('data-incluye');
@@ -66,6 +68,27 @@
       }
     });
   }
+  var caja = document.querySelector('[data-principal]');
+  function cambiarFoto() {
+    var r = opcionElegida();
+    if (!caja || !r) return;
+    var src = r.getAttribute('data-src');
+    if (!src) return;
+    var img = caja.querySelector('img');
+    if (!img) {
+      img = document.createElement('img');
+      caja.textContent = '';
+      caja.appendChild(img);
+    }
+    img.className = 'prod__foto' + (r.getAttribute('data-chica') === '1' ? ' foto--chica' : '');
+    img.setAttribute('width', r.getAttribute('data-w'));
+    img.setAttribute('height', r.getAttribute('data-h'));
+    img.alt = r.getAttribute('data-alt') || '';
+    img.src = src;
+  }
+  document.addEventListener('change', function (ev) {
+    if (ev.target && ev.target.name === 'opcion') { cambiarFoto(); actualizar(); }
+  });
   f.addEventListener('change', actualizar);
   f.addEventListener('input', actualizar);
   var btn = document.querySelector('[data-pedido]');
