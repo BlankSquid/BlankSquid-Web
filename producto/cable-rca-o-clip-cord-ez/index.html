@@ -54,9 +54,15 @@
     <div class="wrap">
       <div class="pp" id="explorar" data-estado="verificada">
         <div class="pp-galeria" data-galeria>
-          <div class="pp__img"><img class="prod__foto" src="../../img/productos/cable-rca-o-clip-cord-ez.webp" alt="Cables EZ RCA y clip cord EZ Tattoo" width="1000" height="1000" fetchpriority="high" decoding="async"></div>
-          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <div class="pp__img" data-principal><img class="prod__foto" src="../../img/productos/cable-rca-o-clip-cord-ez.webp" alt="Cables EZ RCA y clip cord EZ Tattoo" width="1000" height="1000" fetchpriority="high" decoding="async"></div>
+          <!-- Galería: cuando haya más fotos, van como miniaturas aquí (img/productos/<slug>/). -->
           <ul class="pp-galeria__mini" hidden></ul>
+          <fieldset class="sel vsel" data-sel>
+            <legend class="sel__l">Tipo: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(3 opciones)</span></legend>
+            <p class="sel__inc" data-sel-incluye hidden></p>
+            <div class="vcards"><div class="vcards__g" role="presentation"><label class="vcard"><input type="radio" name="opcion" value="RCA en ángulo recto, 6 ft" data-src="../../img/productos/cable-rca-o-clip-cord-ez.webp" data-w="1000" data-h="1000" data-chica="0" data-alt="Cables EZ RCA y clip cord EZ Tattoo · Tipo: RCA en ángulo recto, 6 ft"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/cable-rca-o-clip-cord-ez.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">RCA en ángulo recto, 6 ft</span></label><label class="vcard"><input type="radio" name="opcion" value="Clip cord, 6 ft" data-src="../../img/productos/cable-rca-o-clip-cord-ez.webp" data-w="1000" data-h="1000" data-chica="0" data-alt="Cables EZ RCA y clip cord EZ Tattoo · Tipo: Clip cord, 6 ft"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/cable-rca-o-clip-cord-ez.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">Clip cord, 6 ft</span></label><label class="vcard"><input type="radio" name="opcion" value="Adaptador RCA ↔ jack 6.3 mm" data-src="../../img/productos/cable-rca-o-clip-cord-ez.webp" data-w="1000" data-h="1000" data-chica="0" data-alt="Cables EZ RCA y clip cord EZ Tattoo · Tipo: Adaptador RCA ↔ jack 6.3 mm"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/cable-rca-o-clip-cord-ez.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">Adaptador RCA ↔ jack 6.3 mm</span></label></div></div>
+            
+          </fieldset>
         </div>
         <div class="pp__info">
           <p class="pp__cat"><a href="../../categoria/fuentes/">Fuentes, pedales y cables</a> <span class="pp__tipo">· Cable RCA o clip cord</span></p>
@@ -65,12 +71,6 @@
           <p class="pp__desc">Cables EZ RCA y clip cord de 6 pies, más adaptadores RCA a jack 6.3 mm.</p>
           
           <form class="compra" data-compra data-nombre="Cables EZ RCA y clip cord" data-marca="EZ Tattoo" data-etiqueta="Tipo" data-indica="tipo de cable" onsubmit="return false">
-          <fieldset class="sel" data-sel>
-            <legend class="sel__l">Tipo: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(3 opciones)</span></legend>
-            <p class="sel__inc" data-sel-incluye hidden></p>
-            <div class="chips"><div class="chips__g"><label class="chip"><input type="radio" name="opcion" value="RCA en ángulo recto, 6 ft"><span>RCA en ángulo recto, 6 ft</span></label><label class="chip"><input type="radio" name="opcion" value="Clip cord, 6 ft"><span>Clip cord, 6 ft</span></label><label class="chip"><input type="radio" name="opcion" value="Adaptador RCA ↔ jack 6.3 mm"><span>Adaptador RCA ↔ jack 6.3 mm</span></label></div></div>
-            
-          </fieldset>
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">

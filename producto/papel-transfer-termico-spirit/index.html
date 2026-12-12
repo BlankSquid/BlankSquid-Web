@@ -54,9 +54,15 @@
     <div class="wrap">
       <div class="pp" id="explorar" data-estado="parcial">
         <div class="pp-galeria" data-galeria>
-          <div class="pp__img"><img class="prod__foto foto--chica" src="../../img/productos/papel-transfer-termico-spirit.webp" alt="reproFX Spirit Thermal Tattoo Transfer Paper reproFX Spirit" width="386" height="317" fetchpriority="high" decoding="async"></div>
-          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <div class="pp__img" data-principal><img class="prod__foto foto--chica" src="../../img/productos/papel-transfer-termico-spirit.webp" alt="reproFX Spirit Thermal Tattoo Transfer Paper reproFX Spirit" width="386" height="317" fetchpriority="high" decoding="async"></div>
+          <!-- Galería: cuando haya más fotos, van como miniaturas aquí (img/productos/<slug>/). -->
           <ul class="pp-galeria__mini" hidden></ul>
+          <fieldset class="sel vsel" data-sel>
+            <legend class="sel__l">Versión: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(3 opciones)</span></legend>
+            <p class="sel__inc" data-sel-incluye hidden></p>
+            <div class="vcards"><div class="vcards__g" role="presentation"><label class="vcard"><input type="radio" name="opcion" value="Classic" data-src="../../img/productos/papel-transfer-termico-spirit.webp" data-w="386" data-h="317" data-chica="1" data-alt="reproFX Spirit Thermal Tattoo Transfer Paper reproFX Spirit · Versión: Classic"><span class="vcard__img"><img class="vcard__foto vcard__foto--chica" src="../../img/productos/mini/papel-transfer-termico-spirit.webp" alt="" width="386" height="317" loading="lazy" decoding="async"></span><span class="vcard__n">Classic</span></label><label class="vcard"><input type="radio" name="opcion" value="Vegan" data-src="../../img/productos/papel-transfer-termico-spirit.webp" data-w="386" data-h="317" data-chica="1" data-alt="reproFX Spirit Thermal Tattoo Transfer Paper reproFX Spirit · Versión: Vegan"><span class="vcard__img"><img class="vcard__foto vcard__foto--chica" src="../../img/productos/mini/papel-transfer-termico-spirit.webp" alt="" width="386" height="317" loading="lazy" decoding="async"></span><span class="vcard__n">Vegan</span></label><label class="vcard"><input type="radio" name="opcion" value="Green" data-src="../../img/productos/papel-transfer-termico-spirit.webp" data-w="386" data-h="317" data-chica="1" data-alt="reproFX Spirit Thermal Tattoo Transfer Paper reproFX Spirit · Versión: Green"><span class="vcard__img"><img class="vcard__foto vcard__foto--chica" src="../../img/productos/mini/papel-transfer-termico-spirit.webp" alt="" width="386" height="317" loading="lazy" decoding="async"></span><span class="vcard__n">Green</span></label></div></div>
+            
+          </fieldset>
         </div>
         <div class="pp__info">
           <p class="pp__cat"><a href="../../categoria/desechables/">Desechables</a> <span class="pp__tipo">· Papel transfer térmico</span></p>
@@ -65,12 +71,6 @@
           <p class="pp__desc">Papel térmico reproFX Spirit para stencil, en versiones Classic, Vegan y Green.</p>
           
           <form class="compra" data-compra data-nombre="reproFX Spirit Thermal Tattoo Transfer Paper" data-marca="reproFX Spirit" data-etiqueta="Versión" data-indica="versión, cantidad de cajas" onsubmit="return false">
-          <fieldset class="sel" data-sel>
-            <legend class="sel__l">Versión: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(3 opciones)</span></legend>
-            <p class="sel__inc" data-sel-incluye hidden></p>
-            <div class="chips"><div class="chips__g"><label class="chip"><input type="radio" name="opcion" value="Classic"><span>Classic</span></label><label class="chip"><input type="radio" name="opcion" value="Vegan"><span>Vegan</span></label><label class="chip"><input type="radio" name="opcion" value="Green"><span>Green</span></label></div></div>
-            
-          </fieldset>
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">

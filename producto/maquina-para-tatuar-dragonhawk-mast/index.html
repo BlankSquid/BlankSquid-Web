@@ -54,9 +54,15 @@
     <div class="wrap">
       <div class="pp" id="explorar" data-estado="parcial">
         <div class="pp-galeria" data-galeria>
-          <div class="pp__img"><img class="prod__foto" src="../../img/productos/maquina-para-tatuar-dragonhawk-mast.webp" alt="Mast Tour y Mast Fold 2 Pro Mast (Dragonhawk)" width="1000" height="1000" fetchpriority="high" decoding="async"></div>
-          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <div class="pp__img" data-principal><img class="prod__foto" src="../../img/productos/maquina-para-tatuar-dragonhawk-mast.webp" alt="Mast Tour y Mast Fold 2 Pro Mast (Dragonhawk)" width="1000" height="1000" fetchpriority="high" decoding="async"></div>
+          <!-- Galería: cuando haya más fotos, van como miniaturas aquí (img/productos/<slug>/). -->
           <ul class="pp-galeria__mini" hidden></ul>
+          <fieldset class="sel vsel" data-sel>
+            <legend class="sel__l">Modelo: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(2 opciones)</span></legend>
+            <p class="sel__inc" data-sel-incluye hidden></p>
+            <div class="vcards"><div class="vcards__g" role="presentation"><label class="vcard"><input type="radio" name="opcion" value="Mast Tour" data-src="../../img/productos/maquina-para-tatuar-dragonhawk-mast.webp" data-w="1000" data-h="1000" data-chica="0" data-alt="Mast Tour y Mast Fold 2 Pro Mast (Dragonhawk) · Modelo: Mast Tour"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/maquina-para-tatuar-dragonhawk-mast.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">Mast Tour</span></label><label class="vcard"><input type="radio" name="opcion" value="Mast Fold 2 Pro" data-src="../../img/productos/maquina-para-tatuar-dragonhawk-mast.webp" data-w="1000" data-h="1000" data-chica="0" data-alt="Mast Tour y Mast Fold 2 Pro Mast (Dragonhawk) · Modelo: Mast Fold 2 Pro"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/maquina-para-tatuar-dragonhawk-mast.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">Mast Fold 2 Pro</span></label></div></div>
+            
+          </fieldset>
         </div>
         <div class="pp__info">
           <p class="pp__cat"><a href="../../categoria/maquinas/">Máquinas</a> <span class="pp__tipo">· Máquina para tatuar (inalámbrica)</span></p>
@@ -65,12 +71,6 @@
           <p class="pp__desc">Pens inalámbricas Mast de Dragonhawk: Mast Tour (3.5 mm) y Mast Fold 2 Pro (carrera ajustable).</p>
           
           <form class="compra" data-compra data-nombre="Mast Tour y Mast Fold 2 Pro" data-marca="Mast (Dragonhawk)" data-etiqueta="Modelo" data-indica="modelo" onsubmit="return false">
-          <fieldset class="sel" data-sel>
-            <legend class="sel__l">Modelo: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(2 opciones)</span></legend>
-            <p class="sel__inc" data-sel-incluye hidden></p>
-            <div class="chips"><div class="chips__g"><label class="chip"><input type="radio" name="opcion" value="Mast Tour"><span>Mast Tour</span></label><label class="chip"><input type="radio" name="opcion" value="Mast Fold 2 Pro"><span>Mast Fold 2 Pro</span></label></div></div>
-            
-          </fieldset>
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">

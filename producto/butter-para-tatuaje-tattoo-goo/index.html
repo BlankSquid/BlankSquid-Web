@@ -54,9 +54,15 @@
     <div class="wrap">
       <div class="pp" id="explorar" data-estado="parcial">
         <div class="pp-galeria" data-galeria>
-          <div class="pp__img"><img class="prod__foto foto--chica" src="../../img/productos/butter-para-tatuaje-tattoo-goo.webp" alt="Tattoo Goo Pro Process Butter Tattoo Goo" width="492" height="492" fetchpriority="high" decoding="async"></div>
-          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <div class="pp__img" data-principal><img class="prod__foto foto--chica" src="../../img/productos/butter-para-tatuaje-tattoo-goo.webp" alt="Tattoo Goo Pro Process Butter Tattoo Goo" width="492" height="492" fetchpriority="high" decoding="async"></div>
+          <!-- Galería: cuando haya más fotos, van como miniaturas aquí (img/productos/<slug>/). -->
           <ul class="pp-galeria__mini" hidden></ul>
+          <fieldset class="sel vsel" data-sel>
+            <legend class="sel__l">Presentación: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(2 opciones)</span></legend>
+            <p class="sel__inc" data-sel-incluye hidden></p>
+            <div class="vcards"><div class="vcards__g" role="presentation"><label class="vcard"><input type="radio" name="opcion" value="Pro Process Butter" data-src="../../img/productos/butter-para-tatuaje-tattoo-goo.webp" data-w="492" data-h="492" data-chica="1" data-alt="Tattoo Goo Pro Process Butter Tattoo Goo · Presentación: Pro Process Butter"><span class="vcard__img"><img class="vcard__foto vcard__foto--chica" src="../../img/productos/mini/butter-para-tatuaje-tattoo-goo.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">Pro Process Butter</span></label><label class="vcard"><input type="radio" name="opcion" value="Pro Butter Single Use Packs (caja de 50)" data-src="../../img/productos/butter-para-tatuaje-tattoo-goo.webp" data-w="492" data-h="492" data-chica="1" data-alt="Tattoo Goo Pro Process Butter Tattoo Goo · Presentación: Pro Butter Single Use Packs (caja de 50)"><span class="vcard__img"><img class="vcard__foto vcard__foto--chica" src="../../img/productos/mini/butter-para-tatuaje-tattoo-goo.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">Pro Butter Single Use Packs (caja de 50)</span></label></div></div>
+            
+          </fieldset>
         </div>
         <div class="pp__info">
           <p class="pp__cat"><a href="../../categoria/desechables/">Desechables</a> <span class="pp__tipo">· Butter para tatuaje</span></p>
@@ -65,12 +71,6 @@
           <p class="pp__desc">Tattoo Goo Pro Process Butter para usar durante la sesión; también en sobres individuales.</p>
           
           <form class="compra" data-compra data-nombre="Tattoo Goo Pro Process Butter" data-marca="Tattoo Goo" data-etiqueta="Presentación" data-indica="presentación" onsubmit="return false">
-          <fieldset class="sel" data-sel>
-            <legend class="sel__l">Presentación: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(2 opciones)</span></legend>
-            <p class="sel__inc" data-sel-incluye hidden></p>
-            <div class="chips"><div class="chips__g"><label class="chip"><input type="radio" name="opcion" value="Pro Process Butter"><span>Pro Process Butter</span></label><label class="chip"><input type="radio" name="opcion" value="Pro Butter Single Use Packs (caja de 50)"><span>Pro Butter Single Use Packs (caja de 50)</span></label></div></div>
-            
-          </fieldset>
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">

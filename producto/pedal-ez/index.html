@@ -54,9 +54,15 @@
     <div class="wrap">
       <div class="pp" id="explorar" data-estado="verificada">
         <div class="pp-galeria" data-galeria>
-          <div class="pp__img"><img class="prod__foto" src="../../img/productos/pedal-ez.webp" alt="Pedales EZ EZ Tattoo" width="1200" height="1200" fetchpriority="high" decoding="async"></div>
-          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <div class="pp__img" data-principal><img class="prod__foto" src="../../img/productos/pedal-ez.webp" alt="Pedales EZ EZ Tattoo" width="1200" height="1200" fetchpriority="high" decoding="async"></div>
+          <!-- Galería: cuando haya más fotos, van como miniaturas aquí (img/productos/<slug>/). -->
           <ul class="pp-galeria__mini" hidden></ul>
+          <fieldset class="sel vsel" data-sel>
+            <legend class="sel__l">Modelo: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(3 opciones)</span></legend>
+            <p class="sel__inc" data-sel-incluye hidden></p>
+            <div class="vcards"><p class="vcards__t">Inalámbrico</p><div class="vcards__g" role="presentation"><label class="vcard"><input type="radio" name="opcion" value="EZ Wireless Footswitch (MT)" data-src="../../img/productos/pedal-ez.webp" data-w="1200" data-h="1200" data-chica="0" data-alt="Pedales EZ EZ Tattoo · Modelo: EZ Wireless Footswitch (MT)"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/pedal-ez.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">EZ Wireless Footswitch (MT)</span></label></div><p class="vcards__t">Con cable</p><div class="vcards__g" role="presentation"><label class="vcard"><input type="radio" name="opcion" value="EZ Pro-design Solid Foot Switch" data-src="../../img/productos/pedal-ez.webp" data-w="1200" data-h="1200" data-chica="0" data-alt="Pedales EZ EZ Tattoo · Modelo: EZ Pro-design Solid Foot Switch"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/pedal-ez.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">EZ Pro-design Solid Foot Switch</span></label><label class="vcard"><input type="radio" name="opcion" value="EZ Delta" data-src="../../img/productos/pedal-ez.webp" data-w="1200" data-h="1200" data-chica="0" data-alt="Pedales EZ EZ Tattoo · Modelo: EZ Delta"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/pedal-ez.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">EZ Delta</span></label></div></div>
+            
+          </fieldset>
         </div>
         <div class="pp__info">
           <p class="pp__cat"><a href="../../categoria/fuentes/">Fuentes, pedales y cables</a> <span class="pp__tipo">· Pedal</span></p>
@@ -65,12 +71,6 @@
           <p class="pp__desc">Pedales EZ con cable o inalámbricos. Dinos tu máquina para confirmar compatibilidad.</p>
           
           <form class="compra" data-compra data-nombre="Pedales EZ" data-marca="EZ Tattoo" data-etiqueta="Modelo" data-indica="modelo" onsubmit="return false">
-          <fieldset class="sel" data-sel>
-            <legend class="sel__l">Modelo: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(3 opciones)</span></legend>
-            <p class="sel__inc" data-sel-incluye hidden></p>
-            <div class="chips"><p class="chips__t">Inalámbrico</p><div class="chips__g"><label class="chip"><input type="radio" name="opcion" value="EZ Wireless Footswitch (MT)"><span>EZ Wireless Footswitch (MT)</span></label></div><p class="chips__t">Con cable</p><div class="chips__g"><label class="chip"><input type="radio" name="opcion" value="EZ Pro-design Solid Foot Switch"><span>EZ Pro-design Solid Foot Switch</span></label><label class="chip"><input type="radio" name="opcion" value="EZ Delta"><span>EZ Delta</span></label></div></div>
-            
-          </fieldset>
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">

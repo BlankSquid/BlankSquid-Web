@@ -281,7 +281,12 @@ def validar_ficha(p, ps):
         for g in op["grupos"]:
             revisar_texto(g.get("titulo", ""), f"'opciones' de {ps}")
             for i in g["items"]:
-                if set(i) - {"nombre", "incluye", "precio"}:
+                if set(i) - {"nombre", "incluye", "precio", "foto"}:
+                    pass
+                if i.get("foto"):
+                    if not re.fullmatch(r"img/productos/variantes/[a-z0-9][a-z0-9._/-]*\.webp", i["foto"]) or not (RAIZ / i["foto"]).is_file():
+                        err(f"la foto de la variante «{i['nombre']}» de {ps} no existe o no está en img/productos/variantes/: {i['foto']!r}")
+                if set(i) - {"nombre", "incluye", "precio", "foto"}:
                     err(f"una opción de {ps} tiene campos desconocidos: {sorted(i)}")
                 if i.get("precio") is not None:
                     err(f"la opción {i['nombre']!r} de {ps} trae precio: los precios están desactivados hasta que Diego los decida")
@@ -377,6 +382,7 @@ def migas(root, pasos):
 
 
 FOTOS_FUENTES = json.loads((RAIZ / "data" / "fotos_fuentes.json").read_text(encoding="utf-8"))["fotos"] if (RAIZ / "data" / "fotos_fuentes.json").is_file() else {}
+VARIANTES_FUENTES = json.loads((RAIZ / "data" / "fotos_fuentes.json").read_text(encoding="utf-8")).get("variantes", {}) if (RAIZ / "data" / "fotos_fuentes.json").is_file() else {}
 
 
 def foto_tag(p, root, mini=False, clase="prod__foto", lazy=True):
@@ -492,34 +498,80 @@ def pregunta():
     return f'<span class="pregunta">{PREGUNTA}</span>'
 
 
-def selector(p):
+def foto_variante(p, i):
+    """Info de la foto de una variante: la del item («foto») o la registrada en data/fotos_fuentes.json → variantes."""
+    reg = VARIANTES_FUENTES.get(p["slug"], {}).get(i["nombre"])
+    if i.get("foto"):
+        if reg and reg["archivo"] == i["foto"]:
+            return reg
+        ruta = RAIZ / i["foto"]
+        if ruta.is_file():
+            from PIL import Image
+            with Image.open(ruta) as im:
+                w, h = im.size
+            return {"archivo": i["foto"], "mini": i["foto"], "ancho": w, "alto": h, "mini_ancho": w, "mini_alto": h, "chica": max(w, h) < 600}
+        return None
+    return reg if reg and (RAIZ / reg["archivo"]).is_file() else None
+
+
+def base_principal(c, p):
+    info = FOTOS_FUENTES.get(p["slug"])
+    if info and p.get("foto"):
+        return {"src": info["archivo"], "w": info["ancho"], "h": info["alto"], "chica": bool(info.get("chica"))}
+    return None
+
+
+def selector(c, p, root):
+    """Tarjetas de variante (miniatura + nombre) justo debajo de la foto principal, estilo Amazon. Sin precios."""
     op = p.get("opciones")
     if not op:
         return ""
     total = sum(len(g["items"]) for g in op["grupos"])
+    base = base_principal(c, p)
+    nombre_prod = p["nombre"] + (" " + p["marca"] if p.get("marca") else "")
+    icono = icono_rel(c)
     bloques = []
-    n = 0
     for g in op["grupos"]:
-        chips = []
+        cards = []
         for i in g["items"]:
-            n += 1
+            fv = foto_variante(p, i)
+            if fv:
+                mini = (fv["mini"], fv["mini_ancho"], fv["mini_alto"], fv.get("chica"))
+                prin = (fv["archivo"], fv["ancho"], fv["alto"], fv.get("chica"))
+            elif base:
+                info = FOTOS_FUENTES[p["slug"]]
+                mini = (info["mini"], info["mini_ancho"], info["mini_alto"], base["chica"])
+                prin = (base["src"], base["w"], base["h"], base["chica"])
+            else:
+                mini = prin = None
+            if mini:
+                ch = " vcard__foto--chica" if mini[3] else ""
+                img = f'<img class="vcard__foto{ch}" src="{root}{mini[0]}" alt="" width="{mini[1]}" height="{mini[2]}" loading="lazy" decoding="async">'
+            else:
+                img = f'<img class="vcard__icono" src="{root}{icono}" alt="" width="40" height="40" loading="lazy" decoding="async">' if icono else ""
+            datos = ""
+            if prin:
+                datos = (f' data-src="{root}{prin[0]}" data-w="{prin[1]}" data-h="{prin[2]}" data-chica="{"1" if prin[3] else "0"}"'
+                         f' data-alt="{ea(nombre_prod + " · " + op["etiqueta"] + ": " + i["nombre"])}"')
+            else:
+                datos = ' data-src=""'
             inc = f' data-incluye="{ea(i["incluye"])}"' if i.get("incluye") else ""
-            chips.append(f'<label class="chip"><input type="radio" name="opcion" value="{ea(i["nombre"])}"{inc}><span>{e(i["nombre"])}</span></label>')
-        tit = f'<p class="chips__t">{e(g["titulo"])}</p>' if g.get("titulo") else ""
-        bloques.append(f'{tit}<div class="chips__g">{"".join(chips)}</div>')
-    caja = " chips--scroll" if total > 24 else ""
+            cards.append(f'<label class="vcard"><input type="radio" name="opcion" value="{ea(i["nombre"])}"{inc}{datos}>'
+                         f'<span class="vcard__img">{img}</span><span class="vcard__n">{e(i["nombre"])}</span></label>')
+        tit = f'<p class="vcards__t">{e(g["titulo"])}</p>' if g.get("titulo") else ""
+        bloques.append(f'{tit}<div class="vcards__g" role="presentation">{"".join(cards)}</div>')
     nota = ""
     if op.get("incompleta"):
         nota = f'<p class="chips__nota">{e(op.get("nota") or "Pregunta por más colores")}: esta lista solo trae los verificados.</p>'
     fu = ""
     if op.get("fuente"):
-        t = "PDF de la marca en la tienda de un distribuidor" if op["fuente"]["tipo"] == "distribuidor" else "sitio oficial"
-        fu = (f'<p class="chips__fuente">Lista de {e(op["etiqueta"].lower())}: <a href="{ea(op["fuente"]["url"])}" rel="noopener nofollow">{t}</a>'
+        tf = "PDF de la marca en la tienda de un distribuidor" if op["fuente"]["tipo"] == "distribuidor" else "sitio oficial"
+        fu = (f'<p class="chips__fuente">Lista de {e(op["etiqueta"].lower())}: <a href="{ea(op["fuente"]["url"])}" rel="noopener nofollow">{tf}</a>'
               f'{", " + fecha_txt(op["fuente"].get("fecha")) if op["fuente"].get("fecha") else ""}</p>')
-    return f"""<fieldset class="sel" data-sel>
+    return f"""<fieldset class="sel vsel" data-sel>
             <legend class="sel__l">{e(op["etiqueta"])}: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">({total} {"opción" if total == 1 else "opciones"})</span></legend>
             <p class="sel__inc" data-sel-incluye hidden></p>
-            <div class="chips{caja}">{"".join(bloques)}</div>
+            <div class="vcards">{"".join(bloques)}</div>
             {nota}{fu}
           </fieldset>"""
 
@@ -640,10 +692,10 @@ def pagina_producto(c, p, cats, todos):
     <div class="wrap">
       <div class="pp" id="explorar" data-estado="{p['estado']}">
         <div class="pp-galeria" data-galeria>
-          <div class="pp__img">{recuadro_img(c, p, root, mini=False, lazy=False)}</div>
-          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <div class="pp__img" data-principal>{recuadro_img(c, p, root, mini=False, lazy=False)}</div>
+          <!-- Galería: cuando haya más fotos, van como miniaturas aquí (img/productos/<slug>/). -->
           <ul class="pp-galeria__mini" hidden></ul>
-        </div>
+{("          " + selector(c, p, root) + chr(10)) if p.get("opciones") else ""}        </div>
         <div class="pp__info">
           <p class="pp__cat"><a href="{root}categoria/{c['_slug']}/">{e(c["nombre"])}</a> <span class="pp__tipo">· {e(p["tipo"])}</span></p>
           <h1 class="pp__h1">{e(p["nombre"])}</h1>
@@ -651,7 +703,6 @@ def pagina_producto(c, p, cats, todos):
           <p class="pp__desc">{e(p["descripcion"])}</p>
           {aviso_sv}
           <form class="compra" data-compra data-nombre="{ea(p['nombre'])}" data-marca="{ea(p.get('marca', ''))}" data-etiqueta="{ea(etiqueta)}" data-indica="{ea(indica)}" onsubmit="return false">
-          {selector(p)}
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">
@@ -728,7 +779,17 @@ def revisar_html_producto(rel, texto):
 
 
 # ---------------------------------------------------------------- escritura / comprobación
+def revisar_variantes_registradas():
+    """Toda foto de variante registrada en data/fotos_fuentes.json debe existir (grande y miniatura)."""
+    for slug, d in VARIANTES_FUENTES.items():
+        for nombre, v in d.items():
+            for k in ("archivo", "mini"):
+                if not (RAIZ / v[k]).is_file():
+                    err(f"falta la foto de variante {v[k]} ({slug} · {nombre}) registrada en data/fotos_fuentes.json")
+
+
 def construir(datos):
+    revisar_variantes_registradas()
     cats = validar(datos)
     archivos = {}
     todos = {p["slug"]: (c, p) for c in cats for p in c["productos"]}

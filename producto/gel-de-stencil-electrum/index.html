@@ -54,9 +54,15 @@
     <div class="wrap">
       <div class="pp" id="explorar" data-estado="verificada">
         <div class="pp-galeria" data-galeria>
-          <div class="pp__img"><img class="prod__foto" src="../../img/productos/gel-de-stencil-electrum.webp" alt="Electrum Premium Tattoo Stencil Primer Electrum" width="1080" height="1080" fetchpriority="high" decoding="async"></div>
-          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <div class="pp__img" data-principal><img class="prod__foto" src="../../img/productos/gel-de-stencil-electrum.webp" alt="Electrum Premium Tattoo Stencil Primer Electrum" width="1080" height="1080" fetchpriority="high" decoding="async"></div>
+          <!-- Galería: cuando haya más fotos, van como miniaturas aquí (img/productos/<slug>/). -->
           <ul class="pp-galeria__mini" hidden></ul>
+          <fieldset class="sel vsel" data-sel>
+            <legend class="sel__l">Presentación: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(2 opciones)</span></legend>
+            <p class="sel__inc" data-sel-incluye hidden></p>
+            <div class="vcards"><div class="vcards__g" role="presentation"><label class="vcard"><input type="radio" name="opcion" value="2 oz" data-src="../../img/productos/gel-de-stencil-electrum.webp" data-w="1080" data-h="1080" data-chica="0" data-alt="Electrum Premium Tattoo Stencil Primer Electrum · Presentación: 2 oz"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/gel-de-stencil-electrum.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">2 oz</span></label><label class="vcard"><input type="radio" name="opcion" value="4 fl oz / 120 mL" data-src="../../img/productos/gel-de-stencil-electrum.webp" data-w="1080" data-h="1080" data-chica="0" data-alt="Electrum Premium Tattoo Stencil Primer Electrum · Presentación: 4 fl oz / 120 mL"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/gel-de-stencil-electrum.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">4 fl oz / 120 mL</span></label></div></div>
+            
+          </fieldset>
         </div>
         <div class="pp__info">
           <p class="pp__cat"><a href="../../categoria/desechables/">Desechables</a> <span class="pp__tipo">· Primer para stencil</span></p>
@@ -65,12 +71,6 @@
           <p class="pp__desc">Stencil Primer de Electrum para transferir el stencil, en 2 y 4 oz.</p>
           
           <form class="compra" data-compra data-nombre="Electrum Premium Tattoo Stencil Primer" data-marca="Electrum" data-etiqueta="Presentación" data-indica="presentación" onsubmit="return false">
-          <fieldset class="sel" data-sel>
-            <legend class="sel__l">Presentación: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(2 opciones)</span></legend>
-            <p class="sel__inc" data-sel-incluye hidden></p>
-            <div class="chips"><div class="chips__g"><label class="chip"><input type="radio" name="opcion" value="2 oz"><span>2 oz</span></label><label class="chip"><input type="radio" name="opcion" value="4 fl oz / 120 mL"><span>4 fl oz / 120 mL</span></label></div></div>
-            
-          </fieldset>
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">

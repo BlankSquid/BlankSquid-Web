@@ -54,9 +54,15 @@
     <div class="wrap">
       <div class="pp" id="explorar" data-estado="verificada">
         <div class="pp-galeria" data-galeria>
-          <div class="pp__img"><img class="prod__foto" src="../../img/productos/maquina-para-micropigmentacion-bronc-pmu.webp" alt="BRONC V4 Tattoo and PMU Lightweight Pen Bronc" width="1200" height="1200" fetchpriority="high" decoding="async"></div>
-          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <div class="pp__img" data-principal><img class="prod__foto" src="../../img/productos/maquina-para-micropigmentacion-bronc-pmu.webp" alt="BRONC V4 Tattoo and PMU Lightweight Pen Bronc" width="1200" height="1200" fetchpriority="high" decoding="async"></div>
+          <!-- Galería: cuando haya más fotos, van como miniaturas aquí (img/productos/<slug>/). -->
           <ul class="pp-galeria__mini" hidden></ul>
+          <fieldset class="sel vsel" data-sel>
+            <legend class="sel__l">Carrera: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(2 opciones)</span></legend>
+            <p class="sel__inc" data-sel-incluye hidden></p>
+            <div class="vcards"><div class="vcards__g" role="presentation"><label class="vcard"><input type="radio" name="opcion" value="3.2 mm" data-src="../../img/productos/maquina-para-micropigmentacion-bronc-pmu.webp" data-w="1200" data-h="1200" data-chica="0" data-alt="BRONC V4 Tattoo and PMU Lightweight Pen Bronc · Carrera: 3.2 mm"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/maquina-para-micropigmentacion-bronc-pmu.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">3.2 mm</span></label><label class="vcard"><input type="radio" name="opcion" value="3.5 mm" data-src="../../img/productos/maquina-para-micropigmentacion-bronc-pmu.webp" data-w="1200" data-h="1200" data-chica="0" data-alt="BRONC V4 Tattoo and PMU Lightweight Pen Bronc · Carrera: 3.5 mm"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/maquina-para-micropigmentacion-bronc-pmu.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">3.5 mm</span></label></div></div>
+            
+          </fieldset>
         </div>
         <div class="pp__info">
           <p class="pp__cat"><a href="../../categoria/pmu/">PMU</a> <span class="pp__tipo">· Máquina para micropigmentación</span></p>
@@ -65,12 +71,6 @@
           <p class="pp__desc">BRONC V4, pen ligera de 79 g para PMU y tatuaje, con cable.</p>
           
           <form class="compra" data-compra data-nombre="BRONC V4 Tattoo and PMU Lightweight Pen" data-marca="Bronc" data-etiqueta="Carrera" data-indica="carrera (3.2 o 3.5 mm)" onsubmit="return false">
-          <fieldset class="sel" data-sel>
-            <legend class="sel__l">Carrera: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(2 opciones)</span></legend>
-            <p class="sel__inc" data-sel-incluye hidden></p>
-            <div class="chips"><div class="chips__g"><label class="chip"><input type="radio" name="opcion" value="3.2 mm"><span>3.2 mm</span></label><label class="chip"><input type="radio" name="opcion" value="3.5 mm"><span>3.5 mm</span></label></div></div>
-            
-          </fieldset>
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">

@@ -54,9 +54,15 @@
     <div class="wrap">
       <div class="pp" id="explorar" data-estado="parcial">
         <div class="pp-galeria" data-galeria>
-          <div class="pp__img"><img class="prod__foto" src="../../img/productos/tinta-negra-dynamic.webp" alt="Dynamic Black Tattoo Ink Dynamic Color" width="1200" height="1200" fetchpriority="high" decoding="async"></div>
-          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <div class="pp__img" data-principal><img class="prod__foto" src="../../img/productos/tinta-negra-dynamic.webp" alt="Dynamic Black Tattoo Ink Dynamic Color" width="1200" height="1200" fetchpriority="high" decoding="async"></div>
+          <!-- Galería: cuando haya más fotos, van como miniaturas aquí (img/productos/<slug>/). -->
           <ul class="pp-galeria__mini" hidden></ul>
+          <fieldset class="sel vsel" data-sel>
+            <legend class="sel__l">Tono de negro: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(5 opciones)</span></legend>
+            <p class="sel__inc" data-sel-incluye hidden></p>
+            <div class="vcards"><div class="vcards__g" role="presentation"><label class="vcard"><input type="radio" name="opcion" value="Black" data-src="../../img/productos/tinta-negra-dynamic.webp" data-w="1200" data-h="1200" data-chica="0" data-alt="Dynamic Black Tattoo Ink Dynamic Color · Tono de negro: Black"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/tinta-negra-dynamic.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">Black</span></label><label class="vcard"><input type="radio" name="opcion" value="Triple Black" data-src="../../img/productos/tinta-negra-dynamic.webp" data-w="1200" data-h="1200" data-chica="0" data-alt="Dynamic Black Tattoo Ink Dynamic Color · Tono de negro: Triple Black"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/tinta-negra-dynamic.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">Triple Black</span></label><label class="vcard"><input type="radio" name="opcion" value="Union Black" data-src="../../img/productos/tinta-negra-dynamic.webp" data-w="1200" data-h="1200" data-chica="0" data-alt="Dynamic Black Tattoo Ink Dynamic Color · Tono de negro: Union Black"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/tinta-negra-dynamic.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">Union Black</span></label><label class="vcard"><input type="radio" name="opcion" value="Ganga x Dynamic Black" data-src="../../img/productos/tinta-negra-dynamic.webp" data-w="1200" data-h="1200" data-chica="0" data-alt="Dynamic Black Tattoo Ink Dynamic Color · Tono de negro: Ganga x Dynamic Black"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/tinta-negra-dynamic.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">Ganga x Dynamic Black</span></label><label class="vcard"><input type="radio" name="opcion" value="BLKout" data-src="../../img/productos/tinta-negra-dynamic.webp" data-w="1200" data-h="1200" data-chica="0" data-alt="Dynamic Black Tattoo Ink Dynamic Color · Tono de negro: BLKout"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/tinta-negra-dynamic.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">BLKout</span></label></div></div>
+            <p class="chips__fuente">Lista de tono de negro: <a href="https://dynamiccolor.com/pages/dynamic-blacks-explained" rel="noopener nofollow">sitio oficial</a>, 12-dic-2026</p>
+          </fieldset>
         </div>
         <div class="pp__info">
           <p class="pp__cat"><a href="../../categoria/tintas/">Tintas</a> <span class="pp__tipo">· Tinta negra</span></p>
@@ -65,12 +71,6 @@
           <p class="pp__desc">Tintas negras Dynamic: BLK, Triple Black, Union Black, Ganga x Dynamic y BLKout, para línea, relleno y grises.</p>
           
           <form class="compra" data-compra data-nombre="Dynamic Black Tattoo Ink" data-marca="Dynamic Color" data-etiqueta="Tono de negro" data-indica="tono de negro, presentación" onsubmit="return false">
-          <fieldset class="sel" data-sel>
-            <legend class="sel__l">Tono de negro: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(5 opciones)</span></legend>
-            <p class="sel__inc" data-sel-incluye hidden></p>
-            <div class="chips"><div class="chips__g"><label class="chip"><input type="radio" name="opcion" value="Black"><span>Black</span></label><label class="chip"><input type="radio" name="opcion" value="Triple Black"><span>Triple Black</span></label><label class="chip"><input type="radio" name="opcion" value="Union Black"><span>Union Black</span></label><label class="chip"><input type="radio" name="opcion" value="Ganga x Dynamic Black"><span>Ganga x Dynamic Black</span></label><label class="chip"><input type="radio" name="opcion" value="BLKout"><span>BLKout</span></label></div></div>
-            <p class="chips__fuente">Lista de tono de negro: <a href="https://dynamiccolor.com/pages/dynamic-blacks-explained" rel="noopener nofollow">sitio oficial</a>, 12-dic-2026</p>
-          </fieldset>
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">

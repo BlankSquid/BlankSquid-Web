@@ -54,9 +54,15 @@
     <div class="wrap">
       <div class="pp" id="explorar" data-estado="verificada">
         <div class="pp-galeria" data-galeria>
-          <div class="pp__img"><img class="prod__foto" src="../../img/productos/piel-sintetica-reelskin.webp" alt="ReelSkin Synthetic Tattoo Practice Skin ReelSkin" width="1200" height="800" fetchpriority="high" decoding="async"></div>
-          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <div class="pp__img" data-principal><img class="prod__foto" src="../../img/productos/piel-sintetica-reelskin.webp" alt="ReelSkin Synthetic Tattoo Practice Skin ReelSkin" width="1200" height="800" fetchpriority="high" decoding="async"></div>
+          <!-- Galería: cuando haya más fotos, van como miniaturas aquí (img/productos/<slug>/). -->
           <ul class="pp-galeria__mini" hidden></ul>
+          <fieldset class="sel vsel" data-sel>
+            <legend class="sel__l">Tamaño: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(3 opciones)</span></legend>
+            <p class="sel__inc" data-sel-incluye hidden></p>
+            <div class="vcards"><div class="vcards__g" role="presentation"><label class="vcard"><input type="radio" name="opcion" value="Small" data-src="../../img/productos/piel-sintetica-reelskin.webp" data-w="1200" data-h="800" data-chica="0" data-alt="ReelSkin Synthetic Tattoo Practice Skin ReelSkin · Tamaño: Small"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/piel-sintetica-reelskin.webp" alt="" width="400" height="267" loading="lazy" decoding="async"></span><span class="vcard__n">Small</span></label><label class="vcard"><input type="radio" name="opcion" value="Medium" data-src="../../img/productos/piel-sintetica-reelskin.webp" data-w="1200" data-h="800" data-chica="0" data-alt="ReelSkin Synthetic Tattoo Practice Skin ReelSkin · Tamaño: Medium"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/piel-sintetica-reelskin.webp" alt="" width="400" height="267" loading="lazy" decoding="async"></span><span class="vcard__n">Medium</span></label><label class="vcard"><input type="radio" name="opcion" value="Large" data-src="../../img/productos/piel-sintetica-reelskin.webp" data-w="1200" data-h="800" data-chica="0" data-alt="ReelSkin Synthetic Tattoo Practice Skin ReelSkin · Tamaño: Large"><span class="vcard__img"><img class="vcard__foto" src="../../img/productos/mini/piel-sintetica-reelskin.webp" alt="" width="400" height="267" loading="lazy" decoding="async"></span><span class="vcard__n">Large</span></label></div></div>
+            
+          </fieldset>
         </div>
         <div class="pp__info">
           <p class="pp__cat"><a href="../../categoria/desechables/">Desechables</a> <span class="pp__tipo">· Piel sintética</span></p>
@@ -65,12 +71,6 @@
           <p class="pp__desc">Piel sintética ReelSkin para practicar, en tamaños chico, mediano y grande, varios tonos y formas 3D.</p>
           
           <form class="compra" data-compra data-nombre="ReelSkin Synthetic Tattoo Practice Skin" data-marca="ReelSkin" data-etiqueta="Tamaño" data-indica="tamaño, tono, cantidad" onsubmit="return false">
-          <fieldset class="sel" data-sel>
-            <legend class="sel__l">Tamaño: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(3 opciones)</span></legend>
-            <p class="sel__inc" data-sel-incluye hidden></p>
-            <div class="chips"><div class="chips__g"><label class="chip"><input type="radio" name="opcion" value="Small"><span>Small</span></label><label class="chip"><input type="radio" name="opcion" value="Medium"><span>Medium</span></label><label class="chip"><input type="radio" name="opcion" value="Large"><span>Large</span></label></div></div>
-            
-          </fieldset>
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">

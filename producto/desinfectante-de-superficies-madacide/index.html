@@ -54,9 +54,15 @@
     <div class="wrap">
       <div class="pp" id="explorar" data-estado="parcial">
         <div class="pp-galeria" data-galeria>
-          <div class="pp__img"><span class="ph" aria-hidden="true"><svg class="ph__svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5h18V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20Z"/><path d="M3 9.5 4.5 5.5h15L21 9.5"/><path d="M9.5 13.5h5"/></svg></span></div>
-          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <div class="pp__img" data-principal><span class="ph" aria-hidden="true"><svg class="ph__svg" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5h18V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20Z"/><path d="M3 9.5 4.5 5.5h15L21 9.5"/><path d="M9.5 13.5h5"/></svg></span></div>
+          <!-- Galería: cuando haya más fotos, van como miniaturas aquí (img/productos/<slug>/). -->
           <ul class="pp-galeria__mini" hidden></ul>
+          <fieldset class="sel vsel" data-sel>
+            <legend class="sel__l">Presentación: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(5 opciones)</span></legend>
+            <p class="sel__inc" data-sel-incluye hidden></p>
+            <div class="vcards"><div class="vcards__g" role="presentation"><label class="vcard"><input type="radio" name="opcion" value="Spray de 32 oz" data-src=""><span class="vcard__img"><img class="vcard__icono" src="../../img/iconos/nuevos/desechables.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="vcard__n">Spray de 32 oz</span></label><label class="vcard"><input type="radio" name="opcion" value="1 galón" data-src=""><span class="vcard__img"><img class="vcard__icono" src="../../img/iconos/nuevos/desechables.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="vcard__n">1 galón</span></label><label class="vcard"><input type="radio" name="opcion" value="2.5 galones" data-src=""><span class="vcard__img"><img class="vcard__icono" src="../../img/iconos/nuevos/desechables.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="vcard__n">2.5 galones</span></label><label class="vcard"><input type="radio" name="opcion" value="5 galones" data-src=""><span class="vcard__img"><img class="vcard__icono" src="../../img/iconos/nuevos/desechables.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="vcard__n">5 galones</span></label><label class="vcard"><input type="radio" name="opcion" value="55 galones" data-src=""><span class="vcard__img"><img class="vcard__icono" src="../../img/iconos/nuevos/desechables.svg" alt="" width="40" height="40" loading="lazy" decoding="async"></span><span class="vcard__n">55 galones</span></label></div></div>
+            
+          </fieldset>
         </div>
         <div class="pp__info">
           <p class="pp__cat"><a href="../../categoria/desechables/">Desechables</a> <span class="pp__tipo">· Desinfectante de superficies</span></p>
@@ -65,12 +71,6 @@
           <p class="pp__desc">MadaCide-FD de Mada Medical, limpiador listo para usar en superficies duras de la estación.</p>
           
           <form class="compra" data-compra data-nombre="MadaCide-FD" data-marca="Mada Medical" data-etiqueta="Presentación" data-indica="presentación" onsubmit="return false">
-          <fieldset class="sel" data-sel>
-            <legend class="sel__l">Presentación: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(5 opciones)</span></legend>
-            <p class="sel__inc" data-sel-incluye hidden></p>
-            <div class="chips"><div class="chips__g"><label class="chip"><input type="radio" name="opcion" value="Spray de 32 oz"><span>Spray de 32 oz</span></label><label class="chip"><input type="radio" name="opcion" value="1 galón"><span>1 galón</span></label><label class="chip"><input type="radio" name="opcion" value="2.5 galones"><span>2.5 galones</span></label><label class="chip"><input type="radio" name="opcion" value="5 galones"><span>5 galones</span></label><label class="chip"><input type="radio" name="opcion" value="55 galones"><span>55 galones</span></label></div></div>
-            
-          </fieldset>
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">

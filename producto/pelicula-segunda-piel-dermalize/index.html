@@ -54,9 +54,15 @@
     <div class="wrap">
       <div class="pp" id="explorar" data-estado="parcial">
         <div class="pp-galeria" data-galeria>
-          <div class="pp__img"><img class="prod__foto foto--chica" src="../../img/productos/pelicula-segunda-piel-dermalize.webp" alt="Dermalize Pro, Phantom y Total Black Dermalize" width="493" height="493" fetchpriority="high" decoding="async"></div>
-          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <div class="pp__img" data-principal><img class="prod__foto foto--chica" src="../../img/productos/pelicula-segunda-piel-dermalize.webp" alt="Dermalize Pro, Phantom y Total Black Dermalize" width="493" height="493" fetchpriority="high" decoding="async"></div>
+          <!-- Galería: cuando haya más fotos, van como miniaturas aquí (img/productos/<slug>/). -->
           <ul class="pp-galeria__mini" hidden></ul>
+          <fieldset class="sel vsel" data-sel>
+            <legend class="sel__l">Línea: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(3 opciones)</span></legend>
+            <p class="sel__inc" data-sel-incluye hidden></p>
+            <div class="vcards"><div class="vcards__g" role="presentation"><label class="vcard"><input type="radio" name="opcion" value="Dermalize Pro" data-src="../../img/productos/pelicula-segunda-piel-dermalize.webp" data-w="493" data-h="493" data-chica="1" data-alt="Dermalize Pro, Phantom y Total Black Dermalize · Línea: Dermalize Pro"><span class="vcard__img"><img class="vcard__foto vcard__foto--chica" src="../../img/productos/mini/pelicula-segunda-piel-dermalize.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">Dermalize Pro</span></label><label class="vcard"><input type="radio" name="opcion" value="Dermalize Phantom" data-src="../../img/productos/pelicula-segunda-piel-dermalize.webp" data-w="493" data-h="493" data-chica="1" data-alt="Dermalize Pro, Phantom y Total Black Dermalize · Línea: Dermalize Phantom"><span class="vcard__img"><img class="vcard__foto vcard__foto--chica" src="../../img/productos/mini/pelicula-segunda-piel-dermalize.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">Dermalize Phantom</span></label><label class="vcard"><input type="radio" name="opcion" value="Dermalize Total Black" data-src="../../img/productos/pelicula-segunda-piel-dermalize.webp" data-w="493" data-h="493" data-chica="1" data-alt="Dermalize Pro, Phantom y Total Black Dermalize · Línea: Dermalize Total Black"><span class="vcard__img"><img class="vcard__foto vcard__foto--chica" src="../../img/productos/mini/pelicula-segunda-piel-dermalize.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></span><span class="vcard__n">Dermalize Total Black</span></label></div></div>
+            
+          </fieldset>
         </div>
         <div class="pp__info">
           <p class="pp__cat"><a href="../../categoria/desechables/">Desechables</a> <span class="pp__tipo">· Película segunda piel</span></p>
@@ -65,12 +71,6 @@
           <p class="pp__desc">Película Dermalize en rollo y hojas precortadas de 15 x 10 cm.</p>
           
           <form class="compra" data-compra data-nombre="Dermalize Pro, Phantom y Total Black" data-marca="Dermalize" data-etiqueta="Línea" data-indica="línea, rollo u hojas precortadas" onsubmit="return false">
-          <fieldset class="sel" data-sel>
-            <legend class="sel__l">Línea: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(3 opciones)</span></legend>
-            <p class="sel__inc" data-sel-incluye hidden></p>
-            <div class="chips"><div class="chips__g"><label class="chip"><input type="radio" name="opcion" value="Dermalize Pro"><span>Dermalize Pro</span></label><label class="chip"><input type="radio" name="opcion" value="Dermalize Phantom"><span>Dermalize Phantom</span></label><label class="chip"><input type="radio" name="opcion" value="Dermalize Total Black"><span>Dermalize Total Black</span></label></div></div>
-            
-          </fieldset>
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">

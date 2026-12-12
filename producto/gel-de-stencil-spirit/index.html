@@ -54,9 +54,15 @@
     <div class="wrap">
       <div class="pp" id="explorar" data-estado="verificada">
         <div class="pp-galeria" data-galeria>
-          <div class="pp__img"><img class="prod__foto foto--chica" src="../../img/productos/gel-de-stencil-spirit.webp" alt="Spirit Transfer Cream reproFX Spirit" width="468" height="348" fetchpriority="high" decoding="async"></div>
-          <!-- Galería: cuando haya fotos, van como miniaturas aquí (img/productos/<slug>/). -->
+          <div class="pp__img" data-principal><img class="prod__foto foto--chica" src="../../img/productos/gel-de-stencil-spirit.webp" alt="Spirit Transfer Cream reproFX Spirit" width="468" height="348" fetchpriority="high" decoding="async"></div>
+          <!-- Galería: cuando haya más fotos, van como miniaturas aquí (img/productos/<slug>/). -->
           <ul class="pp-galeria__mini" hidden></ul>
+          <fieldset class="sel vsel" data-sel>
+            <legend class="sel__l">Versión: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(3 opciones)</span></legend>
+            <p class="sel__inc" data-sel-incluye hidden></p>
+            <div class="vcards"><div class="vcards__g" role="presentation"><label class="vcard"><input type="radio" name="opcion" value="Classic" data-src="../../img/productos/gel-de-stencil-spirit.webp" data-w="468" data-h="348" data-chica="1" data-alt="Spirit Transfer Cream reproFX Spirit · Versión: Classic"><span class="vcard__img"><img class="vcard__foto vcard__foto--chica" src="../../img/productos/mini/gel-de-stencil-spirit.webp" alt="" width="400" height="297" loading="lazy" decoding="async"></span><span class="vcard__n">Classic</span></label><label class="vcard"><input type="radio" name="opcion" value="Green" data-src="../../img/productos/gel-de-stencil-spirit.webp" data-w="468" data-h="348" data-chica="1" data-alt="Spirit Transfer Cream reproFX Spirit · Versión: Green"><span class="vcard__img"><img class="vcard__foto vcard__foto--chica" src="../../img/productos/mini/gel-de-stencil-spirit.webp" alt="" width="400" height="297" loading="lazy" decoding="async"></span><span class="vcard__n">Green</span></label><label class="vcard"><input type="radio" name="opcion" value="Vegan" data-src="../../img/productos/gel-de-stencil-spirit.webp" data-w="468" data-h="348" data-chica="1" data-alt="Spirit Transfer Cream reproFX Spirit · Versión: Vegan"><span class="vcard__img"><img class="vcard__foto vcard__foto--chica" src="../../img/productos/mini/gel-de-stencil-spirit.webp" alt="" width="400" height="297" loading="lazy" decoding="async"></span><span class="vcard__n">Vegan</span></label></div></div>
+            
+          </fieldset>
         </div>
         <div class="pp__info">
           <p class="pp__cat"><a href="../../categoria/desechables/">Desechables</a> <span class="pp__tipo">· Crema de transferencia para stencil</span></p>
@@ -65,12 +71,6 @@
           <p class="pp__desc">Crema de transferencia Spirit para stencil, en versión Classic, Green o Vegan, de 1 a 8 oz.</p>
           
           <form class="compra" data-compra data-nombre="Spirit Transfer Cream" data-marca="reproFX Spirit" data-etiqueta="Versión" data-indica="versión, tamaño (1, 2, 4 u 8 oz)" onsubmit="return false">
-          <fieldset class="sel" data-sel>
-            <legend class="sel__l">Versión: <strong data-sel-nombre>elige una opción</strong> <span class="sel__n">(3 opciones)</span></legend>
-            <p class="sel__inc" data-sel-incluye hidden></p>
-            <div class="chips"><div class="chips__g"><label class="chip"><input type="radio" name="opcion" value="Classic"><span>Classic</span></label><label class="chip"><input type="radio" name="opcion" value="Green"><span>Green</span></label><label class="chip"><input type="radio" name="opcion" value="Vegan"><span>Vegan</span></label></div></div>
-            
-          </fieldset>
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">
