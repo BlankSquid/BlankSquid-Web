@@ -662,3 +662,5 @@ html:has(.pg-producto) { scroll-padding-top: calc(var(--header-h) + 60px); }
   .vcard { flex-basis: 88px; }
 }
 
+
+/* prueba de vista previa de PR (se cierra sin merge) */
