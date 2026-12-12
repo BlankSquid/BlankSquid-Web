@@ -500,3 +500,46 @@ a { color: inherit; }
 .blink-volver a { color: var(--blanco); font-weight: 600; }
 .blink-page, body:has(> main#contenido > .blink-volver) { background: var(--negro); }
 .blink a.blink__btn, .blink a.blink__btn:visited { color: #fff; }
+
+/* ---------- Ajuste responsive v9 (12-dic-2026, pedido de Diego: verse bien en celular y en monitor) ----------
+   Solo CSS: sin cambios de texto, marcas ni productos. */
+
+/* Texto chico: mínimo 14 px */
+.prod__m { font-size: 14px; line-height: 20px; letter-spacing: .04em; }
+.cat__go { font-size: 14px; line-height: 20px; }
+
+/* Áreas táctiles: al menos 44 px de alto en migas de pan, «Volver al inicio» y enlaces de fuentes de BlInk */
+.migas ol { align-items: center; gap: 0 4px; }
+.migas a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+.migas li + li::before { margin-right: 4px; }
+.migas { margin-bottom: 8px; }
+.blink-volver { padding-top: 6px; }
+.blink-volver a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+.blink__col-fuentes a, .blink__fuentes a, .blink__otras a {
+  display: inline-block;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  line-height: 24px;
+}
+.blink__col-fuentes li, .blink__fuentes li { margin-bottom: 0; }
+.blink__check { align-items: center; min-height: 44px; cursor: pointer; }
+.blink__check input { width: 24px; height: 24px; margin: 0; }
+
+/* BlInk en monitor: el editorial no pasa de ~75 caracteres por línea */
+.blink__lead p { max-width: 70ch; }
+.blink__close > p { max-width: 70ch; }
+.blink__sub-sec > p { max-width: 70ch; }
+
+/* Enlace de categoría sobre el título del producto: área táctil de 44 px */
+.pp__cat a { display: inline-flex; align-items: center; min-height: 44px; }
+.pp__cat { margin-bottom: -8px; }
+
+/* Logo del pie: nunca más ancho que la pantalla (en 320 px medía 300 px con 280 px disponibles) */
+.footer__logo { max-width: 100%; height: auto; }
+
+/* Monitor grande (≥ 1600 px): un poco más de aire y texto, sin estirar las líneas */
+@media (min-width: 1600px) {
+  .wrap { max-width: 1360px; }
+  .blink__paper { max-width: 1280px; }
+  .body, .intro { font-size: 19px; line-height: 32px; }
+}
