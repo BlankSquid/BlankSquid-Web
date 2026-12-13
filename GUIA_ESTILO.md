@@ -25,12 +25,12 @@ Variables en `:root` de `css/estilos.css`:
 | `--blanco` | `#FFFFFF` | Secciones `.light`, tarjetas `.cat`, texto sobre negro |
 | `--niebla` | `#D9D9D9` | Secciones `.mist`, bordes de tarjetas y tablas, texto secundario sobre negro (`.lead`, `.intro`, pie) |
 | `--grafito` | `#777777` | Solo líneas y detalles (borde del encabezado, separadores). El comentario del CSS dice: nunca texto chico |
-| `--morado` | `#8B3DFF` | Identidad: bordes superiores de `.cat`, borde inferior de cabeceras `.pag-cab`, pestaña activa, opción o variante seleccionada, viñetas. El CSS lo marca como propuesta |
-| `--lila` | `#B07CFF` | Énfasis y texto chico sobre negro (`.lema`, handles, hover de enlaces del menú), color de foco en secciones oscuras |
-| `--amarillo` | `#FFD400` | Botón principal (`.btn--primary`), placas de íconos `.cat__icon`, borde del bloque `.pedido`. Regla del CSS: nunca texto blanco encima ni amarillo como texto sobre blanco; sobre amarillo, texto `#111111` |
+| `--morado` | `#8B3DFF` | Identidad: bordes superiores de `.cat`, borde inferior de cabeceras `.pag-cab`, pestaña activa, opción o variante seleccionada, viñetas. **Aprobado por Diego** (el comentario del CSS todavía dice «propuesta»; es solo un comentario) |
+| `--lila` | `#B07CFF` | Énfasis y texto chico sobre negro (`.lema`, handles, hover de enlaces del menú), color de foco en secciones oscuras. Sigue como propuesta pendiente de confirmar por Diego |
+| `--amarillo` | `#FFD400` | Botón principal (`.btn--primary`), placas de íconos `.cat__icon`, borde del bloque `.pedido`. **Aprobado por Diego**. Regla del CSS: nunca texto blanco encima ni amarillo como texto sobre blanco; sobre amarillo, texto `#111111` |
 | `--amarillo-profundo` | `#F5B800` | Hover del botón principal |
 
-El encabezado del CSS dice que los acentos morado, lila y amarillo son **propuestas pendientes de confirmar por Diego**. No los cambies.
+El **morado #8B3DFF** y el **amarillo #FFD400** están **aprobados por Diego** (12-dic-2026). El **lila #B07CFF** sigue como **propuesta pendiente de confirmar por Diego**. No cambies ninguno de estos colores. Los comentarios del CSS todavía dicen «propuesta» para todos; es solo un comentario.
 
 Colores escritos directo en el CSS, sin variable (úsalos solo donde ya están):
 
@@ -278,7 +278,8 @@ Logo del pie: 300 px (mínimo del kit), con `max-width: 100%`.
 ## 7. Tono y contenido
 
 - Español mexicano informal, de tú, directo.
-- **Sin precios, SKU, `$…`, MXN ni USD.** Sin carrito, sin «Comprar ahora», sin pagos en línea.
+- **Precios:** Diego aprobó (12-dic-2026) que el sitio lleve precios. Muestra **solo precios que Diego dé o apruebe**; **nunca inventes ni estimes precios**. Mientras un precio no exista, no lo pongas. Nota técnica: hoy `scripts/generar_catalogo.py` todavía rechaza precios (`--check` falla si hay un campo `precio` o un texto con `$`, MXN o USD); para mostrar precios primero hay que ajustar el generador, y eso no se hace sin encargo.
+- **Sin SKU.** Sin carrito, sin «Comprar ahora», sin pagos en línea ni checkout (los pagos en línea siguen sin aprobar).
 - **Sin afirmaciones de salud, seguridad sanitaria ni regulatorias** sobre insumos de tatuaje (estéril, certificado, hipoalergénico, no tóxico, FDA, REACH, etc.).
 - **No inventes** especificaciones, reseñas, calificaciones, contactos, zonas de entrega ni textos legales. Si falta un dato: «Pregunta por detalles». La sección de opiniones se queda vacía.
 - **«Vegan» solo en productos Spirit** (como nombre de versión).

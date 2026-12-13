@@ -310,3 +310,9 @@ Auditorías que no llegan a 100:
 - Diego: «Solamente recorta la sección de intas, el resto déjalos como están». Solo se recorta Tintas con la lista de Sumi (catalogo_surtible.md); cartuchos, agujas, desechables, máquinas, fuentes y PMU no se tocan.
 - Las fotos de variante se importan solo para las tintas que quedan (--solo), para no cambiar las tarjetas de las otras categorías. Los pigmentos de PMU se quedan porque no son la sección Tintas.
 - Sin _redirects: scripts/preview.sh no lo copia al publicar. Local, sin subir.
+
+## 2026-12-12: Diego aprueba colores de acento y que la web lleve precios; pagos en línea siguen sin aprobar
+- **Colores:** Diego confirma que los colores de acento están aprobados: morado #8B3DFF y amarillo #FFD400. El lila #B07CFF no se marcó como aprobado: la nota del 11-dic en «Lanzamiento web oficial – tareas» lista morado, amarillo, blanco y negro, y en el Centro de trabajo hay notas del 11-dic que se contradicen sobre el lila. Queda pendiente de confirmar por Diego.
+- **Precios:** la web sí llevará precios. Solo se muestran precios que Diego dé o apruebe; nunca inventados ni estimados.
+- **Pagos en línea:** siguen sin aprobar. Sin carrito, sin «Comprar ahora», sin checkout. Los botones siguen como están: «Cotiza por DM» y «Pedir por Instagram».
+- **Solo documentos:** se actualizaron GUIA_ESTILO.md, AGENTS.md y CLAUDE.md. El código, el catálogo y los comentarios del CSS no se tocaron. `scripts/generar_catalogo.py` todavía rechaza precios; habrá que ajustarlo cuando lleguen precios de Diego y haya encargo.
