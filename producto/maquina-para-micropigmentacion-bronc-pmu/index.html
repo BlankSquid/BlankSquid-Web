@@ -29,6 +29,7 @@
         <li><a href="../../blink/">BlInk</a></li>
         <li><a href="../../#en-monterrey">En Monterrey</a></li>
         <li><a href="../../#redes">Redes</a></li>
+        <li><a class="nav__cot" href="../../cotizacion/">Mi cotización<span class="cot-n" data-cot-n hidden></span></a></li>
       </ul>
       <a class="btn btn--primary btn--sm nav__cta" href="https://ig.me/m/blanksquid.tats" rel="noopener">Cotiza por DM</a>
     </nav>
@@ -70,7 +71,7 @@
           <p class="pp__marca"><span>Marca:</span> Bronc</p>
           <p class="pp__desc">BRONC V4, pen ligera de 79 g para PMU y tatuaje, con cable.</p>
           
-          <form class="compra" data-compra data-nombre="BRONC V4 Tattoo and PMU Lightweight Pen" data-marca="Bronc" data-etiqueta="Carrera" data-indica="carrera (3.2 o 3.5 mm)" onsubmit="return false">
+          <form class="compra" data-compra data-slug="maquina-para-micropigmentacion-bronc-pmu" data-nombre="BRONC V4 Tattoo and PMU Lightweight Pen" data-marca="Bronc" data-etiqueta="Carrera" data-indica="carrera (3.2 o 3.5 mm)" onsubmit="return false">
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">
@@ -81,6 +82,7 @@
             </div>
           </fieldset>
           <a class="btn btn--primary btn-ig pp__cta" href="https://ig.me/m/blanksquid.tats" rel="noopener" data-pedido>Pedir por Instagram</a>
+          <button class="btn btn--ghost-dark btn-ig" type="button" data-agregar data-slug="maquina-para-micropigmentacion-bronc-pmu">Agregar a mi cotización</button>
           <p class="toast" role="status" aria-live="polite" data-toast hidden></p>
           <details class="texto-pedido" data-texto-wrap><summary>Ver el texto del pedido</summary><textarea readonly rows="6" data-texto aria-label="Texto del pedido">Hola BlankSquid, quiero pedir: BRONC V4 Tattoo and PMU Lightweight Pen · Bronc</textarea></details>
           </form>
@@ -114,6 +116,7 @@
           <li>Pega el texto en el chat y envíalo.</li>
           <li>Te respondemos por el mismo chat con la cotización y la disponibilidad.</li>
         </ol>
+        <p class="pedido__nota">¿Quieres cotizar varios productos a la vez? Toca <strong>Agregar a mi cotización</strong> en cada uno y envía la lista completa desde <a class="enlace" href="../../cotizacion/">Mi cotización</a>.</p>
         <p class="pedido__nota">No hay pagos en línea: todo se cotiza y se confirma por mensaje.</p>
       </section>
 
@@ -157,6 +160,7 @@
 </footer>
 
 <script src="../../js/menu.js" defer></script>
+<script src="../../js/cotizacion.js" defer></script>
 <script src="../../js/producto.js" defer></script>
 </body>
 </html>

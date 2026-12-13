@@ -1,18 +1,18 @@
 {
-  "version": 6,
+  "version": 7,
   "mostrar_marcas": true,
-  "fuente": "Catálogo v6 (12-dic-2026): v5 + fichas verificadas por Sumi (/workspace/knowledge/sumi/fichas_productos.json) y complementarios/colores (/workspace/knowledge/sumi/complementarios_colores.md), con las correcciones aprobadas por Diego el 12-dic. Marcas solo como texto, sin logos. Sin precios, SKU ni World Famous.",
+  "fuente": "Catálogo v6 (12-dic-2026): v5 + fichas verificadas por Sumi (/workspace/knowledge/sumi/fichas_productos.json) y complementarios/colores (/workspace/knowledge/sumi/complementarios_colores.md), con las correcciones aprobadas por Diego el 12-dic. Marcas solo como texto, sin logos. Sin precios, SKU ni World Famous. v7 (13-dic-2026, pedido de Diego): agujas y cartuchos en una sola categoría; categorías nuevas Camillas y estaciones y Aftercare; tamaños de ink caps Saferly según Microbeau y Painful Pleasures.",
   "nota": "Fuente editable del catálogo. NO agregues precios ni SKU (opciones[].items[].precio existe en el modelo pero debe ser null hasta que Diego decida precios). Campos de producto: slug, nombre, tipo, marca, estado (verificada/parcial/generica/sin_verificar), descripcion, variantes (lo que el cliente indica al pedir), modelos, presentaciones, especificaciones, modelos_detalle, detalles, opciones {etiqueta, grupos[{titulo, items[{nombre, incluye?}]}], incompleta, nota?, fuente?}, complementarios (máx. 2: slug y razón), fuente {tipo, fecha, urls[{url, tipo}]}, foto. Lo que no esté confirmado NO se escribe: el sitio muestra «Pregunta por detalles». Después de editar, corre: python3 scripts/generar_catalogo.py",
   "categorias": [
     {
-      "id": "cartuchos",
-      "nombre": "Cartuchos",
-      "descripcion": "Los de cada sesión.",
+      "id": "agujas-y-cartuchos",
+      "nombre": "Agujas y cartuchos",
+      "descripcion": "Cartuchos para cada sesión y agujas de barra para el setup que ya usas.",
       "imagen": "",
       "icono": "cartuchos.svg",
       "orden": 1,
       "visible": true,
-      "slug": "cartuchos",
+      "slug": "agujas-y-cartuchos",
       "productos": [
         {
           "slug": "cartuchos-para-tatuar-kwadron",
@@ -416,19 +416,7 @@
             }
           ],
           "foto": "img/productos/cartuchos-para-tatuar-dragonhawk-mast.webp"
-        }
-      ]
-    },
-    {
-      "id": "agujas",
-      "nombre": "Agujas",
-      "descripcion": "Para el setup que ya usas.",
-      "imagen": "",
-      "icono": "agujas.svg",
-      "orden": 2,
-      "visible": true,
-      "slug": "agujas",
-      "productos": [
+        },
         {
           "slug": "agujas-de-barra-kingpin",
           "nombre": "Kingpin Pre-Made Needles",
@@ -546,10 +534,10 @@
     {
       "id": "desechables",
       "nombre": "Desechables",
-      "descripcion": "Lo de cada cliente: guantes, stencil, film, green soap, segunda piel y más.",
+      "descripcion": "Lo de cada cliente: guantes, stencil, film, green soap y más.",
       "imagen": "",
       "icono": "desechables.svg",
-      "orden": 3,
+      "orden": 2,
       "visible": true,
       "iconos": [
         "guantes",
@@ -748,14 +736,26 @@
           "nombre": "Ink caps",
           "tipo": "Ink caps",
           "marca": "Saferly",
-          "estado": "sin_verificar",
-          "descripcion": "Ink caps Saferly. Aún no confirmamos la ficha oficial de este producto: pregunta por detalles.",
+          "estado": "parcial",
+          "descripcion": "Ink caps Saferly de plástico transparente, en tamaños #9, #11 y #16. Dinos tamaño y cantidad y te cotizamos.",
           "variantes": [
-            "tamaño"
+            "tamaño",
+            "cantidad de bolsas"
           ],
-          "presentaciones": [],
-          "especificaciones": {},
-          "detalles": [],
+          "presentaciones": [
+            "#9 (chico): bolsas de 100 y de 1000 piezas",
+            "#11 (chico): bolsa de 500 piezas",
+            "#16 (grande): bolsa de 500 piezas"
+          ],
+          "especificaciones": {
+            "Material": "Plástico (polipropileno) transparente",
+            "Tamaños": "#9 (chico), #11 (chico), #16 (grande)",
+            "Largo del #9": "9 mm"
+          },
+          "detalles": [
+            "Tres tamaños: #9 y #11 (chicos) y #16 (grande).",
+            "Se venden por bolsa; dinos tamaño y cuántas bolsas."
+          ],
           "complementarios": [
             {
               "slug": "tinta-negra-dynamic",
@@ -766,7 +766,42 @@
               "razon": "Para diluir grises directo en el cap."
             }
           ],
-          "foto": "img/productos/ink-caps-saferly.webp"
+          "foto": "img/productos/ink-caps-saferly.webp",
+          "opciones": {
+            "etiqueta": "Tamaño",
+            "grupos": [
+              {
+                "titulo": "",
+                "items": [
+                  {
+                    "nombre": "#9 (chico)"
+                  },
+                  {
+                    "nombre": "#11 (chico)"
+                  },
+                  {
+                    "nombre": "#16 (grande)"
+                  }
+                ]
+              }
+            ],
+            "incompleta": true,
+            "nota": "Pregunta por otros tamaños"
+          },
+          "fuente": {
+            "tipo": "distribuidor",
+            "fecha": "2026-12-13",
+            "urls": [
+              {
+                "url": "https://www.microbeau.com/products/saferly-tattoo-ink-cups-size-9-small",
+                "tipo": "distribuidor"
+              },
+              {
+                "url": "https://www.painfulpleasures.com/products/500-saferly-ink-cups-for-tattoo-ink-pick-size",
+                "tipo": "distribuidor"
+              }
+            ]
+          }
         },
         {
           "slug": "barrier-film-saferly",
@@ -1496,269 +1531,6 @@
           "foto": ""
         },
         {
-          "slug": "pelicula-segunda-piel-saniderm",
-          "nombre": "Saniderm Artist Roll",
-          "tipo": "Película segunda piel",
-          "marca": "Saniderm",
-          "estado": "parcial",
-          "descripcion": "Película Saniderm en rollo de 10.2 pulgadas de ancho para cortar a la medida.",
-          "variantes": [
-            "cantidad de rollos"
-          ],
-          "presentaciones": [
-            "Artist Roll 10.2 in x 8 yd"
-          ],
-          "especificaciones": {
-            "Ancho": "10.2 in",
-            "Largo (Artist Roll)": "8 yd",
-            "Rendimiento (Artist Roll)": "Hasta ~40 aplicaciones según el tamaño, según la marca"
-          },
-          "detalles": [
-            "Rollo profesional para cortar a la medida del tatuaje.",
-            "10.2 pulgadas de ancho."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://members.saniderm.com/product/10-2-in-x-8-yd-artist-roll/",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "complementarios": [
-            {
-              "slug": "butter-para-tatuaje-hustle-butter",
-              "razon": "Parte del kit de cuidado que se le da al cliente."
-            },
-            {
-              "slug": "green-soap-clean-cosmetics",
-              "razon": "Se lava antes de cubrir con película."
-            }
-          ],
-          "foto": "img/productos/pelicula-segunda-piel-saniderm.webp"
-        },
-        {
-          "slug": "pelicula-segunda-piel-dermalize",
-          "nombre": "Dermalize Pro, Phantom y Total Black",
-          "tipo": "Película segunda piel",
-          "marca": "Dermalize",
-          "estado": "parcial",
-          "descripcion": "Película Dermalize en rollo y hojas precortadas de 15 x 10 cm.",
-          "variantes": [
-            "línea",
-            "rollo u hojas precortadas"
-          ],
-          "presentaciones": [
-            "Pro: rollo y hojas precortadas de 15 x 10 cm (paquete de 5)",
-            "Phantom: paquete de 7 hojas de 15 x 10 cm",
-            "Total Black: rollo de 15 cm x 10 m y hojas de 10 x 15 cm"
-          ],
-          "especificaciones": {
-            "Hoja precortada": "15 x 10 cm"
-          },
-          "detalles": [
-            "Rollo para el estudio y hojas precortadas para el cliente.",
-            "Línea Phantom ultradelgada.",
-            "Versión negra Total Black."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://www.dermalizepro.com/protective-film/",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Línea",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "Dermalize Pro"
-                  },
-                  {
-                    "nombre": "Dermalize Phantom"
-                  },
-                  {
-                    "nombre": "Dermalize Total Black"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "butter-para-tatuaje-mad-rabbit",
-              "razon": "Parte del kit de cuidado que se le da al cliente."
-            },
-            {
-              "slug": "green-soap-tattoo-goo",
-              "razon": "Se lava antes de cubrir con película."
-            }
-          ],
-          "foto": "img/productos/pelicula-segunda-piel-dermalize.webp"
-        },
-        {
-          "slug": "pelicula-segunda-piel-second-skin",
-          "nombre": "Película segunda piel",
-          "tipo": "Película segunda piel",
-          "marca": "Second Skin",
-          "estado": "sin_verificar",
-          "descripcion": "Película segunda piel Second Skin. Aún no confirmamos la ficha oficial de este producto: pregunta por detalles.",
-          "variantes": [
-            "rollo u hojas",
-            "ancho o tamaño"
-          ],
-          "presentaciones": [],
-          "especificaciones": {},
-          "detalles": [],
-          "complementarios": [
-            {
-              "slug": "butter-para-tatuaje-tattoo-goo",
-              "razon": "Parte del kit de cuidado que se le da al cliente."
-            },
-            {
-              "slug": "vaselina",
-              "razon": "Producto de cuidado que se usa durante la sesión."
-            }
-          ],
-          "foto": ""
-        },
-        {
-          "slug": "green-soap-tattoo-goo",
-          "nombre": "Jabón de aftercare Tattoo Goo",
-          "tipo": "Jabón de aftercare (cuidado posterior)",
-          "marca": "Tattoo Goo",
-          "estado": "parcial",
-          "descripcion": "Jabón líquido Tattoo Goo para el cuidado del tatuaje, en botella con bomba de 3 oz.",
-          "variantes": [
-            "cantidad"
-          ],
-          "presentaciones": [
-            "Botella con bomba de 3 oz"
-          ],
-          "especificaciones": {
-            "Fragancia": "Sin fragancia",
-            "Alcohol": "Sin alcohol (según la marca)"
-          },
-          "detalles": [
-            "Jabón de cuidado posterior para tatuajes y perforaciones.",
-            "Botella de 3 oz con bomba."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://www.tattoogoo.com/products/tattoo-goo-antimicrobial-soap",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "complementarios": [
-            {
-              "slug": "papel-transfer-termico-spirit",
-              "razon": "Se limpia la piel y luego se pasa el stencil."
-            },
-            {
-              "slug": "pelicula-segunda-piel-dermalize",
-              "razon": "Se lava al terminar y se cubre con película."
-            }
-          ],
-          "foto": "img/productos/green-soap-tattoo-goo.webp"
-        },
-        {
-          "slug": "butter-para-tatuaje-hustle-butter",
-          "nombre": "Hustle Butter Deluxe Tattoo Balm",
-          "tipo": "Butter para tatuaje",
-          "marca": "Hustle Butter",
-          "estado": "parcial",
-          "descripcion": "Hustle Butter Deluxe, bálsamo para usar durante y después de la sesión, en 5 fl oz.",
-          "variantes": [
-            "cantidad"
-          ],
-          "presentaciones": [
-            "5 fl oz"
-          ],
-          "especificaciones": {},
-          "detalles": [
-            "El bálsamo original de la marca.",
-            "La marca también vende jabón espumoso (7 fl oz) y productos para usar durante la sesión."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://hustlebutter.com/",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "complementarios": [
-            {
-              "slug": "pelicula-segunda-piel-saniderm",
-              "razon": "Butter en sesión y película al cerrar."
-            },
-            {
-              "slug": "green-soap-tattoo-goo",
-              "razon": "Limpieza de la piel en el cierre de la sesión."
-            }
-          ],
-          "foto": "img/productos/butter-para-tatuaje-hustle-butter.webp"
-        },
-        {
-          "slug": "butter-para-tatuaje-mad-rabbit",
-          "nombre": "Mad Rabbit Tattoo Balm",
-          "tipo": "Bálsamo para tatuaje (cuidado posterior)",
-          "marca": "Mad Rabbit",
-          "estado": "parcial",
-          "descripcion": "Bálsamo para tatuaje Mad Rabbit, en varios aromas.",
-          "variantes": [
-            "aroma",
-            "cantidad"
-          ],
-          "presentaciones": [
-            "Tattoo Balm (3 aromas)",
-            "Tangerine Vanilla Tattoo Balm Salve (tamaño menor)"
-          ],
-          "especificaciones": {
-            "Aromas": "3 (por ejemplo Frankincense & Lavender, Vanilla Coconut)"
-          },
-          "detalles": [
-            "Bálsamo para tatuaje en 3 aromas.",
-            "La marca también vende gel, loción diaria (9.5 oz) y tubo de viaje (3.4 oz)."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://madrabbit.com/",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "complementarios": [
-            {
-              "slug": "pelicula-segunda-piel-dermalize",
-              "razon": "Butter en sesión y película al cerrar."
-            },
-            {
-              "slug": "green-soap-clean-cosmetics",
-              "razon": "Limpieza de la piel en el cierre de la sesión."
-            }
-          ],
-          "foto": "img/productos/butter-para-tatuaje-mad-rabbit.webp"
-        },
-        {
           "slug": "butter-para-tatuaje-tattoo-goo",
           "nombre": "Tattoo Goo Pro Process Butter",
           "tipo": "Butter para tatuaje",
@@ -1997,6 +1769,281 @@
             }
           ],
           "foto": "img/productos/piel-sintetica-a-pound-of-flesh.webp"
+        }
+      ]
+    },
+    {
+      "id": "aftercare",
+      "nombre": "Aftercare",
+      "descripcion": "Jabón, bálsamos y película segunda piel para el cuidado del tatuaje.",
+      "imagen": "",
+      "icono": "aftercare.svg",
+      "orden": 3,
+      "visible": true,
+      "slug": "aftercare",
+      "productos": [
+        {
+          "slug": "green-soap-tattoo-goo",
+          "nombre": "Jabón de aftercare Tattoo Goo",
+          "tipo": "Jabón de aftercare (cuidado posterior)",
+          "marca": "Tattoo Goo",
+          "estado": "parcial",
+          "descripcion": "Jabón líquido Tattoo Goo para el cuidado del tatuaje, en botella con bomba de 3 oz.",
+          "variantes": [
+            "cantidad"
+          ],
+          "presentaciones": [
+            "Botella con bomba de 3 oz"
+          ],
+          "especificaciones": {
+            "Fragancia": "Sin fragancia",
+            "Alcohol": "Sin alcohol (según la marca)"
+          },
+          "detalles": [
+            "Jabón de cuidado posterior para tatuajes y perforaciones.",
+            "Botella de 3 oz con bomba."
+          ],
+          "fuente": {
+            "tipo": "marca",
+            "fecha": "2026-12-12",
+            "urls": [
+              {
+                "url": "https://www.tattoogoo.com/products/tattoo-goo-antimicrobial-soap",
+                "tipo": "oficial"
+              }
+            ]
+          },
+          "complementarios": [
+            {
+              "slug": "papel-transfer-termico-spirit",
+              "razon": "Se limpia la piel y luego se pasa el stencil."
+            },
+            {
+              "slug": "pelicula-segunda-piel-dermalize",
+              "razon": "Se lava al terminar y se cubre con película."
+            }
+          ],
+          "foto": "img/productos/green-soap-tattoo-goo.webp"
+        },
+        {
+          "slug": "butter-para-tatuaje-hustle-butter",
+          "nombre": "Hustle Butter Deluxe Tattoo Balm",
+          "tipo": "Butter para tatuaje",
+          "marca": "Hustle Butter",
+          "estado": "parcial",
+          "descripcion": "Hustle Butter Deluxe, bálsamo para usar durante y después de la sesión, en 5 fl oz.",
+          "variantes": [
+            "cantidad"
+          ],
+          "presentaciones": [
+            "5 fl oz"
+          ],
+          "especificaciones": {},
+          "detalles": [
+            "El bálsamo original de la marca.",
+            "La marca también vende jabón espumoso (7 fl oz) y productos para usar durante la sesión."
+          ],
+          "fuente": {
+            "tipo": "marca",
+            "fecha": "2026-12-12",
+            "urls": [
+              {
+                "url": "https://hustlebutter.com/",
+                "tipo": "oficial"
+              }
+            ]
+          },
+          "complementarios": [
+            {
+              "slug": "pelicula-segunda-piel-saniderm",
+              "razon": "Butter en sesión y película al cerrar."
+            },
+            {
+              "slug": "green-soap-tattoo-goo",
+              "razon": "Limpieza de la piel en el cierre de la sesión."
+            }
+          ],
+          "foto": "img/productos/butter-para-tatuaje-hustle-butter.webp"
+        },
+        {
+          "slug": "butter-para-tatuaje-mad-rabbit",
+          "nombre": "Mad Rabbit Tattoo Balm",
+          "tipo": "Bálsamo para tatuaje (cuidado posterior)",
+          "marca": "Mad Rabbit",
+          "estado": "parcial",
+          "descripcion": "Bálsamo para tatuaje Mad Rabbit, en varios aromas.",
+          "variantes": [
+            "aroma",
+            "cantidad"
+          ],
+          "presentaciones": [
+            "Tattoo Balm (3 aromas)",
+            "Tangerine Vanilla Tattoo Balm Salve (tamaño menor)"
+          ],
+          "especificaciones": {
+            "Aromas": "3 (por ejemplo Frankincense & Lavender, Vanilla Coconut)"
+          },
+          "detalles": [
+            "Bálsamo para tatuaje en 3 aromas.",
+            "La marca también vende gel, loción diaria (9.5 oz) y tubo de viaje (3.4 oz)."
+          ],
+          "fuente": {
+            "tipo": "marca",
+            "fecha": "2026-12-12",
+            "urls": [
+              {
+                "url": "https://madrabbit.com/",
+                "tipo": "oficial"
+              }
+            ]
+          },
+          "complementarios": [
+            {
+              "slug": "pelicula-segunda-piel-dermalize",
+              "razon": "Butter en sesión y película al cerrar."
+            },
+            {
+              "slug": "green-soap-clean-cosmetics",
+              "razon": "Limpieza de la piel en el cierre de la sesión."
+            }
+          ],
+          "foto": "img/productos/butter-para-tatuaje-mad-rabbit.webp"
+        },
+        {
+          "slug": "pelicula-segunda-piel-saniderm",
+          "nombre": "Saniderm Artist Roll",
+          "tipo": "Película segunda piel",
+          "marca": "Saniderm",
+          "estado": "parcial",
+          "descripcion": "Película Saniderm en rollo de 10.2 pulgadas de ancho para cortar a la medida.",
+          "variantes": [
+            "cantidad de rollos"
+          ],
+          "presentaciones": [
+            "Artist Roll 10.2 in x 8 yd"
+          ],
+          "especificaciones": {
+            "Ancho": "10.2 in",
+            "Largo (Artist Roll)": "8 yd",
+            "Rendimiento (Artist Roll)": "Hasta ~40 aplicaciones según el tamaño, según la marca"
+          },
+          "detalles": [
+            "Rollo profesional para cortar a la medida del tatuaje.",
+            "10.2 pulgadas de ancho."
+          ],
+          "fuente": {
+            "tipo": "marca",
+            "fecha": "2026-12-12",
+            "urls": [
+              {
+                "url": "https://members.saniderm.com/product/10-2-in-x-8-yd-artist-roll/",
+                "tipo": "oficial"
+              }
+            ]
+          },
+          "complementarios": [
+            {
+              "slug": "butter-para-tatuaje-hustle-butter",
+              "razon": "Parte del kit de cuidado que se le da al cliente."
+            },
+            {
+              "slug": "green-soap-clean-cosmetics",
+              "razon": "Se lava antes de cubrir con película."
+            }
+          ],
+          "foto": "img/productos/pelicula-segunda-piel-saniderm.webp"
+        },
+        {
+          "slug": "pelicula-segunda-piel-dermalize",
+          "nombre": "Dermalize Pro, Phantom y Total Black",
+          "tipo": "Película segunda piel",
+          "marca": "Dermalize",
+          "estado": "parcial",
+          "descripcion": "Película Dermalize en rollo y hojas precortadas de 15 x 10 cm.",
+          "variantes": [
+            "línea",
+            "rollo u hojas precortadas"
+          ],
+          "presentaciones": [
+            "Pro: rollo y hojas precortadas de 15 x 10 cm (paquete de 5)",
+            "Phantom: paquete de 7 hojas de 15 x 10 cm",
+            "Total Black: rollo de 15 cm x 10 m y hojas de 10 x 15 cm"
+          ],
+          "especificaciones": {
+            "Hoja precortada": "15 x 10 cm"
+          },
+          "detalles": [
+            "Rollo para el estudio y hojas precortadas para el cliente.",
+            "Línea Phantom ultradelgada.",
+            "Versión negra Total Black."
+          ],
+          "fuente": {
+            "tipo": "marca",
+            "fecha": "2026-12-12",
+            "urls": [
+              {
+                "url": "https://www.dermalizepro.com/protective-film/",
+                "tipo": "oficial"
+              }
+            ]
+          },
+          "opciones": {
+            "etiqueta": "Línea",
+            "grupos": [
+              {
+                "titulo": "",
+                "items": [
+                  {
+                    "nombre": "Dermalize Pro"
+                  },
+                  {
+                    "nombre": "Dermalize Phantom"
+                  },
+                  {
+                    "nombre": "Dermalize Total Black"
+                  }
+                ]
+              }
+            ],
+            "incompleta": false
+          },
+          "complementarios": [
+            {
+              "slug": "butter-para-tatuaje-mad-rabbit",
+              "razon": "Parte del kit de cuidado que se le da al cliente."
+            },
+            {
+              "slug": "green-soap-tattoo-goo",
+              "razon": "Se lava antes de cubrir con película."
+            }
+          ],
+          "foto": "img/productos/pelicula-segunda-piel-dermalize.webp"
+        },
+        {
+          "slug": "pelicula-segunda-piel-second-skin",
+          "nombre": "Película segunda piel",
+          "tipo": "Película segunda piel",
+          "marca": "Second Skin",
+          "estado": "sin_verificar",
+          "descripcion": "Película segunda piel Second Skin. Aún no confirmamos la ficha oficial de este producto: pregunta por detalles.",
+          "variantes": [
+            "rollo u hojas",
+            "ancho o tamaño"
+          ],
+          "presentaciones": [],
+          "especificaciones": {},
+          "detalles": [],
+          "complementarios": [
+            {
+              "slug": "butter-para-tatuaje-tattoo-goo",
+              "razon": "Parte del kit de cuidado que se le da al cliente."
+            },
+            {
+              "slug": "vaselina",
+              "razon": "Producto de cuidado que se usa durante la sesión."
+            }
+          ],
+          "foto": ""
         }
       ]
     },
@@ -2432,7 +2479,7 @@
     {
       "id": "maquinas",
       "nombre": "Máquinas",
-      "descripcion": "Cotiza la que te late. Mesas bajo pedido.",
+      "descripcion": "Cotiza la que te late.",
       "imagen": "",
       "icono": "maquinas.svg",
       "orden": 5,
@@ -2884,7 +2931,19 @@
             }
           ],
           "foto": "img/productos/maquina-para-tatuar-dragonhawk-mast.webp"
-        },
+        }
+      ]
+    },
+    {
+      "id": "camillas-y-estaciones",
+      "nombre": "Camillas y estaciones",
+      "descripcion": "Camillas, sillones y lo que arma tu estación de trabajo. Bajo pedido.",
+      "imagen": "",
+      "icono": "mesas.svg",
+      "orden": 6,
+      "visible": true,
+      "slug": "camillas-y-estaciones",
+      "productos": [
         {
           "slug": "mesa-o-camilla-tatsoul",
           "nombre": "TATSoul Tattoo Client Chairs",
@@ -2985,7 +3044,7 @@
       "descripcion": "Lo que le da pulso a tu máquina.",
       "imagen": "",
       "icono": "fuentes.svg",
-      "orden": 6,
+      "orden": 7,
       "visible": true,
       "slug": "fuentes",
       "productos": [
@@ -3369,7 +3428,7 @@
       "descripcion": "Cartuchos, pigmentos y hojas para micropigmentación.",
       "imagen": "",
       "icono": "pmu.svg",
-      "orden": 7,
+      "orden": 8,
       "visible": true,
       "slug": "pmu",
       "productos": [

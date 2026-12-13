@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi cotización | BlankSquid</title>
+<meta name="description" content="Junta varios productos y pide tu cotización en un solo mensaje por Instagram. BlankSquid, Monterrey.">
+<meta name="theme-color" content="#111111">
+<!-- BORRADOR: sin indexar hasta que Diego apruebe publicar (igual que index.html). -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../icon-512.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/montserrat-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body class="pg-cotizacion">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header id="encabezado" class="header">
+  <div class="wrap header__row">
+    <a class="header__logo" href="../#inicio"><img src="../img/logos/Logo_Secundario_Blanco.svg" alt="Logo de BlankSquid" width="180" height="70"></a>
+    <nav class="nav" id="nav" aria-label="Secciones del inicio">
+      <ul class="nav__list">
+        <li><a href="../#inicio">Inicio</a></li>
+        <li><a href="../#que-es">Qué es</a></li>
+        <li><a href="../#catalogo">Catálogo</a></li>
+        <li><a href="../blink/">BlInk</a></li>
+        <li><a href="../#en-monterrey">En Monterrey</a></li>
+        <li><a href="../#redes">Redes</a></li>
+        <li><a class="nav__cot" href="../cotizacion/">Mi cotización<span class="cot-n" data-cot-n hidden></span></a></li>
+      </ul>
+      <a class="btn btn--primary btn--sm nav__cta" href="https://ig.me/m/blanksquid.tats" rel="noopener">Cotiza por DM</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="pag-cab dark">
+    <div class="wrap">
+      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="../">Inicio</a></li><li><span aria-current="page">Mi cotización</span></li></ol></nav>
+      <h1 class="pag-h1">Mi cotización</h1>
+      <p class="intro">Junta aquí los productos que quieres cotizar y mándanos la lista completa en un solo mensaje por Instagram.</p>
+    </div>
+  </section>
+
+  <section class="section light pag-lista">
+    <div class="wrap">
+      <div class="cot" data-cot>
+        <p class="cot__vacia" data-cot-vacia>Tu lista está vacía. Entra a un producto y toca <strong>Agregar a mi cotización</strong>.</p>
+        <ul class="cot__lista" data-cot-lista hidden></ul>
+        <div class="cot__acciones" data-cot-acciones hidden>
+          <a class="btn btn--primary btn-ig" href="https://ig.me/m/blanksquid.tats" rel="noopener" data-cot-enviar>Pedir cotización por Instagram</a>
+          <button class="btn btn--ghost-dark" type="button" data-cot-vaciar>Vaciar lista</button>
+          <p class="toast" role="status" aria-live="polite" data-cot-toast hidden></p>
+          <details class="texto-pedido" data-cot-texto-wrap><summary>Ver el texto de la cotización</summary><textarea readonly rows="8" data-cot-texto aria-label="Texto de la cotización"></textarea></details>
+        </div>
+        <noscript><p class="cot__vacia">Para usar la lista de cotización activa JavaScript, o pide cada producto con su botón «Pedir por Instagram».</p></noscript>
+      </div>
+      <section class="pedido" aria-labelledby="pedido-t">
+        <h2 id="pedido-t" class="pedido__t">Cómo funciona</h2>
+        <ol class="pedido__pasos">
+          <li>En cada producto elige la opción y la cantidad, y toca <strong>Agregar a mi cotización</strong>.</li>
+          <li>Aquí revisa la lista: cambia cantidades o quita lo que no quieras.</li>
+          <li>Toca <strong>Pedir cotización por Instagram</strong>: copiamos la lista y se abre el chat de @blanksquid.tats.</li>
+          <li>Pega el texto en el chat y envíalo. Te respondemos con la cotización y la disponibilidad.</li>
+        </ol>
+        <p class="pedido__nota">No hay pagos en línea: todo se cotiza y se confirma por mensaje. La lista se guarda solo en este navegador.</p>
+      </section>
+      <div class="pag-pie">
+        <a class="btn btn--ghost-dark" href="../#catalogo">Seguir viendo el catálogo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer dark">
+  <div class="wrap footer__grid">
+    <img class="footer__logo" src="../img/logos/Logo_Principal_Blanco.svg" width="300" height="274" loading="lazy" decoding="async" alt="Logo de BlankSquid: Blank el calamar junto al nombre BlankSquid y el lema The Artists' Toy Shop">
+    <div class="footer__info">
+      <p class="footer__brand">BlankSquid · The Artists' Toy Shop</p>
+      <p class="footer__place">Monterrey, N.L.</p>
+      <a class="btn btn--primary" href="https://ig.me/m/blanksquid.tats" rel="noopener">Cotiza por DM</a>
+    </div>
+    <ul class="footer__social">
+      <li><a href="https://www.instagram.com/blanksquid.tats/" rel="me noopener">Instagram</a></li>
+      <li><a href="https://www.facebook.com/blanksquid.tats" rel="me noopener">Facebook</a></li>
+      <li><a href="https://www.tiktok.com/@blanksquid.tats" rel="me noopener">TikTok</a></li>
+      <li class="footer__handle">@blanksquid.tats</li>
+    </ul>
+  </div>
+  <div class="wrap footer__bottom"><div class="footer__bar">
+    <p class="copy">© BlankSquid, 2026</p>
+  </div></div>
+</footer>
+
+<script src="../js/menu.js" defer></script>
+<script src="../js/cotizacion.js" defer></script>
+</body>
+</html>

@@ -3,6 +3,17 @@
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 Las versiones publicadas a producción (cuando existan) irán aquí; cada una equivale a 15 créditos en el plan Free. **Hasta ahora solo hay borradores en Netlify; ningún deploy de producción.**
 
+## 2026-12-13 · v13 secciones, ink caps y lista de cotización (propuesta en PR, sin subir)
+
+- **Pedido:** Diego, 13-dic-2026 (hora de Monterrey): juntar agujas y cartuchos en una sola sección; agregar las secciones «Camillas y estaciones» y «Aftercare»; subir las fotos pendientes; poder añadir varios productos para pedir una sola cotización; y en ink caps agregar los tamaños que hay.
+- **Agujas y cartuchos:** una sola categoría `agujas-y-cartuchos` (7 cartuchos + 2 agujas de barra). Las páginas `categoria/agujas/` y `categoria/cartuchos/` se borran.
+- **Camillas y estaciones:** categoría nueva con las 2 camillas que estaban en Máquinas (TATSoul y ComfortSoul). Máquinas ya no dice «Mesas bajo pedido».
+- **Aftercare:** categoría nueva con 6 productos que estaban en Desechables: jabón Tattoo Goo, Hustle Butter, Mad Rabbit y las películas Saniderm, Dermalize y Second Skin. El Pro Process Butter de Tattoo Goo y la vaselina se quedan en Desechables porque se usan durante la sesión.
+- **Ink caps Saferly:** tamaños #9 (chico), #11 (chico) y #16 (grande), con presentaciones por bolsa, según Microbeau y Painful Pleasures (13-dic). La ficha pasa de «sin verificar» a «parcial».
+- **Lista de cotización:** botón «Agregar a mi cotización» en cada producto, «Mi cotización» en el menú y página `cotizacion/` que copia la lista y abre el DM de Instagram. Sin precios, pagos ni checkout; guardada solo en el navegador (localStorage). Menú de escritorio con separaciones de 24/4 px (antes 32/8) para que quepa a 1120 px.
+- **Fotos pendientes:** sin cambios; desde la sesión que preparó esto no se pudieron descargar imágenes. Ver PENDIENTES.md.
+- **Pruebas:** `--check` OK. Flujo de la lista probado con jsdom (agregar, sumar repetidos, cambiar cantidad, quitar, copiar texto, vaciar, contador del menú). No hubo navegador para capturas a 390 y 1440 px: revisar en la vista previa.
+
 ## 2026-12-12 · v12 recorte solo de Tintas, solo local, sin subir
 
 - **Pedido:** Diego, 12-dic-2026 13:04 (hora de Monterrey): «Solamente recorta la sección de intas, el resto déjalos como están».

@@ -316,3 +316,10 @@ Auditorías que no llegan a 100:
 - **Precios:** la web sí llevará precios. Solo se muestran precios que Diego dé o apruebe; nunca inventados ni estimados.
 - **Pagos en línea:** siguen sin aprobar. Sin carrito, sin «Comprar ahora», sin checkout. Los botones siguen como están: «Cotiza por DM» y «Pedir por Instagram».
 - **Solo documentos:** se actualizaron GUIA_ESTILO.md, AGENTS.md y CLAUDE.md. El código, el catálogo y los comentarios del CSS no se tocaron. `scripts/generar_catalogo.py` todavía rechaza precios; habrá que ajustarlo cuando lleguen precios de Diego y haya encargo.
+
+## 2026-12-13: Diego pide secciones nuevas y poder cotizar varios productos a la vez
+- **Pedido (Diego, 13-dic):** juntar agujas y cartuchos; agregar «Camillas y estaciones» y «Aftercare»; subir las fotos pendientes; «agregar la opción de añadir al carrito para que los clientes puedan pedir las cotizaciones de varios productos al mismo tiempo»; tamaños de ink caps.
+- **Lista de cotización en vez de carrito de compra:** el pedido es para cotizar, no para pagar, así que se hizo una lista que termina en el mismo DM de Instagram. Sigue sin precios, pagos ni checkout. Diego dijo el 13-dic que los precios se publicarán después, cuando los tenga.
+- **Dónde se guarda:** en el navegador del cliente (localStorage). No es cookie, no se manda a ningún servidor y no hay scripts de terceros.
+- **Qué pasó a Aftercare:** jabón, bálsamos para después y películas segunda piel. El butter de proceso y la vaselina se quedan en Desechables (se usan durante la sesión).
+
