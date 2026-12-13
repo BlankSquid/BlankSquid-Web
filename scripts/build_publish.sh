@@ -11,5 +11,5 @@ rm -rf "$PUBLISH"
 mkdir -p "$PUBLISH"
 cp -a "$ROOT/index.html" "$ROOT/404.html" "$ROOT/robots.txt" "$ROOT/og-image.png" \
       "$ROOT/favicon-32.png" "$ROOT/apple-touch-icon.png" "$ROOT/icon-512.png" "$PUBLISH/"
-cp -a "$ROOT/css" "$ROOT/js" "$ROOT/img" "$ROOT/fonts" "$ROOT/categoria" "$ROOT/producto" "$ROOT/blink" "$PUBLISH/"
+cp -a "$ROOT/css" "$ROOT/js" "$ROOT/img" "$ROOT/fonts" "$ROOT/categoria" "$ROOT/producto" "$ROOT/cotizacion" "$ROOT/blink" "$PUBLISH/"
 echo "Listo: $PUBLISH"

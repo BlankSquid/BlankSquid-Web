@@ -11,8 +11,9 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 - **Aftercare:** categoría nueva con 6 productos que estaban en Desechables: jabón Tattoo Goo, Hustle Butter, Mad Rabbit y las películas Saniderm, Dermalize y Second Skin. El Pro Process Butter de Tattoo Goo y la vaselina se quedan en Desechables porque se usan durante la sesión.
 - **Ink caps Saferly:** tamaños #9 (chico), #11 (chico) y #16 (grande), con presentaciones por bolsa, según Microbeau y Painful Pleasures (13-dic). La ficha pasa de «sin verificar» a «parcial».
 - **Lista de cotización:** botón «Agregar a mi cotización» en cada producto, «Mi cotización» en el menú y página `cotizacion/` que copia la lista y abre el DM de Instagram. Sin precios, pagos ni checkout; guardada solo en el navegador (localStorage). Menú de escritorio con separaciones de 24/4 px (antes 32/8) para que quepa a 1120 px.
+- **Publicación:** `scripts/build_publish.sh` copia también la carpeta `cotizacion/` (sin ella la página daba 404 en la vista previa). `netlify.toml` no cambia.
 - **Fotos pendientes:** sin cambios; desde la sesión que preparó esto no se pudieron descargar imágenes. Ver PENDIENTES.md.
-- **Pruebas:** `--check` OK. Flujo de la lista probado con jsdom (agregar, sumar repetidos, cambiar cantidad, quitar, copiar texto, vaciar, contador del menú). No hubo navegador para capturas a 390 y 1440 px: revisar en la vista previa.
+- **Pruebas:** `--check` OK. Flujo de la lista probado con jsdom (agregar, sumar repetidos, cambiar cantidad, quitar, copiar texto, vaciar, contador del menú). Revisado en la vista previa a 500 y 1440 px.
 
 ## 2026-12-12 · v12 recorte solo de Tintas, solo local, sin subir
 
