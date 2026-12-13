@@ -1,5 +1,5 @@
 {
-  "version": 7,
+  "version": 8,
   "mostrar_marcas": true,
   "fuente": "Catálogo v6 (12-dic-2026): v5 + fichas verificadas por Sumi (/workspace/knowledge/sumi/fichas_productos.json) y complementarios/colores (/workspace/knowledge/sumi/complementarios_colores.md), con las correcciones aprobadas por Diego el 12-dic. Marcas solo como texto, sin logos. Sin precios, SKU ni World Famous. v7 (13-dic-2026, pedido de Diego): agujas y cartuchos en una sola categoría; categorías nuevas Camillas y estaciones y Aftercare; tamaños de ink caps Saferly según Microbeau y Painful Pleasures.",
   "nota": "Fuente editable del catálogo. NO agregues precios ni SKU (opciones[].items[].precio existe en el modelo pero debe ser null hasta que Diego decida precios). Campos de producto: slug, nombre, tipo, marca, estado (verificada/parcial/generica/sin_verificar), descripcion, variantes (lo que el cliente indica al pedir), modelos, presentaciones, especificaciones, modelos_detalle, detalles, opciones {etiqueta, grupos[{titulo, items[{nombre, incluye?}]}], incompleta, nota?, fuente?}, complementarios (máx. 2: slug y razón), fuente {tipo, fecha, urls[{url, tipo}]}, foto. Lo que no esté confirmado NO se escribe: el sitio muestra «Pregunta por detalles». Después de editar, corre: python3 scripts/generar_catalogo.py",
@@ -59,77 +59,6 @@
             }
           ],
           "foto": "img/productos/cartuchos-para-tatuar-kwadron.webp"
-        },
-        {
-          "slug": "cartuchos-craft-cheyenne",
-          "nombre": "Cheyenne Craft Cartridges",
-          "tipo": "Cartuchos para tatuar",
-          "marca": "Cheyenne",
-          "estado": "verificada",
-          "descripcion": "Cartuchos Craft de Cheyenne en líneas Liner, Shader, Magnum y Magnum Softedge. Elige configuración y caja de 10 o 20.",
-          "variantes": [
-            "línea",
-            "configuración",
-            "caja de 10 o de 20"
-          ],
-          "presentaciones": [
-            "Caja de 10 o de 20 cartuchos",
-            "19 configuraciones"
-          ],
-          "especificaciones": {
-            "Líneas": "Liner Craft, Shader Craft, Magnum Craft, Magnum Softedge Craft",
-            "Configuraciones": "19 (las más populares, según la marca)",
-            "Fabricación": "Alemania"
-          },
-          "detalles": [
-            "Usa las mismas agujas que los Safety Cartridges de Cheyenne, con carcasa de menos piezas.",
-            "19 configuraciones para las técnicas más comunes.",
-            "Se vende en caja de 10 o de 20."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://shop.us.cheyennetattoo.com/es/collections/cartuchos-artesanales",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Línea",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "Liner Craft"
-                  },
-                  {
-                    "nombre": "Shader Craft"
-                  },
-                  {
-                    "nombre": "Magnum Craft"
-                  },
-                  {
-                    "nombre": "Magnum Softedge Craft"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "grips-desechables-cheyenne",
-              "razon": "Grip desechable para armar el setup con el cartucho; confirma diámetro al cotizar."
-            },
-            {
-              "slug": "maquina-para-tatuar-cheyenne",
-              "razon": "Los cartuchos corren en una máquina tipo pen; confirma compatibilidad del cartucho con la máquina al cotizar."
-            }
-          ],
-          "foto": "img/productos/cartuchos-craft-cheyenne.webp"
         },
         {
           "slug": "cartuchos-safety-cheyenne",
@@ -208,117 +137,11 @@
           },
           "complementarios": [
             {
-              "slug": "grips-desechables-cheyenne",
-              "razon": "Grip desechable para armar el setup con el cartucho; confirma diámetro al cotizar."
-            },
-            {
               "slug": "cubre-maquina-y-cubre-clip-cord-tatsoul",
               "razon": "Fundas desechables para la máquina entre cliente y cliente."
             }
           ],
           "foto": "img/productos/cartuchos-safety-cheyenne.webp"
-        },
-        {
-          "slug": "cartuchos-para-tatuar-bishop-da-vinci",
-          "nombre": "Cartuchos para tatuar",
-          "tipo": "Cartuchos para tatuar",
-          "marca": "Bishop Da Vinci",
-          "estado": "sin_verificar",
-          "descripcion": "Cartuchos para tatuar Bishop Da Vinci. Aún no confirmamos la ficha oficial de este producto: pregunta por detalles.",
-          "variantes": [
-            "configuración",
-            "calibre"
-          ],
-          "presentaciones": [],
-          "especificaciones": {},
-          "detalles": [],
-          "complementarios": [
-            {
-              "slug": "grips-desechables-kwadron",
-              "razon": "Grip desechable para armar el setup con el cartucho; confirma diámetro al cotizar."
-            },
-            {
-              "slug": "maquina-para-tatuar-bishop",
-              "razon": "Los cartuchos corren en una máquina tipo pen; confirma compatibilidad del cartucho con la máquina al cotizar."
-            }
-          ],
-          "foto": "img/productos/cartuchos-para-tatuar-bishop-da-vinci.webp"
-        },
-        {
-          "slug": "cartuchos-para-tatuar-emalla",
-          "nombre": "EMALLA Tattoo Cartridge Needles",
-          "tipo": "Cartuchos para tatuar",
-          "marca": "Emalla",
-          "estado": "parcial",
-          "descripcion": "Cartuchos Emalla en series Eliot, Eliot Pro, Evol y Eliot Fineline. Dinos serie, configuración y calibre.",
-          "variantes": [
-            "serie",
-            "configuración",
-            "calibre"
-          ],
-          "presentaciones": [
-            "Caja de 20 (la mayoría)",
-            "Super Magnum: caja de 5 o de 10"
-          ],
-          "especificaciones": {
-            "Series": "Eliot, Eliot Pro, Evol, Eliot Fineline (Miuxia es PMU)",
-            "Configuraciones Eliot": "297",
-            "Tipos vistos": "Round Liner, Round Shader, Magnum, Curved Magnum, Special Stipple Shader, Round Liner Tight Extra Long, Super Magnum",
-            "Membrana": "4-Bar Membrane System (Eliot)"
-          },
-          "detalles": [
-            "La serie Eliot es la clásica de la marca, con 297 configuraciones.",
-            "Series para línea, sombra, fineline y PMU.",
-            "Caja de 20; Super Magnum en caja de 5 o 10."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://emallaofficial.com/collections/needle-cartridges",
-                "tipo": "oficial"
-              },
-              {
-                "url": "https://www.emallatattoo.com/emalla-eliot-needle-cartridges-p00125p1.html",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Serie",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "Eliot"
-                  },
-                  {
-                    "nombre": "Eliot Pro"
-                  },
-                  {
-                    "nombre": "Evol"
-                  },
-                  {
-                    "nombre": "Eliot Fineline"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "grips-desechables-cheyenne",
-              "razon": "Grip desechable para armar el setup con el cartucho; confirma diámetro al cotizar."
-            },
-            {
-              "slug": "maquina-para-tatuar-bronc",
-              "razon": "Los cartuchos corren en una máquina tipo pen; confirma compatibilidad del cartucho con la máquina al cotizar."
-            }
-          ],
-          "foto": "img/productos/cartuchos-para-tatuar-emalla.webp"
         },
         {
           "slug": "cartuchos-para-tatuar-empire",
@@ -338,10 +161,6 @@
             {
               "slug": "grips-desechables-kwadron",
               "razon": "Grip desechable para armar el setup con el cartucho; confirma diámetro al cotizar."
-            },
-            {
-              "slug": "maquina-para-tatuar-fk-irons",
-              "razon": "Los cartuchos corren en una máquina tipo pen; confirma compatibilidad del cartucho con la máquina al cotizar."
             }
           ],
           "foto": "img/productos/cartuchos-para-tatuar-empire.webp"
@@ -407,82 +226,11 @@
           },
           "complementarios": [
             {
-              "slug": "grips-desechables-cheyenne",
-              "razon": "Grip desechable para armar el setup con el cartucho; confirma diámetro al cotizar."
-            },
-            {
               "slug": "maquina-para-tatuar-dragonhawk-mast",
               "razon": "Los cartuchos corren en una máquina tipo pen; confirma compatibilidad del cartucho con la máquina al cotizar."
             }
           ],
           "foto": "img/productos/cartuchos-para-tatuar-dragonhawk-mast.webp"
-        },
-        {
-          "slug": "agujas-de-barra-kingpin",
-          "nombre": "Kingpin Pre-Made Needles",
-          "tipo": "Agujas de barra",
-          "marca": "Kingpin",
-          "estado": "parcial",
-          "descripcion": "Agujas en barra Kingpin, en acabado pulido o texturizado, para setup con tubo y grip.",
-          "variantes": [
-            "acabado",
-            "configuración",
-            "calibre"
-          ],
-          "presentaciones": [],
-          "especificaciones": {
-            "Material": "Acero inoxidable 316L",
-            "Acabados": "Pulido (polished) y texturizado (textured)",
-            "Barra": "4.75\" (en Polished Taper Round Magnum Shader)",
-            "Ejemplo de configuración": "Round Magnum Shader"
-          },
-          "detalles": [
-            "Agujas hechas a mano por Kingpin desde 1996.",
-            "Acabado pulido para línea y sombra suave; texturizado para relleno.",
-            "Para máquinas de bobina o rotativas con tubo."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://www.kingpintattoosupply.com/collections/pre-made-needles",
-                "tipo": "oficial"
-              },
-              {
-                "url": "https://www.kingpintattoosupply.com/products/kingpin-polished-taper-needle-round-magnum-shader",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Acabado",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "Pulido (Polished)"
-                  },
-                  {
-                    "nombre": "Texturizado (Textured)"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "maquina-para-tatuar-fk-irons",
-              "razon": "Las agujas de barra van en máquina de bobina o rotativa; confirma el tipo de máquina al cotizar."
-            },
-            {
-              "slug": "fuente-de-poder-critical",
-              "razon": "Si la máquina es con cable necesitas fuente de poder."
-            }
-          ],
-          "foto": "img/productos/agujas-de-barra-kingpin.webp"
         },
         {
           "slug": "agujas-de-barra-dragonhawk",
@@ -521,10 +269,6 @@
             {
               "slug": "maquina-para-tatuar-dragonhawk-mast",
               "razon": "Las agujas de barra van en máquina de bobina o rotativa; confirma el tipo de máquina al cotizar."
-            },
-            {
-              "slug": "fuente-de-poder-cheyenne",
-              "razon": "Si la máquina es con cable necesitas fuente de poder."
             }
           ],
           "foto": "img/productos/agujas-de-barra-dragonhawk.webp"
@@ -546,9 +290,7 @@
         "stencil",
         "barreras",
         "grips",
-        "limpieza",
-        "aftercare",
-        "piel-sintetica"
+        "limpieza"
       ],
       "slug": "desechables",
       "productos": [
@@ -596,32 +338,6 @@
             }
           ],
           "foto": "img/productos/guantes-de-nitrilo-ambiderm.webp"
-        },
-        {
-          "slug": "guantes-de-nitrilo-adenna",
-          "nombre": "Guantes de nitrilo",
-          "tipo": "Guantes de nitrilo",
-          "marca": "Adenna",
-          "estado": "sin_verificar",
-          "descripcion": "Guantes de nitrilo Adenna. Aún no confirmamos la ficha oficial de este producto: pregunta por detalles.",
-          "variantes": [
-            "talla",
-            "color"
-          ],
-          "presentaciones": [],
-          "especificaciones": {},
-          "detalles": [],
-          "complementarios": [
-            {
-              "slug": "toallitas-desinfectantes-metrex-caviwipes",
-              "razon": "Para limpiar superficies al montar y levantar la estación."
-            },
-            {
-              "slug": "cubrebocas",
-              "razon": "Kit de protección personal de la estación."
-            }
-          ],
-          "foto": "img/productos/guantes-de-nitrilo-adenna.webp"
         },
         {
           "slug": "guantes-de-nitrilo-gorilla",
@@ -688,10 +404,6 @@
             {
               "slug": "barrier-film-saferly",
               "razon": "Para cubrir superficies mientras trabajas con guantes."
-            },
-            {
-              "slug": "desinfectante-de-superficies-madacide",
-              "razon": "Para cerrar la estación entre clientes."
             }
           ],
           "foto": "img/productos/guantes-de-nitrilo-gorilla.webp"
@@ -912,83 +624,11 @@
           "detalles": [],
           "complementarios": [
             {
-              "slug": "cable-rca-o-clip-cord-critical",
-              "razon": "El cubre clip cord va sobre el cable de la máquina."
-            },
-            {
               "slug": "barrier-film-saferly",
               "razon": "Se usan juntos al montar la estación."
             }
           ],
           "foto": "img/productos/cubre-maquina-y-cubre-clip-cord-saferly.webp"
-        },
-        {
-          "slug": "grips-desechables-cheyenne",
-          "nombre": "Cheyenne Disposable Grips",
-          "tipo": "Grips desechables",
-          "marca": "Cheyenne",
-          "estado": "verificada",
-          "descripcion": "Grips desechables Cheyenne en paquete de 6, en tres tamaños, para máquinas HAWK Pen y SOL Nova.",
-          "variantes": [
-            "tamaño"
-          ],
-          "presentaciones": [
-            "Paquete de 6 piezas",
-            "Tamaños: Ergo One Inch, Ergo Round, Ergo Long"
-          ],
-          "especificaciones": {
-            "Ergo One Inch (Ø x L)": "25.4 x 35.2 mm, 17.2 g",
-            "Ergo Round (Ø x L)": "35.0 x 35.3 mm",
-            "Ergo Long (Ø x L)": "35.0 x 53.5 mm, 30.5 g",
-            "Material": "Soft-touch",
-            "Compatibilidad (según la marca)": "Solo HAWK Pen, HAWK Pen Unio, SOL Nova y SOL Nova Unlimited"
-          },
-          "detalles": [
-            "Paquete de 6 grips.",
-            "Tres tamaños: Ergo One Inch, Ergo Round y Ergo Long.",
-            "Solo para máquinas Cheyenne HAWK y SOL Nova."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://shop.us.cheyennetattoo.com/products/disposable-grips-6-pcs",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Tamaño",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "Ergo One Inch"
-                  },
-                  {
-                    "nombre": "Ergo Round"
-                  },
-                  {
-                    "nombre": "Ergo Long"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "cartuchos-craft-cheyenne",
-              "razon": "El grip se arma con el cartucho; confirma compatibilidad al cotizar."
-            },
-            {
-              "slug": "cubre-maquina-y-cubre-clip-cord-tatsoul",
-              "razon": "Se cubre la máquina junto con el grip en cada sesión."
-            }
-          ],
-          "foto": "img/productos/grips-desechables-cheyenne.webp"
         },
         {
           "slug": "grips-desechables-kwadron",
@@ -1072,78 +712,11 @@
           },
           "complementarios": [
             {
-              "slug": "gel-de-stencil-spirit",
-              "razon": "Papel y gel: el stencil se pasa y se fija a la piel."
-            },
-            {
               "slug": "green-soap-clean-cosmetics",
               "razon": "Para limpiar la piel antes de pasar el stencil."
             }
           ],
           "foto": "img/productos/papel-transfer-termico-spirit.webp"
-        },
-        {
-          "slug": "papel-transfer-termico-dragonhawk",
-          "nombre": "Dragonhawk Transfer Stencil Paper",
-          "tipo": "Papel transfer térmico",
-          "marca": "Dragonhawk",
-          "estado": "parcial",
-          "descripcion": "Papel transfer Dragonhawk para stencil, en paquetes de 15, 25, 50 o 100 hojas.",
-          "variantes": [
-            "paquete"
-          ],
-          "presentaciones": [
-            "Paquetes de 15, 25, 50 o 100 hojas"
-          ],
-          "especificaciones": {},
-          "detalles": [
-            "Papel transfer para stencil.",
-            "Se vende en paquetes de 15 a 100 hojas."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://dragonhawkofficial.com/all-products/accessories/tattoo-preparation/stencil-transfer/dragonhawk-transfer-stencil-paper-ws011/",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Paquete",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "15 hojas"
-                  },
-                  {
-                    "nombre": "25 hojas"
-                  },
-                  {
-                    "nombre": "50 hojas"
-                  },
-                  {
-                    "nombre": "100 hojas"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "gel-de-stencil-stencil-stuff",
-              "razon": "Papel y gel: el stencil se pasa y se fija a la piel."
-            },
-            {
-              "slug": "green-soap-tattoo-goo",
-              "razon": "Para limpiar la piel antes de pasar el stencil."
-            }
-          ],
-          "foto": "img/productos/papel-transfer-termico-dragonhawk.webp"
         },
         {
           "slug": "gel-de-stencil-stencil-stuff",
@@ -1235,82 +808,7 @@
             ],
             "incompleta": false
           },
-          "complementarios": [
-            {
-              "slug": "papel-transfer-termico-dragonhawk",
-              "razon": "El gel transfiere lo que sale del papel térmico."
-            },
-            {
-              "slug": "green-soap-tattoo-goo",
-              "razon": "Para limpiar la piel antes del gel."
-            }
-          ],
           "foto": "img/productos/gel-de-stencil-electrum.webp"
-        },
-        {
-          "slug": "gel-de-stencil-spirit",
-          "nombre": "Spirit Transfer Cream",
-          "tipo": "Crema de transferencia para stencil",
-          "marca": "reproFX Spirit",
-          "estado": "verificada",
-          "descripcion": "Crema de transferencia Spirit para stencil, en versión Classic, Green o Vegan, de 1 a 8 oz.",
-          "variantes": [
-            "versión",
-            "tamaño (1, 2, 4 u 8 oz)"
-          ],
-          "presentaciones": [
-            "1, 2, 4 y 8 oz"
-          ],
-          "especificaciones": {
-            "Versiones": "Classic, Green, Vegan",
-            "Uso": "Hecha para los papeles Spirit de su misma versión"
-          },
-          "detalles": [
-            "Crema de transferencia del mismo fabricante del papel Spirit.",
-            "Cada versión va con su papel (Classic, Green o Vegan).",
-            "Botellas de 1, 2, 4 y 8 oz."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://www.reprofxeurope.reprofx.com/products.html",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Versión",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "Classic"
-                  },
-                  {
-                    "nombre": "Green"
-                  },
-                  {
-                    "nombre": "Vegan"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "papel-transfer-termico-spirit",
-              "razon": "El gel transfiere lo que sale del papel térmico."
-            },
-            {
-              "slug": "green-soap-clean-cosmetics",
-              "razon": "Para limpiar la piel antes del gel."
-            }
-          ],
-          "foto": "img/productos/gel-de-stencil-spirit.webp"
         },
         {
           "slug": "green-soap-clean-cosmetics",
@@ -1379,85 +877,6 @@
             {
               "slug": "cubre-maquina-y-cubre-clip-cord-saferly",
               "razon": "Limpiar la estación y reponer fundas entre clientes."
-            },
-            {
-              "slug": "guantes-de-nitrilo-adenna",
-              "razon": "Se usan para montar y levantar la estación."
-            }
-          ],
-          "foto": ""
-        },
-        {
-          "slug": "desinfectante-de-superficies-madacide",
-          "nombre": "MadaCide-FD",
-          "tipo": "Desinfectante de superficies",
-          "marca": "Mada Medical",
-          "estado": "parcial",
-          "descripcion": "MadaCide-FD de Mada Medical, limpiador listo para usar en superficies duras de la estación.",
-          "variantes": [
-            "presentación"
-          ],
-          "presentaciones": [
-            "Spray de 32 oz",
-            "1 galón",
-            "2.5 galones",
-            "5 galones",
-            "55 galones"
-          ],
-          "especificaciones": {
-            "Formato": "Listo para usar",
-            "Superficies": "Duras y no porosas (cromo, vidrio, acero inoxidable, vinil, plásticos, entre otras)",
-            "Aroma": "Suave"
-          },
-          "detalles": [
-            "Limpiador y desinfectante listo para usar.",
-            "Para superficies duras no porosas.",
-            "Desde spray de 32 oz hasta tambor de 55 galones."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://cdn.shopify.com/s/files/1/0846/9649/8459/files/MadaCide-FD_Info_Document.pdf?v=1707890975",
-                "tipo": "ficha del fabricante"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Presentación",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "Spray de 32 oz"
-                  },
-                  {
-                    "nombre": "1 galón"
-                  },
-                  {
-                    "nombre": "2.5 galones"
-                  },
-                  {
-                    "nombre": "5 galones"
-                  },
-                  {
-                    "nombre": "55 galones"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "barrier-film-saferly",
-              "razon": "Film en lo que se cubre; desinfectante en lo demás."
-            },
-            {
-              "slug": "guantes-de-nitrilo-gorilla",
-              "razon": "Se usan para montar y levantar la estación."
             }
           ],
           "foto": ""
@@ -1488,10 +907,6 @@
             {
               "slug": "green-soap-clean-cosmetics",
               "razon": "Limpieza de piel en la preparación de la sesión."
-            },
-            {
-              "slug": "gel-de-stencil-spirit",
-              "razon": "Producto de preparación de piel junto con el stencil."
             }
           ],
           "foto": ""
@@ -1522,71 +937,9 @@
             {
               "slug": "cartuchos-para-tatuar-kwadron",
               "razon": "Aquí se desechan los cartuchos usados."
-            },
-            {
-              "slug": "agujas-de-barra-kingpin",
-              "razon": "Aquí se desechan las agujas usadas."
             }
           ],
           "foto": ""
-        },
-        {
-          "slug": "butter-para-tatuaje-tattoo-goo",
-          "nombre": "Tattoo Goo Pro Process Butter",
-          "tipo": "Butter para tatuaje",
-          "marca": "Tattoo Goo",
-          "estado": "parcial",
-          "descripcion": "Tattoo Goo Pro Process Butter para usar durante la sesión; también en sobres individuales.",
-          "variantes": [
-            "presentación"
-          ],
-          "presentaciones": [
-            "Pro Process Butter",
-            "Pro Butter Single Use Packs – caja de 50"
-          ],
-          "especificaciones": {},
-          "detalles": [
-            "Butter para usar durante el proceso.",
-            "También en sobres de un solo uso, caja de 50."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://www.tattoogoo.com/collections/all",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Presentación",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "Pro Process Butter"
-                  },
-                  {
-                    "nombre": "Pro Butter Single Use Packs (caja de 50)"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "pelicula-segunda-piel-second-skin",
-              "razon": "Butter en sesión y película al cerrar."
-            },
-            {
-              "slug": "green-soap-tattoo-goo",
-              "razon": "Misma marca; limpieza de la piel en el cierre."
-            }
-          ],
-          "foto": "img/productos/butter-para-tatuaje-tattoo-goo.webp"
         },
         {
           "slug": "vaselina",
@@ -1610,221 +963,20 @@
             "fecha": "2026-12-12",
             "urls": []
           },
-          "complementarios": [
-            {
-              "slug": "guantes-de-nitrilo-adenna",
-              "razon": "Se aplica con guantes durante la sesión."
-            },
-            {
-              "slug": "pelicula-segunda-piel-second-skin",
-              "razon": "Cierre de sesión con película."
-            }
-          ],
           "foto": ""
-        },
-        {
-          "slug": "piel-sintetica-reelskin",
-          "nombre": "ReelSkin Synthetic Tattoo Practice Skin",
-          "tipo": "Piel sintética",
-          "marca": "ReelSkin",
-          "estado": "verificada",
-          "descripcion": "Piel sintética ReelSkin para practicar, en tamaños chico, mediano y grande, varios tonos y formas 3D.",
-          "variantes": [
-            "tamaño",
-            "tono",
-            "cantidad"
-          ],
-          "presentaciones": [
-            "Small, Medium, Large (pieza)",
-            "Medium en paquete de 5",
-            "ReelSquares, paquete de 5",
-            "Set de 3 (L, M, S)",
-            "4 Pack Skin Tone Set (Medium)",
-            "Tono Very Dark (Small, Medium y paquete de 3)",
-            "Formas 3D: brazo, mano, cráneo",
-            "Para PMU/SMP: cara de entrenamiento, molde de cuero cabelludo, discos para areola"
-          ],
-          "especificaciones": {},
-          "detalles": [
-            "Piel sintética para practicar en tamaños S, M y L.",
-            "Varios tonos de piel, incluido muy oscuro.",
-            "Formas 3D y piezas para PMU y SMP."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://reelskin.com/collections/all-products",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Tamaño",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "Small"
-                  },
-                  {
-                    "nombre": "Medium"
-                  },
-                  {
-                    "nombre": "Large"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "cartuchos-para-tatuar-dragonhawk-mast",
-              "razon": "Para practicar línea y relleno con cartuchos."
-            },
-            {
-              "slug": "tinta-negra-dynamic",
-              "razon": "Para practicar con tinta antes de ir a piel."
-            }
-          ],
-          "foto": "img/productos/piel-sintetica-reelskin.webp"
-        },
-        {
-          "slug": "piel-sintetica-a-pound-of-flesh",
-          "nombre": "A Pound of Flesh Tattooable Synthetic Skin",
-          "tipo": "Piel sintética",
-          "marca": "A Pound of Flesh",
-          "estado": "verificada",
-          "descripcion": "Piel sintética A Pound of Flesh en lienzos planos y formas 3D, en varios tonos.",
-          "variantes": [
-            "forma y tamaño",
-            "tono"
-          ],
-          "presentaciones": [
-            "Canvas 11\" x 17\" (tono a elegir)",
-            "Rectangle Plaque 11\" x 8.5\"",
-            "Flat Clear Canvas (tamaños, pieza o paquete)",
-            "Micro Series plaques",
-            "PMU Flex Practice Skin 8\" x 5\"",
-            "Formas 3D: brazo, mano, cara, bloque"
-          ],
-          "especificaciones": {
-            "Tonos": "Por tono de piel / escala Fitzpatrick en algunas piezas"
-          },
-          "detalles": [
-            "Lienzos planos y formas 3D para practicar.",
-            "Tonos de piel a elegir.",
-            "Línea para PMU."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://apoftattoo.com/",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Forma y tamaño",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "Canvas 11\" x 17\""
-                  },
-                  {
-                    "nombre": "Rectangle Plaque 11\" x 8.5\""
-                  },
-                  {
-                    "nombre": "Flat Clear Canvas"
-                  },
-                  {
-                    "nombre": "Micro Series plaques"
-                  },
-                  {
-                    "nombre": "PMU Flex Practice Skin 8\" x 5\""
-                  },
-                  {
-                    "nombre": "Formas 3D: brazo, mano, cara o bloque"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "cartuchos-para-tatuar-emalla",
-              "razon": "Para practicar línea y relleno con cartuchos."
-            },
-            {
-              "slug": "papel-transfer-termico-dragonhawk",
-              "razon": "Para practicar el stencil antes de tatuar."
-            }
-          ],
-          "foto": "img/productos/piel-sintetica-a-pound-of-flesh.webp"
         }
       ]
     },
     {
       "id": "aftercare",
       "nombre": "Aftercare",
-      "descripcion": "Jabón, bálsamos y película segunda piel para el cuidado del tatuaje.",
+      "descripcion": "Bálsamo y película segunda piel para el cuidado del tatuaje.",
       "imagen": "",
       "icono": "aftercare.svg",
       "orden": 3,
       "visible": true,
       "slug": "aftercare",
       "productos": [
-        {
-          "slug": "green-soap-tattoo-goo",
-          "nombre": "Jabón de aftercare Tattoo Goo",
-          "tipo": "Jabón de aftercare (cuidado posterior)",
-          "marca": "Tattoo Goo",
-          "estado": "parcial",
-          "descripcion": "Jabón líquido Tattoo Goo para el cuidado del tatuaje, en botella con bomba de 3 oz.",
-          "variantes": [
-            "cantidad"
-          ],
-          "presentaciones": [
-            "Botella con bomba de 3 oz"
-          ],
-          "especificaciones": {
-            "Fragancia": "Sin fragancia",
-            "Alcohol": "Sin alcohol (según la marca)"
-          },
-          "detalles": [
-            "Jabón de cuidado posterior para tatuajes y perforaciones.",
-            "Botella de 3 oz con bomba."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://www.tattoogoo.com/products/tattoo-goo-antimicrobial-soap",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "complementarios": [
-            {
-              "slug": "papel-transfer-termico-spirit",
-              "razon": "Se limpia la piel y luego se pasa el stencil."
-            },
-            {
-              "slug": "pelicula-segunda-piel-dermalize",
-              "razon": "Se lava al terminar y se cubre con película."
-            }
-          ],
-          "foto": "img/productos/green-soap-tattoo-goo.webp"
-        },
         {
           "slug": "butter-para-tatuaje-hustle-butter",
           "nombre": "Hustle Butter Deluxe Tattoo Balm",
@@ -1857,57 +1009,9 @@
             {
               "slug": "pelicula-segunda-piel-saniderm",
               "razon": "Butter en sesión y película al cerrar."
-            },
-            {
-              "slug": "green-soap-tattoo-goo",
-              "razon": "Limpieza de la piel en el cierre de la sesión."
             }
           ],
           "foto": "img/productos/butter-para-tatuaje-hustle-butter.webp"
-        },
-        {
-          "slug": "butter-para-tatuaje-mad-rabbit",
-          "nombre": "Mad Rabbit Tattoo Balm",
-          "tipo": "Bálsamo para tatuaje (cuidado posterior)",
-          "marca": "Mad Rabbit",
-          "estado": "parcial",
-          "descripcion": "Bálsamo para tatuaje Mad Rabbit, en varios aromas.",
-          "variantes": [
-            "aroma",
-            "cantidad"
-          ],
-          "presentaciones": [
-            "Tattoo Balm (3 aromas)",
-            "Tangerine Vanilla Tattoo Balm Salve (tamaño menor)"
-          ],
-          "especificaciones": {
-            "Aromas": "3 (por ejemplo Frankincense & Lavender, Vanilla Coconut)"
-          },
-          "detalles": [
-            "Bálsamo para tatuaje en 3 aromas.",
-            "La marca también vende gel, loción diaria (9.5 oz) y tubo de viaje (3.4 oz)."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://madrabbit.com/",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "complementarios": [
-            {
-              "slug": "pelicula-segunda-piel-dermalize",
-              "razon": "Butter en sesión y película al cerrar."
-            },
-            {
-              "slug": "green-soap-clean-cosmetics",
-              "razon": "Limpieza de la piel en el cierre de la sesión."
-            }
-          ],
-          "foto": "img/productos/butter-para-tatuaje-mad-rabbit.webp"
         },
         {
           "slug": "pelicula-segunda-piel-saniderm",
@@ -1952,98 +1056,6 @@
             }
           ],
           "foto": "img/productos/pelicula-segunda-piel-saniderm.webp"
-        },
-        {
-          "slug": "pelicula-segunda-piel-dermalize",
-          "nombre": "Dermalize Pro, Phantom y Total Black",
-          "tipo": "Película segunda piel",
-          "marca": "Dermalize",
-          "estado": "parcial",
-          "descripcion": "Película Dermalize en rollo y hojas precortadas de 15 x 10 cm.",
-          "variantes": [
-            "línea",
-            "rollo u hojas precortadas"
-          ],
-          "presentaciones": [
-            "Pro: rollo y hojas precortadas de 15 x 10 cm (paquete de 5)",
-            "Phantom: paquete de 7 hojas de 15 x 10 cm",
-            "Total Black: rollo de 15 cm x 10 m y hojas de 10 x 15 cm"
-          ],
-          "especificaciones": {
-            "Hoja precortada": "15 x 10 cm"
-          },
-          "detalles": [
-            "Rollo para el estudio y hojas precortadas para el cliente.",
-            "Línea Phantom ultradelgada.",
-            "Versión negra Total Black."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://www.dermalizepro.com/protective-film/",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Línea",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "Dermalize Pro"
-                  },
-                  {
-                    "nombre": "Dermalize Phantom"
-                  },
-                  {
-                    "nombre": "Dermalize Total Black"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "butter-para-tatuaje-mad-rabbit",
-              "razon": "Parte del kit de cuidado que se le da al cliente."
-            },
-            {
-              "slug": "green-soap-tattoo-goo",
-              "razon": "Se lava antes de cubrir con película."
-            }
-          ],
-          "foto": "img/productos/pelicula-segunda-piel-dermalize.webp"
-        },
-        {
-          "slug": "pelicula-segunda-piel-second-skin",
-          "nombre": "Película segunda piel",
-          "tipo": "Película segunda piel",
-          "marca": "Second Skin",
-          "estado": "sin_verificar",
-          "descripcion": "Película segunda piel Second Skin. Aún no confirmamos la ficha oficial de este producto: pregunta por detalles.",
-          "variantes": [
-            "rollo u hojas",
-            "ancho o tamaño"
-          ],
-          "presentaciones": [],
-          "especificaciones": {},
-          "detalles": [],
-          "complementarios": [
-            {
-              "slug": "butter-para-tatuaje-tattoo-goo",
-              "razon": "Parte del kit de cuidado que se le da al cliente."
-            },
-            {
-              "slug": "vaselina",
-              "razon": "Producto de cuidado que se usa durante la sesión."
-            }
-          ],
-          "foto": ""
         }
       ]
     },
@@ -2487,216 +1499,6 @@
       "slug": "maquinas",
       "productos": [
         {
-          "slug": "maquina-para-tatuar-cheyenne",
-          "nombre": "Cheyenne SOL Nova Unlimited y HAWK Pen 2",
-          "tipo": "Máquina para tatuar (inalámbrica)",
-          "marca": "Cheyenne",
-          "estado": "verificada",
-          "descripcion": "Máquinas inalámbricas Cheyenne: SOL Nova Unlimited (4 carreras) y HAWK Pen 2 (3.5 mm).",
-          "variantes": [
-            "modelo"
-          ],
-          "modelos": [
-            "SOL Nova Unlimited",
-            "SOL Nova Unlimited II",
-            "HAWK Pen 2"
-          ],
-          "presentaciones": [
-            "SOL Nova Unlimited: carrera 2.5, 3.5, 4.0 o 5.0 mm",
-            "SOL Nova Unlimited II",
-            "HAWK Pen 2: carrera 3.5 mm"
-          ],
-          "especificaciones": {},
-          "detalles": [
-            "SOL Nova Unlimited: inalámbrica con 2 baterías y 4 opciones de carrera.",
-            "HAWK Pen 2: pen inalámbrica de 3.5 mm, 114 g.",
-            "Ambas con motor BLDC."
-          ],
-          "modelos_detalle": [
-            {
-              "modelo": "SOL Nova Unlimited",
-              "especificaciones": {
-                "Carrera": "2.5 / 3.5 / 4.0 / 5.0 mm",
-                "Profundidad de aguja": "0–4.0 mm (2.5 y 3.5); 0.25–4.25 mm (4.0); 0.25–3.25 mm (5.0)",
-                "Motor": "BLDC",
-                "Medidas (Ø x L)": "33 x 125 mm",
-                "Peso": "152 g sin batería; 184 g con batería",
-                "Batería": "2 baterías; mínimo ~5 h cada una; carga ~3 h (5 V / 2 A)",
-                "Modos": "Responsive y Steady",
-                "Incluye": "Máquina con grip de 33 mm, estuche, caja con 2 baterías, cargador con cable USB"
-              }
-            },
-            {
-              "modelo": "HAWK Pen 2",
-              "especificaciones": {
-                "Carrera": "3.5 mm",
-                "Profundidad de aguja": "0–4.0 mm",
-                "Medidas": "135 x 25.4 mm (31 mm en display)",
-                "Peso": "114 g",
-                "Voltaje": "6.3–12.5 V",
-                "Potencia de entrada": "3 W",
-                "Motor": "BLDC",
-                "Autonomía": "Hasta ~4 h por batería",
-                "Incluye": "Máquina, 2 baterías, cargador, kit de mantenimiento, caja de cartuchos de muestra"
-              }
-            }
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://shop.us.cheyennetattoo.com/products/sol-nova-unlimited",
-                "tipo": "oficial"
-              },
-              {
-                "url": "https://shop.us.cheyennetattoo.com/products/hawk-pen-2",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Modelo",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "SOL Nova Unlimited"
-                  },
-                  {
-                    "nombre": "SOL Nova Unlimited II"
-                  },
-                  {
-                    "nombre": "HAWK Pen 2"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "fuente-de-poder-cheyenne",
-              "razon": "Si la máquina es con cable necesita fuente."
-            },
-            {
-              "slug": "cartuchos-craft-cheyenne",
-              "razon": "Cartuchos para la pen; confirma compatibilidad al cotizar."
-            }
-          ],
-          "foto": "img/productos/maquina-para-tatuar-cheyenne.webp"
-        },
-        {
-          "slug": "maquina-para-tatuar-fk-irons",
-          "nombre": "FK Irons Flux Max",
-          "tipo": "Máquina para tatuar",
-          "marca": "FK Irons",
-          "estado": "parcial",
-          "descripcion": "Máquinas FK Irons: Flux Max, ONE Adjust, ONE Update y Xion. Dinos cuál buscas.",
-          "variantes": [
-            "modelo"
-          ],
-          "modelos": [
-            "Flux Max",
-            "ONE Adjust",
-            "ONE Update",
-            "Xion"
-          ],
-          "presentaciones": [
-            "Flux Max: carrera fija 3.2, 4.0 o 4.5 mm",
-            "Otros modelos actuales: ONE Adjust, ONE Update, Xion"
-          ],
-          "especificaciones": {
-            "Flux Max – energía": "PowerBolt II",
-            "Flux Max – autonomía": "Hasta 6 h",
-            "Flux Max – grips": "33–38 mm (forward-weighted)",
-            "Flux Max – peso": "206 g",
-            "Flux Max – largo": "126.5 mm",
-            "Flux Max – Bluetooth": "Sí",
-            "ONE Adjust – carrera": "2.0–5.0 mm en pasos de 0.5 mm",
-            "Xion – carrera": "Leva intercambiable 3.2 / 3.7 mm; conexión RCA; 152 g"
-          },
-          "detalles": [
-            "Flux Max: inalámbrica con PowerBolt II y Bluetooth.",
-            "ONE Adjust con carrera ajustable de 2.0 a 5.0 mm.",
-            "Xion: rotativa con cable RCA."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://www.fkirons.com/pages/fk-irons-machine-comparison",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Modelo",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "Flux Max"
-                  },
-                  {
-                    "nombre": "ONE Adjust"
-                  },
-                  {
-                    "nombre": "ONE Update"
-                  },
-                  {
-                    "nombre": "Xion"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "fuente-de-poder-critical",
-              "razon": "Si la máquina es con cable necesita fuente."
-            },
-            {
-              "slug": "cartuchos-para-tatuar-empire",
-              "razon": "Cartuchos para la pen; confirma compatibilidad al cotizar."
-            }
-          ],
-          "foto": "img/productos/maquina-para-tatuar-fk-irons.webp"
-        },
-        {
-          "slug": "maquina-para-tatuar-bishop",
-          "nombre": "Máquina para tatuar",
-          "tipo": "Máquina para tatuar",
-          "marca": "Bishop",
-          "estado": "sin_verificar",
-          "descripcion": "Máquina para tatuar Bishop. Aún no confirmamos la ficha oficial de este producto: pregunta por detalles.",
-          "variantes": [
-            "modelo",
-            "tipo (pen, rotativa o inalámbrica con batería)"
-          ],
-          "modelos": [
-            "Power Wand"
-          ],
-          "presentaciones": [],
-          "especificaciones": {},
-          "detalles": [],
-          "complementarios": [
-            {
-              "slug": "cartuchos-para-tatuar-bishop-da-vinci",
-              "razon": "Cartuchos para la pen; confirma compatibilidad al cotizar."
-            },
-            {
-              "slug": "cubre-maquina-y-cubre-clip-cord-saferly",
-              "razon": "Funda desechable para la máquina."
-            }
-          ],
-          "foto": "img/productos/maquina-para-tatuar-bishop.webp"
-        },
-        {
           "slug": "maquina-para-tatuar-ez",
           "nombre": "EZ EvoTech y Portex Generation 2S (P2S)",
           "tipo": "Máquina para tatuar (inalámbrica)",
@@ -2786,61 +1588,6 @@
             }
           ],
           "foto": "img/productos/maquina-para-tatuar-ez.webp"
-        },
-        {
-          "slug": "maquina-para-tatuar-bronc",
-          "nombre": "BRONC V2 Wireless Tattoo Pen",
-          "tipo": "Máquina para tatuar (inalámbrica)",
-          "marca": "Bronc",
-          "estado": "verificada",
-          "descripcion": "BRONC V2, pen inalámbrica de 3.5 mm con dos baterías.",
-          "variantes": [
-            "cantidad"
-          ],
-          "modelos": [
-            "V2"
-          ],
-          "presentaciones": [
-            "Carrera 3.5 mm"
-          ],
-          "especificaciones": {
-            "Motor": "Swiss DC",
-            "Carrera": "3.5 mm",
-            "Voltaje": "5.0–11.0 V (recomendado 5.5–7.5 V)",
-            "Ajuste de voltaje": "Pasos de 0.1 V",
-            "Batería": "18500 Li-ion, 2000 mAh x2",
-            "Autonomía": "7–9 h",
-            "Carga": "2–2.5 h",
-            "Velocidad": "11000 RPM sin carga",
-            "Medidas": "32 x 142 mm",
-            "Peso": "230 g con batería"
-          },
-          "detalles": [
-            "Pen inalámbrica con carrera de 3.5 mm.",
-            "Dos baterías de 2000 mAh.",
-            "Ajuste de voltaje en pasos de 0.1 V."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://www.bronctattoo.com/products/bronc-wireless-tattoo-pen-v2",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "complementarios": [
-            {
-              "slug": "fuente-de-poder-critical",
-              "razon": "Si la máquina es con cable necesita fuente."
-            },
-            {
-              "slug": "cartuchos-para-tatuar-emalla",
-              "razon": "Cartuchos para la pen; confirma compatibilidad al cotizar."
-            }
-          ],
-          "foto": "img/productos/maquina-para-tatuar-bronc.webp"
         },
         {
           "slug": "maquina-para-tatuar-dragonhawk-mast",
@@ -2972,10 +1719,6 @@
           },
           "complementarios": [
             {
-              "slug": "pedal-tatsoul",
-              "razon": "Parte de armar la estación completa."
-            },
-            {
               "slug": "barrier-film-saferly",
               "razon": "Para cubrir la camilla o mesa entre clientes."
             }
@@ -3028,10 +1771,6 @@
             {
               "slug": "barrier-film-saferly",
               "razon": "Para cubrir la camilla o mesa entre clientes."
-            },
-            {
-              "slug": "desinfectante-de-superficies-madacide",
-              "razon": "Para limpiar la camilla o mesa entre clientes."
             }
           ],
           "foto": "img/productos/mesa-o-camilla-comfort-soul.webp"
@@ -3048,101 +1787,6 @@
       "visible": true,
       "slug": "fuentes",
       "productos": [
-        {
-          "slug": "fuente-de-poder-critical",
-          "nombre": "Baterías y bases Critical Connect",
-          "tipo": "Fuente de poder o batería",
-          "marca": "Critical Tattoo",
-          "estado": "parcial",
-          "descripcion": "Fuentes y baterías Critical para máquinas de tatuar. Dinos qué máquina usas y te cotizamos.",
-          "variantes": [
-            "pieza",
-            "máquina con la que la usarás"
-          ],
-          "presentaciones": [
-            "Colección oficial de fuentes: Critical Connect V2 Universal Battery, V2 Universal Shorty, V3 Battery, docks (Dual, Quad), Bishop x Critical Advanced Battery Pack"
-          ],
-          "especificaciones": {},
-          "detalles": [
-            "La colección oficial «power supplies» muestra hoy sobre todo baterías Critical Connect y bases de carga.",
-            "La fuente de mesa CX1 G2 existe en la web oficial (URL), pero la ficha no cargó."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://criticaltattoo.com/collections/tattoo-power-supplies",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Pieza",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "Critical Connect V2 Universal Battery"
-                  },
-                  {
-                    "nombre": "Critical Connect V2 Universal Shorty"
-                  },
-                  {
-                    "nombre": "Critical Connect V3 Battery"
-                  },
-                  {
-                    "nombre": "Dock Dual"
-                  },
-                  {
-                    "nombre": "Dock Quad"
-                  },
-                  {
-                    "nombre": "Bishop x Critical Advanced Battery Pack"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "cable-rca-o-clip-cord-critical",
-              "razon": "Conecta la fuente con la máquina."
-            },
-            {
-              "slug": "pedal-critical",
-              "razon": "Fuente y pedal van juntos para operar la máquina."
-            }
-          ],
-          "foto": "img/productos/fuente-de-poder-critical.webp"
-        },
-        {
-          "slug": "fuente-de-poder-cheyenne",
-          "nombre": "Fuente de poder",
-          "tipo": "Fuente de poder",
-          "marca": "Cheyenne",
-          "estado": "sin_verificar",
-          "descripcion": "Fuente de poder Cheyenne. Aún no confirmamos la ficha oficial de este producto: pregunta por detalles.",
-          "variantes": [
-            "modelo de máquina con la que la usarás"
-          ],
-          "presentaciones": [],
-          "especificaciones": {},
-          "detalles": [],
-          "complementarios": [
-            {
-              "slug": "pedal-tatsoul",
-              "razon": "Fuente y pedal van juntos para operar la máquina."
-            },
-            {
-              "slug": "cable-rca-o-clip-cord-ez",
-              "razon": "Conecta la fuente con la máquina."
-            }
-          ],
-          "foto": ""
-        },
         {
           "slug": "pedal-ez",
           "nombre": "Pedales EZ",
@@ -3204,55 +1848,11 @@
           },
           "complementarios": [
             {
-              "slug": "fuente-de-poder-cheyenne",
-              "razon": "El pedal se conecta a la fuente de poder."
-            },
-            {
               "slug": "cable-rca-o-clip-cord-ez",
               "razon": "Misma marca; cable de la máquina."
             }
           ],
           "foto": "img/productos/pedal-ez.webp"
-        },
-        {
-          "slug": "pedal-tatsoul",
-          "nombre": "TATSoul Gen 2 Premium Foot Switch",
-          "tipo": "Pedal",
-          "marca": "TATSoul",
-          "estado": "parcial",
-          "descripcion": "Pedal TATSoul Gen 2 Premium.",
-          "variantes": [
-            "color"
-          ],
-          "presentaciones": [
-            "Color rojo"
-          ],
-          "especificaciones": {},
-          "detalles": [
-            "Pedal de la marca TATSoul.",
-            "TATSoul también revende pedales Critical y FK Irons."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://www.tatsoul.com/collections/foot-switches",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "complementarios": [
-            {
-              "slug": "fuente-de-poder-critical",
-              "razon": "El pedal se conecta a la fuente de poder."
-            },
-            {
-              "slug": "mesa-o-camilla-tatsoul",
-              "razon": "Misma marca; para armar la estación."
-            }
-          ],
-          "foto": "img/productos/pedal-tatsoul.webp"
         },
         {
           "slug": "pedal-critical",
@@ -3295,16 +1895,6 @@
               }
             ]
           },
-          "complementarios": [
-            {
-              "slug": "fuente-de-poder-critical",
-              "razon": "El pedal se conecta a la fuente de poder."
-            },
-            {
-              "slug": "cable-rca-o-clip-cord-critical",
-              "razon": "Misma marca; cable de la máquina."
-            }
-          ],
           "foto": "img/productos/pedal-critical.webp"
         },
         {
@@ -3364,61 +1954,11 @@
           },
           "complementarios": [
             {
-              "slug": "fuente-de-poder-cheyenne",
-              "razon": "El cable conecta la máquina con la fuente."
-            },
-            {
               "slug": "cubre-maquina-y-cubre-clip-cord-tatsoul",
               "razon": "Funda desechable para el clip cord."
             }
           ],
           "foto": "img/productos/cable-rca-o-clip-cord-ez.webp"
-        },
-        {
-          "slug": "cable-rca-o-clip-cord-critical",
-          "nombre": "Critical Standard 90 degree RCA Cord",
-          "tipo": "Cable RCA",
-          "marca": "Critical Tattoo",
-          "estado": "verificada",
-          "descripcion": "Cable RCA Critical a 90° con plug mono de 1/4 de pulgada.",
-          "variantes": [
-            "cantidad"
-          ],
-          "presentaciones": [
-            "6 ft"
-          ],
-          "especificaciones": {
-            "Punta RCA": "Rellena de cobre, chapa de oro",
-            "Plug": "Mono 1/4\"",
-            "Aislamiento": "TPE",
-            "Ángulo": "90°"
-          },
-          "detalles": [
-            "Cable RCA a 90° ligero.",
-            "Aislamiento TPE.",
-            "Plug mono de 1/4\"."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://criticaltattoo.com/products/critical-standard-90-degree-rca-cord-6",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "complementarios": [
-            {
-              "slug": "fuente-de-poder-critical",
-              "razon": "El cable conecta la máquina con la fuente."
-            },
-            {
-              "slug": "cubre-maquina-y-cubre-clip-cord-saferly",
-              "razon": "Funda desechable para el clip cord."
-            }
-          ],
-          "foto": "img/productos/cable-rca-o-clip-cord-critical.webp"
         }
       ]
     },
@@ -3543,10 +2083,6 @@
           },
           "complementarios": [
             {
-              "slug": "maquina-para-micropigmentacion-bronc-pmu",
-              "razon": "Para PMU se usa máquina tipo pen; confirma compatibilidad del cartucho al cotizar."
-            },
-            {
               "slug": "pigmentos-para-cejas-labios-y-delineado-perma-blend",
               "razon": "Pigmento para trabajar con el cartucho."
             }
@@ -3600,65 +2136,7 @@
             ],
             "incompleta": false
           },
-          "complementarios": [
-            {
-              "slug": "maquina-para-micropigmentacion-microbeau",
-              "razon": "Para PMU se usa máquina tipo pen; confirma compatibilidad del cartucho al cotizar."
-            },
-            {
-              "slug": "pigmentos-para-cejas-labios-y-delineado-li-pigments",
-              "razon": "Pigmento para trabajar con el cartucho."
-            }
-          ],
           "foto": "img/productos/cartuchos-de-micropigmentacion-mast-pmu.webp"
-        },
-        {
-          "slug": "cartuchos-de-micropigmentacion-tina-davies",
-          "nombre": "Tina Davies PIXL Needle Cartridges",
-          "tipo": "Cartuchos de micropigmentación",
-          "marca": "Tina Davies",
-          "estado": "verificada",
-          "descripcion": "Cartuchos PIXL de Tina Davies para PMU, en caja de 10, con punta no-drip.",
-          "variantes": [
-            "configuración",
-            "calibre"
-          ],
-          "presentaciones": [
-            "Caja de 10"
-          ],
-          "especificaciones": {
-            "Configuraciones vistas": "1RL 0.25 / 0.30 / 0.35 mm, 1RLLT 0.25 mm, 1RLMT 0.35 mm, 7CM 0.25 mm; configuraciones de 1, 3 y 5 agujas",
-            "Taper largo": "6 mm (1RL Long Taper)",
-            "Material": "Acero inoxidable 304",
-            "Punta": "No-drip",
-            "Compatibilidad (según la marca)": "Máquinas rotativas universales; no compatible con máquinas digitales de PMU"
-          },
-          "detalles": [
-            "Punta no-drip para reducir el encharcamiento del pigmento.",
-            "Agarre de silicón suave.",
-            "Caja de 10 cartuchos."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://tinadavies.com/products/pixl-needle-cartridges",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "complementarios": [
-            {
-              "slug": "pigmentos-para-cejas-labios-y-delineado-tina-davies",
-              "razon": "Misma marca; pigmento para trabajar con el cartucho."
-            },
-            {
-              "slug": "maquina-para-micropigmentacion-bronc-pmu",
-              "razon": "Para PMU se usa máquina tipo pen; confirma compatibilidad del cartucho al cotizar."
-            }
-          ],
-          "foto": "img/productos/cartuchos-de-micropigmentacion-tina-davies.webp"
         },
         {
           "slug": "pigmentos-para-cejas-labios-y-delineado-perma-blend",
@@ -3671,13 +2149,11 @@
             "tono",
             "presentación"
           ],
-          "presentaciones": [
-            "1/2 oz (en LUXE)"
-          ],
+          "presentaciones": [],
           "especificaciones": {},
           "detalles": [
             "Pigmentos para cejas, labios y correctores.",
-            "Líneas LUXE y Evenflo."
+            "Diez tonos que se piden mucho; pregunta por otros."
           ],
           "fuente": {
             "tipo": "marca",
@@ -3706,46 +2182,13 @@
                     "nombre": "Darkest Brown"
                   },
                   {
-                    "nombre": "Dark Forest Brown"
-                  },
-                  {
-                    "nombre": "Dark Fudge"
-                  },
-                  {
                     "nombre": "Espresso"
-                  },
-                  {
-                    "nombre": "Mallard"
                   },
                   {
                     "nombre": "Taupe"
                   },
                   {
-                    "nombre": "Tinas Golden Sunrise"
-                  },
-                  {
-                    "nombre": "Blackish Brown"
-                  },
-                  {
                     "nombre": "Forest Brown"
-                  },
-                  {
-                    "nombre": "Fudge"
-                  },
-                  {
-                    "nombre": "Go-To Brown"
-                  },
-                  {
-                    "nombre": "Brown Ash"
-                  },
-                  {
-                    "nombre": "Blazing Copper"
-                  },
-                  {
-                    "nombre": "Bronzer"
-                  },
-                  {
-                    "nombre": "Ginger Brown"
                   }
                 ]
               },
@@ -3753,49 +2196,13 @@
                 "titulo": "Labios",
                 "items": [
                   {
-                    "nombre": "Bazooka"
-                  },
-                  {
-                    "nombre": "Blushed"
-                  },
-                  {
-                    "nombre": "Creme de Pink"
-                  },
-                  {
-                    "nombre": "Date Night"
-                  },
-                  {
-                    "nombre": "French Fancy"
-                  },
-                  {
-                    "nombre": "Ladybug"
-                  },
-                  {
-                    "nombre": "Mauve"
-                  },
-                  {
                     "nombre": "Orange Crush"
                   },
                   {
                     "nombre": "Passion Red"
                   },
                   {
-                    "nombre": "Pillow Talk"
-                  },
-                  {
-                    "nombre": "Squash"
-                  },
-                  {
-                    "nombre": "Tres Pink"
-                  },
-                  {
                     "nombre": "Sweet Melissa"
-                  },
-                  {
-                    "nombre": "Royal Red"
-                  },
-                  {
-                    "nombre": "Lush Pink"
                   }
                 ]
               },
@@ -3803,235 +2210,10 @@
                 "titulo": "Correctores",
                 "items": [
                   {
-                    "nombre": "Golden Corrector"
-                  },
-                  {
                     "nombre": "Olive Corrector"
                   },
                   {
                     "nombre": "Pumpkin Corrector"
-                  },
-                  {
-                    "nombre": "Soft Yellow Corrector"
-                  },
-                  {
-                    "nombre": "Pumpkin"
-                  }
-                ]
-              },
-              {
-                "titulo": "Scar",
-                "items": [
-                  {
-                    "nombre": "Ash Dermis"
-                  },
-                  {
-                    "nombre": "Dark Dermis"
-                  },
-                  {
-                    "nombre": "Light Dermis"
-                  },
-                  {
-                    "nombre": "No Gray Dermis"
-                  },
-                  {
-                    "nombre": "Pink Dermis"
-                  },
-                  {
-                    "nombre": "Brown Dermis"
-                  }
-                ]
-              },
-              {
-                "titulo": "LUXE",
-                "items": [
-                  {
-                    "nombre": "Amelia Rose"
-                  },
-                  {
-                    "nombre": "Barely Brown"
-                  },
-                  {
-                    "nombre": "Berry"
-                  },
-                  {
-                    "nombre": "Black Umber"
-                  },
-                  {
-                    "nombre": "Blossom"
-                  },
-                  {
-                    "nombre": "Boudoir"
-                  },
-                  {
-                    "nombre": "Brown Suede"
-                  },
-                  {
-                    "nombre": "Cardinal"
-                  },
-                  {
-                    "nombre": "Cherry Red"
-                  },
-                  {
-                    "nombre": "Chestnut"
-                  },
-                  {
-                    "nombre": "Coffee"
-                  },
-                  {
-                    "nombre": "Cotton Candy"
-                  },
-                  {
-                    "nombre": "Cranberry"
-                  },
-                  {
-                    "nombre": "Dark Fig"
-                  },
-                  {
-                    "nombre": "Dark Java"
-                  },
-                  {
-                    "nombre": "Fig"
-                  },
-                  {
-                    "nombre": "Foxy Brown"
-                  },
-                  {
-                    "nombre": "Cherry Oak"
-                  },
-                  {
-                    "nombre": "Golden Hour"
-                  },
-                  {
-                    "nombre": "Green Eyes"
-                  },
-                  {
-                    "nombre": "Henna"
-                  },
-                  {
-                    "nombre": "Hot Pink"
-                  },
-                  {
-                    "nombre": "Java"
-                  },
-                  {
-                    "nombre": "Mahogany"
-                  },
-                  {
-                    "nombre": "Modified Black"
-                  },
-                  {
-                    "nombre": "Onyx"
-                  },
-                  {
-                    "nombre": "Orange Peel"
-                  },
-                  {
-                    "nombre": "Light Chestnut"
-                  },
-                  {
-                    "nombre": "Light Tan"
-                  },
-                  {
-                    "nombre": "Macchiato"
-                  },
-                  {
-                    "nombre": "Muted Orange"
-                  },
-                  {
-                    "nombre": "Peach Veil"
-                  },
-                  {
-                    "nombre": "Pecan Brown"
-                  },
-                  {
-                    "nombre": "Pink Gala"
-                  },
-                  {
-                    "nombre": "Pomegranate"
-                  },
-                  {
-                    "nombre": "Ready Ash"
-                  },
-                  {
-                    "nombre": "Ready Blonde"
-                  },
-                  {
-                    "nombre": "Ready Dark"
-                  },
-                  {
-                    "nombre": "Ready Darkest"
-                  },
-                  {
-                    "nombre": "Ready Medium"
-                  },
-                  {
-                    "nombre": "Ready Mod"
-                  },
-                  {
-                    "nombre": "Ready Set Go Premodified Set"
-                  },
-                  {
-                    "nombre": "Red Apple"
-                  },
-                  {
-                    "nombre": "Rose Royale"
-                  },
-                  {
-                    "nombre": "Rosewood"
-                  },
-                  {
-                    "nombre": "Saffron"
-                  },
-                  {
-                    "nombre": "Toasted Almond"
-                  },
-                  {
-                    "nombre": "True Copper"
-                  },
-                  {
-                    "nombre": "Victorian Rose"
-                  },
-                  {
-                    "nombre": "Vintage Maroon"
-                  },
-                  {
-                    "nombre": "Vivid Koral"
-                  },
-                  {
-                    "nombre": "Subdued Sienna"
-                  }
-                ]
-              },
-              {
-                "titulo": "Evenflo",
-                "items": [
-                  {
-                    "nombre": "Almond"
-                  },
-                  {
-                    "nombre": "Bare"
-                  },
-                  {
-                    "nombre": "Lulus Rose"
-                  },
-                  {
-                    "nombre": "Clay"
-                  },
-                  {
-                    "nombre": "Malbec"
-                  },
-                  {
-                    "nombre": "Malina"
-                  },
-                  {
-                    "nombre": "Pinker; modificadores Neutralizer"
-                  },
-                  {
-                    "nombre": "Colorizer"
-                  },
-                  {
-                    "nombre": "Illume"
                   }
                 ]
               }
@@ -4041,13 +2223,10 @@
               "url": "https://tinadavies.com/collections/perma-blend-pigments",
               "tipo": "oficial",
               "fecha": "2026-12-12"
-            }
+            },
+            "nota": "Pregunta por otros tonos"
           },
           "complementarios": [
-            {
-              "slug": "cartuchos-de-micropigmentacion-tina-davies",
-              "razon": "Cartucho para implantar el pigmento."
-            },
             {
               "slug": "hojas-de-microblading-tina-davies",
               "razon": "Para la técnica manual de cejas."
@@ -4067,13 +2246,14 @@
             "presentación"
           ],
           "presentaciones": [
-            "0.5 fl oz (indicado en Sunset)",
-            "Colecciones completas (I ❤️ INK Brow Collection, FADE, Envy, Lust)"
+            "0.5 fl oz por botella",
+            "Set I ❤️ INK (7 tonos de cejas)",
+            "Set Envy (6 tonos de labios)"
           ],
           "especificaciones": {},
           "detalles": [
-            "Cejas: I ❤️ INK, FADE y Sunset.",
-            "Labios: Envy y Lust."
+            "Cejas: los 7 tonos del set I ❤️ INK.",
+            "Labios: Nude, Cinnamon, Dusty Pink y Perfect Pink."
           ],
           "fuente": {
             "tipo": "marca",
@@ -4119,49 +2299,6 @@
                 ]
               },
               {
-                "titulo": "FADE",
-                "items": [
-                  {
-                    "nombre": "Light Warm Blonde"
-                  },
-                  {
-                    "nombre": "Light Neutral Blonde"
-                  },
-                  {
-                    "nombre": "Medium Warm Auburn"
-                  },
-                  {
-                    "nombre": "Medium Warm Brown"
-                  },
-                  {
-                    "nombre": "Medium Neutral Brown"
-                  },
-                  {
-                    "nombre": "Dark Warm Brown"
-                  },
-                  {
-                    "nombre": "Dark Neutral Brown"
-                  },
-                  {
-                    "nombre": "Deep Cool Brown"
-                  }
-                ]
-              },
-              {
-                "titulo": "Sunset",
-                "items": [
-                  {
-                    "nombre": "Sunset"
-                  },
-                  {
-                    "nombre": "Toffee"
-                  },
-                  {
-                    "nombre": "Autumn"
-                  }
-                ]
-              },
-              {
                 "titulo": "Envy",
                 "items": [
                   {
@@ -4171,16 +2308,7 @@
                     "nombre": "Dusty Pink"
                   },
                   {
-                    "nombre": "Magenta"
-                  },
-                  {
                     "nombre": "Nude"
-                  },
-                  {
-                    "nombre": "Pink Rose"
-                  },
-                  {
-                    "nombre": "Wine"
                   }
                 ]
               },
@@ -4188,22 +2316,7 @@
                 "titulo": "Lust",
                 "items": [
                   {
-                    "nombre": "Flame"
-                  },
-                  {
-                    "nombre": "Orange Coral"
-                  },
-                  {
-                    "nombre": "Peach"
-                  },
-                  {
                     "nombre": "Perfect Pink"
-                  },
-                  {
-                    "nombre": "Pink Coral"
-                  },
-                  {
-                    "nombre": "Soft Red"
                   }
                 ]
               }
@@ -4213,235 +2326,16 @@
               "url": "https://tinadavies.com/collections/tina-davies-pigments",
               "tipo": "oficial",
               "fecha": "2026-12-12"
-            }
+            },
+            "nota": "Pregunta por otros tonos"
           },
           "complementarios": [
-            {
-              "slug": "cartuchos-de-micropigmentacion-tina-davies",
-              "razon": "Misma marca; cartucho para implantar el pigmento."
-            },
             {
               "slug": "hojas-de-microblading-tina-davies",
               "razon": "Misma marca; para la técnica manual de cejas."
             }
           ],
           "foto": "img/productos/pigmentos-para-cejas-labios-y-delineado-tina-davies.webp"
-        },
-        {
-          "slug": "pigmentos-para-cejas-labios-y-delineado-li-pigments",
-          "nombre": "Li Pigments",
-          "tipo": "Pigmentos para cejas, labios y delineado",
-          "marca": "Li Pigments",
-          "estado": "parcial",
-          "descripcion": "Pigmentos Li Pigments para cejas, delineado y labios.",
-          "variantes": [
-            "tono",
-            "presentación"
-          ],
-          "presentaciones": [],
-          "especificaciones": {
-            "Gama": "Más de 200 pigmentos (cejas, delineado, labios, areola), según la marca"
-          },
-          "detalles": [
-            "Loaded®: tonos de cejas con base de agua.",
-            "Más de 200 pigmentos en la gama."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://www.lipigments.com/",
-                "tipo": "oficial"
-              },
-              {
-                "url": "https://www.lipigments.com/loaded-pigments/",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Tono",
-            "grupos": [
-              {
-                "titulo": "Cejas",
-                "items": [
-                  {
-                    "nombre": "Sandalwood"
-                  },
-                  {
-                    "nombre": "Hazelnut"
-                  },
-                  {
-                    "nombre": "Sahara"
-                  },
-                  {
-                    "nombre": "Breezy Blonde"
-                  },
-                  {
-                    "nombre": "Breve"
-                  },
-                  {
-                    "nombre": "Milk N' Honey"
-                  },
-                  {
-                    "nombre": "Crème Latte"
-                  },
-                  {
-                    "nombre": "Latte"
-                  },
-                  {
-                    "nombre": "Cappuccino"
-                  },
-                  {
-                    "nombre": "Tamarind"
-                  },
-                  {
-                    "nombre": "Mochaccino"
-                  },
-                  {
-                    "nombre": "Cashmere"
-                  },
-                  {
-                    "nombre": "Dark Toffee"
-                  },
-                  {
-                    "nombre": "Pecan"
-                  },
-                  {
-                    "nombre": "Eboni Express"
-                  },
-                  {
-                    "nombre": "Rich Brown"
-                  },
-                  {
-                    "nombre": "Teddy Bear Brown"
-                  },
-                  {
-                    "nombre": "Chocolate Cognac"
-                  },
-                  {
-                    "nombre": "Navajo Brown"
-                  },
-                  {
-                    "nombre": "Autumn Gold"
-                  },
-                  {
-                    "nombre": "Brown Café"
-                  },
-                  {
-                    "nombre": "Classic Brown"
-                  },
-                  {
-                    "nombre": "Fudge Brown"
-                  },
-                  {
-                    "nombre": "Chocolate Truffle"
-                  },
-                  {
-                    "nombre": "Espresso"
-                  },
-                  {
-                    "nombre": "Eclipse"
-                  },
-                  {
-                    "nombre": "Ebony Brown"
-                  },
-                  {
-                    "nombre": "Taupe"
-                  },
-                  {
-                    "nombre": "Eskimo Gray"
-                  },
-                  {
-                    "nombre": "Golden Honey"
-                  },
-                  {
-                    "nombre": "Beautiful Blonde"
-                  },
-                  {
-                    "nombre": "Auburn"
-                  },
-                  {
-                    "nombre": "Milk Chocolate"
-                  },
-                  {
-                    "nombre": "Butterscotch"
-                  }
-                ]
-              },
-              {
-                "titulo": "Modificadores/correctores",
-                "items": [
-                  {
-                    "nombre": "Yellow Gold"
-                  },
-                  {
-                    "nombre": "24 Carat Mod"
-                  },
-                  {
-                    "nombre": "Grey Vanish"
-                  },
-                  {
-                    "nombre": "Warm-It"
-                  },
-                  {
-                    "nombre": "Un-Grey"
-                  },
-                  {
-                    "nombre": "Caribbean Mod"
-                  },
-                  {
-                    "nombre": "Rum Raisin"
-                  },
-                  {
-                    "nombre": "Copper"
-                  },
-                  {
-                    "nombre": "Non-Violets"
-                  },
-                  {
-                    "nombre": "Purple Out"
-                  },
-                  {
-                    "nombre": "Lighten Up!"
-                  },
-                  {
-                    "nombre": "Tender Blonde"
-                  },
-                  {
-                    "nombre": "Yellow Olive Mod"
-                  },
-                  {
-                    "nombre": "Brow Mod"
-                  },
-                  {
-                    "nombre": "Olive Mod"
-                  },
-                  {
-                    "nombre": "Cool-It"
-                  }
-                ]
-              }
-            ],
-            "incompleta": true,
-            "fuente": {
-              "url": "https://cdn.shopify.com/s/files/1/0691/8216/1191/files/LI_Pigments_Quick_Reference_Eyebrow_Pigment_Guide_-_2.pdf?v=1690468906",
-              "tipo": "distribuidor",
-              "fecha": "2026-12-12"
-            }
-          },
-          "complementarios": [
-            {
-              "slug": "cartuchos-de-micropigmentacion-mast-pmu",
-              "razon": "Cartucho para implantar el pigmento."
-            },
-            {
-              "slug": "maquina-para-micropigmentacion-microbeau",
-              "razon": "Máquina para la técnica con cartucho."
-            }
-          ],
-          "foto": "img/productos/pigmentos-para-cejas-labios-y-delineado-li-pigments.webp"
         },
         {
           "slug": "hojas-de-microblading-tina-davies",
@@ -4522,195 +2416,6 @@
             }
           ],
           "foto": "img/productos/hojas-de-microblading-tina-davies.webp"
-        },
-        {
-          "slug": "maquina-para-micropigmentacion-microbeau",
-          "nombre": "Microbeau E.L.B., Flux Mini, Xion S y Bellar Air",
-          "tipo": "Máquina para micropigmentación",
-          "marca": "Microbeau",
-          "estado": "verificada",
-          "descripcion": "Máquinas de PMU Microbeau: E.L.B., Flux Mini, Xion S y Bellar Air.",
-          "variantes": [
-            "modelo"
-          ],
-          "modelos": [
-            "E.L.B.",
-            "Flux Mini",
-            "Xion S",
-            "Bellar Air"
-          ],
-          "presentaciones": [
-            "E.L.B.",
-            "Flux Mini",
-            "Xion S",
-            "Bellar Air"
-          ],
-          "especificaciones": {},
-          "detalles": [
-            "Cuatro modelos de PMU con y sin cable.",
-            "Carreras de 1.8 a 3.7 mm según modelo.",
-            "Bellar Air con Bluetooth (app Darklab)."
-          ],
-          "modelos_detalle": [
-            {
-              "modelo": "E.L.B.",
-              "especificaciones": {
-                "Carrera": "Ajustable 2.2–3.4 mm",
-                "Energía": "Inalámbrica o con cable RCA",
-                "Motor": "5.5 W",
-                "Voltaje": "4–12 V",
-                "Grip": "28–23 mm cónico",
-                "Peso": "128 g"
-              }
-            },
-            {
-              "modelo": "Flux Mini",
-              "especificaciones": {
-                "Carrera": "Fija 2.5 o 3.0 mm",
-                "Energía": "Inalámbrica",
-                "Motor": "2.21 W",
-                "Voltaje": "5–10 V",
-                "Grip": "26–19 mm cónico",
-                "Peso": "106 g"
-              }
-            },
-            {
-              "modelo": "Xion S",
-              "especificaciones": {
-                "Carrera": "Leva intercambiable 1.8 / 2.5 / 3.2 / 3.7 mm",
-                "Energía": "Con cable RCA",
-                "Motor": "5.5 W",
-                "Voltaje": "4–9.5 V DC",
-                "Grip": "26–20 mm cónico",
-                "Peso": "134 g"
-              }
-            },
-            {
-              "modelo": "Bellar Air",
-              "especificaciones": {
-                "Carrera": "Fija 2.1 o 3.0 mm",
-                "Energía": "Inalámbrica o con cable Mini DC",
-                "Motor": "3.07 W",
-                "Voltaje": "4–10 V",
-                "Grip": "26.5–16 mm cónico",
-                "Peso": "109.6 g",
-                "Bluetooth": "Sí, con app Darklab"
-              }
-            }
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://www.microbeau.com/pages/comparison",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Modelo",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "E.L.B."
-                  },
-                  {
-                    "nombre": "Flux Mini"
-                  },
-                  {
-                    "nombre": "Xion S"
-                  },
-                  {
-                    "nombre": "Bellar Air"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "cartuchos-de-micropigmentacion-mast-pmu",
-              "razon": "Cartuchos para la máquina; confirma compatibilidad al cotizar."
-            },
-            {
-              "slug": "pigmentos-para-cejas-labios-y-delineado-li-pigments",
-              "razon": "Pigmento para trabajar."
-            }
-          ],
-          "foto": "img/productos/maquina-para-micropigmentacion-microbeau.webp"
-        },
-        {
-          "slug": "maquina-para-micropigmentacion-bronc-pmu",
-          "nombre": "BRONC V4 Tattoo and PMU Lightweight Pen",
-          "tipo": "Máquina para micropigmentación",
-          "marca": "Bronc",
-          "estado": "verificada",
-          "descripcion": "BRONC V4, pen ligera de 79 g para PMU y tatuaje, con cable.",
-          "variantes": [
-            "carrera (3.2 o 3.5 mm)"
-          ],
-          "modelos": [
-            "V4"
-          ],
-          "presentaciones": [
-            "Carrera 3.2 mm o 3.5 mm"
-          ],
-          "especificaciones": {
-            "Carrera": "3.2 mm y 3.5 mm",
-            "Voltaje": "5.0–9.0 V",
-            "Voltaje recomendado": "5.0–6.5 V maquillaje; 7.0–9.0 V tatuaje",
-            "Material": "Aluminio anodizado",
-            "Conexión": "Cable jack",
-            "Medidas": "121 x 15–23 mm",
-            "Peso": "79 g (empaque 187 g)"
-          },
-          "detalles": [
-            "Pen ligera de 79 g para PMU y tatuaje.",
-            "Carrera de 3.2 o 3.5 mm.",
-            "Funciona con cable."
-          ],
-          "fuente": {
-            "tipo": "marca",
-            "fecha": "2026-12-12",
-            "urls": [
-              {
-                "url": "https://www.bronctattoo.com/products/bronc-pen-tattoo-makeup-machine",
-                "tipo": "oficial"
-              }
-            ]
-          },
-          "opciones": {
-            "etiqueta": "Carrera",
-            "grupos": [
-              {
-                "titulo": "",
-                "items": [
-                  {
-                    "nombre": "3.2 mm"
-                  },
-                  {
-                    "nombre": "3.5 mm"
-                  }
-                ]
-              }
-            ],
-            "incompleta": false
-          },
-          "complementarios": [
-            {
-              "slug": "cartuchos-de-micropigmentacion-biomaser",
-              "razon": "Cartuchos para la máquina; confirma compatibilidad al cotizar."
-            },
-            {
-              "slug": "pigmentos-para-cejas-labios-y-delineado-perma-blend",
-              "razon": "Pigmento para trabajar."
-            }
-          ],
-          "foto": "img/productos/maquina-para-micropigmentacion-bronc-pmu.webp"
         }
       ]
     }

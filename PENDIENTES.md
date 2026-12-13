@@ -96,3 +96,9 @@ Catálogo completo como página propia, ficha de producto, contacto, aviso de pr
 - Ink caps: falta foto de los tamaños #11 y #16 (hoy usan la foto del #9) y confirmar qué tamaños se van a surtir.
 - Redirecciones de `categoria/agujas/` y `categoria/cartuchos/` a `categoria/agujas-y-cartuchos/`: no se hicieron porque tocan la configuración de Netlify.
 
+
+## Pendientes v14 (13-dic-2026)
+
+- Camillas y estaciones: Notion marca las 2 camillas como «Sale»; siguen en el sitio hasta que Diego decida si la sección se queda.
+- Fotos por variante para las demás categorías (como Tintas): falta quién las consiga.
+- Las fotos de los 28 productos que salieron siguen en img/productos/ y en data/fotos_fuentes.json; se pueden borrar después.

@@ -3,6 +3,16 @@
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 Las versiones publicadas a producción (cuando existan) irán aquí; cada una equivale a 15 créditos en el plan Free. **Hasta ahora solo hay borradores en Netlify; ningún deploy de producción.**
 
+## 2026-12-13 · v14 recorte del catálogo (propuesta en PR, sin subir)
+
+- **Pedido:** Diego, 13-dic-2026: quedarse con lo fácil de conseguir con los proveedores de «Envíos a mayoristas» y de alta rotación, porque no hay presupuesto. La decisión por producto está en la página de Notion «Variantes por producto: revisar surtido».
+- **Productos:** de 71 quedan 43. Salen 28 productos marcados «Sale». Se quedan los marcados «Se queda» y «Por confirmar».
+- **Excepción:** las 2 camillas (TATSoul y ComfortSoul) salen en Notion, pero se quedan porque Diego pidió la sección «Camillas y estaciones» ese mismo día. Falta que él decida.
+- **PMU:** Perma Blend queda con 10 tonos y Tina Davies con 11, los de la lista de Notion. Li Pigments sale.
+- **Tintas:** sin cambios.
+- **Textos:** Aftercare ahora dice «Bálsamo y película segunda piel»; Desechables ya no muestra los íconos de aftercare ni de piel sintética.
+- **Pruebas:** `--check` OK; revisor de enlaces 54 páginas, 0 errores; flujo de la lista de cotización OK.
+
 ## 2026-12-13 · v13 secciones, ink caps y lista de cotización (propuesta en PR, sin subir)
 
 - **Pedido:** Diego, 13-dic-2026 (hora de Monterrey): juntar agujas y cartuchos en una sola sección; agregar las secciones «Camillas y estaciones» y «Aftercare»; subir las fotos pendientes; poder añadir varios productos para pedir una sola cotización; y en ink caps agregar los tamaños que hay.
