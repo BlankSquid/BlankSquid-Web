@@ -97,6 +97,11 @@ Catálogo completo como página propia, ficha de producto, contacto, aviso de pr
 - Redirecciones de `categoria/agujas/` y `categoria/cartuchos/` a `categoria/agujas-y-cartuchos/`: no se hicieron porque tocan la configuración de Netlify.
 
 
+## Pendientes v15 (13-dic-2026)
+
+- Sección «En Monterrey» del inicio: salió del menú, pero la sección sigue; falta que Diego diga si también se quita.
+- Página de Notion «Guía de estilo y reglas — Sitio web BlankSquid»: actualizar que ya se usa «carrito».
+
 ## Pendientes v14 (13-dic-2026)
 
 - Camillas y estaciones: Notion marca las 2 camillas como «Sale»; siguen en el sitio hasta que Diego decida si la sección se queda.

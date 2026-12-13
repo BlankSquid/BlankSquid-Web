@@ -715,7 +715,7 @@ def pagina_producto(c, p, cats, todos):
             </div>
           </fieldset>
           <a class="btn btn--primary btn-ig pp__cta" href="{DM}" rel="noopener" data-pedido>Pedir por Instagram</a>
-          <button class="btn btn--ghost-dark btn-ig" type="button" data-agregar data-slug="{ea(p['slug'])}">Agregar a mi cotización</button>
+          <button class="btn btn--ghost-dark btn-ig" type="button" data-agregar data-slug="{ea(p['slug'])}">Agregar al carrito</button>
           <p class="toast" role="status" aria-live="polite" data-toast hidden></p>
           <details class="texto-pedido" data-texto-wrap><summary>Ver el texto del pedido</summary><textarea readonly rows="6" data-texto aria-label="Texto del pedido">Hola BlankSquid, quiero pedir: {e(nombre_marca)}</textarea></details>
           </form>
@@ -744,7 +744,7 @@ def pagina_producto(c, p, cats, todos):
           <li>Pega el texto en el chat y envíalo.</li>
           <li>Te respondemos por el mismo chat con la cotización y la disponibilidad.</li>
         </ol>
-        <p class="pedido__nota">¿Quieres cotizar varios productos a la vez? Toca <strong>Agregar a mi cotización</strong> en cada uno y envía la lista completa desde <a class="enlace" href="{root}cotizacion/">Mi cotización</a>.</p>
+        <p class="pedido__nota">¿Quieres cotizar varios productos a la vez? Toca <strong>Agregar al carrito</strong> en cada uno y envía la lista completa desde <a class="enlace" href="{root}cotizacion/">tu carrito</a>.</p>
         <p class="pedido__nota">No hay pagos en línea: todo se cotiza y se confirma por mensaje.</p>
       </section>
 
@@ -772,8 +772,8 @@ def pagina_cotizacion():
     root = "../"
     cuerpo = f"""  <section class="pag-cab dark">
     <div class="wrap">
-      {migas(root, [("Inicio", root), ("Mi cotización", None)])}
-      <h1 class="pag-h1">Mi cotización</h1>
+      {migas(root, [("Inicio", root), ("Mi carrito", None)])}
+      <h1 class="pag-h1">Mi carrito</h1>
       <p class="intro">Junta aquí los productos que quieres cotizar y mándanos la lista completa en un solo mensaje por Instagram.</p>
     </div>
   </section>
@@ -781,7 +781,7 @@ def pagina_cotizacion():
   <section class="section light pag-lista">
     <div class="wrap">
       <div class="cot" data-cot>
-        <p class="cot__vacia" data-cot-vacia>Tu lista está vacía. Entra a un producto y toca <strong>Agregar a mi cotización</strong>.</p>
+        <p class="cot__vacia" data-cot-vacia>Tu carrito está vacío. Entra a un producto y toca <strong>Agregar al carrito</strong>.</p>
         <ul class="cot__lista" data-cot-lista hidden></ul>
         <div class="cot__acciones" data-cot-acciones hidden>
           <a class="btn btn--primary btn-ig" href="{DM}" rel="noopener" data-cot-enviar>Pedir cotización por Instagram</a>
@@ -794,7 +794,7 @@ def pagina_cotizacion():
       <section class="pedido" aria-labelledby="pedido-t">
         <h2 id="pedido-t" class="pedido__t">Cómo funciona</h2>
         <ol class="pedido__pasos">
-          <li>En cada producto elige la opción y la cantidad, y toca <strong>Agregar a mi cotización</strong>.</li>
+          <li>En cada producto elige la opción y la cantidad, y toca <strong>Agregar al carrito</strong>.</li>
           <li>Aquí revisa la lista: cambia cantidades o quita lo que no quieras.</li>
           <li>Toca <strong>Pedir cotización por Instagram</strong>: copiamos la lista y se abre el chat de @blanksquid.tats.</li>
           <li>Pega el texto en el chat y envíalo. Te respondemos con la cotización y la disponibilidad.</li>
@@ -806,10 +806,10 @@ def pagina_cotizacion():
       </div>
     </div>
   </section>"""
-    return pagina("Mi cotización", "Junta varios productos y pide tu cotización en un solo mensaje por Instagram. BlankSquid, Monterrey.", root, cuerpo, clase_body="pg-cotizacion")
+    return pagina("Mi carrito", "Junta varios productos y pide tu cotización en un solo mensaje por Instagram. BlankSquid, Monterrey.", root, cuerpo, clase_body="pg-cotizacion")
 
 
-PROHIBIDO_HTML = re.compile(r"\$|\bMXN\b|\bUSD\b|tentativ|\[DUDA|/workspace|\bSKU\b|Comprar ahora|carrito|\b\d(?:[.,]\d)? de 5\b|\bREACH\b", re.I)
+PROHIBIDO_HTML = re.compile(r"\$|\bMXN\b|\bUSD\b|tentativ|\[DUDA|/workspace|\bSKU\b|Comprar ahora|\b\d(?:[.,]\d)? de 5\b|\bREACH\b", re.I)
 
 
 def revisar_html_producto(rel, texto):
@@ -820,8 +820,8 @@ def revisar_html_producto(rel, texto):
     m = CLAIMS.search(vis)
     if m and not (VEGAN.fullmatch(m.group(0)) and "spirit" in rel):
         err(f"{rel} trae una afirmación sanitaria/regulatoria: {m.group(0)!r}")
-    if "Pedir por Instagram" not in texto or "Aún no hay opiniones" not in texto or "Agregar a mi cotización" not in texto:
-        err(f"{rel} no trae el botón «Pedir por Instagram», el de «Agregar a mi cotización» o el bloque de opiniones")
+    if "Pedir por Instagram" not in texto or "Aún no hay opiniones" not in texto or "Agregar al carrito" not in texto:
+        err(f"{rel} no trae el botón «Pedir por Instagram», el de «Agregar al carrito» o el bloque de opiniones")
 
 
 

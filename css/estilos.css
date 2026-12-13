@@ -665,7 +665,10 @@ html:has(.pg-producto) { scroll-padding-top: calc(var(--header-h) + 60px); }
 
 /* ================= Lista de cotización (13-dic-2026, decisión de Diego) =================
    Varios productos en un solo DM. Sin precios, pagos ni checkout. Reusa .btn, .toast, .texto-pedido y .pedido. */
-.cot-n { font-weight: 600; }
+.nav__cot { gap: 6px; }
+.nav__cot-icono { display: block; width: 46px; height: auto; }  /* 13-dic: ícono de Blank en carrito (dibujo de Diego) en lugar de «Mi cotización» */
+.cot-n { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--amarillo); color: var(--negro); font-size: 12px; font-weight: 700; line-height: 1; }
+.cot-n[hidden] { display: none; }
 .toast__a { color: var(--amarillo); text-decoration: underline; text-underline-offset: 3px; }
 .cot { margin-bottom: 40px; }
 .cot__vacia { font-size: 16px; line-height: 26px; padding: 20px 0; }

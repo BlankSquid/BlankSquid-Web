@@ -24,7 +24,7 @@
   function pintarContador() {
     var n = leer().length;
     document.querySelectorAll('[data-cot-n]').forEach(function (el) {
-      el.textContent = n ? ' (' + n + ')' : '';
+      el.textContent = n ? String(n) : '';
       el.hidden = !n;
     });
   }
@@ -68,7 +68,7 @@
 
   window.BSCotizacion = { agregar: agregar, leer: leer };
 
-  // ---------- Página «Mi cotización»
+  // ---------- Página «Mi carrito»
   var raiz = document.querySelector('[data-cot]');
   if (raiz) {
     var lista = raiz.querySelector('[data-cot-lista]');
@@ -136,7 +136,7 @@
       pintar();
     });
     raiz.querySelector('[data-cot-vaciar]').addEventListener('click', function () {
-      if (!window.confirm('¿Vaciar tu lista de cotización?')) return;
+      if (!window.confirm('¿Vaciar tu carrito?')) return;
       guardar([]);
       pintar();
     });

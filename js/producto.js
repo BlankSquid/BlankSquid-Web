@@ -1,5 +1,5 @@
 // Página de producto: tarjetas de variante (cambian la foto principal), cantidad y botón «Pedir por Instagram» (copia el texto y abre el DM).
-// «Agregar a mi cotización» guarda el producto en la lista de js/cotizacion.js (varios productos en un solo DM).
+// «Agregar al carrito» guarda el producto en la lista de js/cotizacion.js (varios productos en un solo DM).
 // Sin precios ni pagos. Si falla el portapapeles, deja el texto visible para copiarlo a mano.
 (function () {
   var f = document.querySelector('[data-compra]');
@@ -104,11 +104,11 @@
     toast.hidden = false;
     toast.textContent = '';
     if (ok) {
-      toast.appendChild(document.createTextNode('Agregado a tu cotización. '));
+      toast.appendChild(document.createTextNode('Agregado al carrito. '));
       var a = document.createElement('a');
       a.href = '../../cotizacion/';
       a.className = 'toast__a';
-      a.textContent = 'Ver mi cotización';
+      a.textContent = 'Ver carrito';
       toast.appendChild(a);
     } else {
       toast.textContent = 'Tu navegador no deja guardar la lista: usa «Pedir por Instagram».';

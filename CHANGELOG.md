@@ -3,6 +3,14 @@
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 Las versiones publicadas a producción (cuando existan) irán aquí; cada una equivale a 15 créditos en el plan Free. **Hasta ahora solo hay borradores en Netlify; ningún deploy de producción.**
 
+## 2026-12-13 · v15 carrito con ícono de Blank (propuesta en PR, sin subir)
+
+- **Pedido:** Diego, 13-dic-2026.
+- **Menú:** «Mi cotización» pasa a ser un ícono de Blank manejando un carrito (dibujo de Diego) con el número de productos en una pastilla amarilla. Sale el enlace «En Monterrey» (la sección del inicio se queda).
+- **Productos:** el botón dice «Agregar al carrito»; el aviso dice «Agregado al carrito» y «Ver carrito». La página `cotizacion/` se llama «Mi carrito».
+- **BlInk:** sale «Leer el guion» del cartón.
+- **Generador:** «carrito» ya no está prohibido; la revisión pide «Agregar al carrito» en cada producto.
+
 ## 2026-12-13 · v14 recorte del catálogo (propuesta en PR, sin subir)
 
 - **Pedido:** Diego, 13-dic-2026: quedarse con lo fácil de conseguir con los proveedores de «Envíos a mayoristas» y de alta rotación, porque no hay presupuesto. La decisión por producto está en la página de Notion «Variantes por producto: revisar surtido».
