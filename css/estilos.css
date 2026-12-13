@@ -79,25 +79,29 @@ a { color: inherit; }
 @media (min-width: 768px) { .btn-row { flex-direction: row; flex-wrap: wrap; gap: 16px; margin-top: 40px; } }
 
 /* ---------- Encabezado ---------- */
-.header { position: sticky; top: 0; z-index: 50; background: var(--negro); color: var(--blanco); border-bottom: 1px solid var(--grafito); --focus: var(--lila); }
+.header { position: sticky; top: 0; z-index: 50; background: var(--negro); color: var(--blanco); border-bottom: 1px solid var(--negro); --focus: var(--amarillo); }
+/* 13-dic (Diego): más amarillo y morado en la barra de arriba: franja de marca abajo (como la del inicio), botón de menú amarillo y enlaces con subrayado morado */
+.header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 6px; background: linear-gradient(110deg, var(--morado) 0 76%, var(--negro) 76% 77.5%, var(--amarillo) 77.5% 100%); pointer-events: none; }
 .header__row { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); }
 .header__logo { display: block; padding: 0; }  /* área libre: 1/4 de la altura del logo (≈18 px) arriba y abajo */
 .header__logo img { width: 180px; height: auto; }  /* mínimo del kit: 180 px */
-.menu-btn { width: 48px; height: 48px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: transparent; border: 2px solid var(--blanco); border-radius: 4px; cursor: pointer; padding: 0; }
-.menu-btn span { display: block; width: 22px; height: 2px; background: var(--blanco); transition: transform .2s, opacity .2s; }
+.menu-btn { width: 48px; height: 48px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: transparent; border: 2px solid var(--amarillo); border-radius: 4px; cursor: pointer; padding: 0; }
+.menu-btn span { display: block; width: 22px; height: 2px; background: var(--amarillo); transition: transform .2s, opacity .2s; }
 .is-open .menu-btn span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
 .is-open .menu-btn span:nth-child(2) { opacity: 0; }
 .is-open .menu-btn span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 .nav { display: none; }
-.is-open .nav { display: block; position: absolute; left: 0; right: 0; top: var(--header-h); background: var(--negro); border-top: 1px solid var(--grafito); border-bottom: 4px solid var(--morado); padding: 8px var(--pad-x) 24px; }
+.is-open .nav { display: block; position: absolute; left: 0; right: 0; top: calc(var(--header-h) + 1px); background: var(--negro); border-top: 0; border-bottom: 4px solid var(--morado); padding: 8px var(--pad-x) 24px; }
 .nav__list a { display: flex; align-items: center; min-height: 52px; font-weight: 600; font-size: 18px; text-decoration: none; border-bottom: 1px solid var(--grafito); }
+.nav__list a:hover { color: var(--amarillo); }
 .nav__cta { width: 100%; margin-top: 20px; min-height: 56px; font-size: 16px; }
 @media (min-width: 1120px) {
   .menu-btn { display: none; }
   .nav, .is-open .nav { display: flex; position: static; align-items: center; gap: 24px; padding: 0; border: 0; background: none; }
   .nav__list { display: flex; gap: 4px; }  /* 13-dic: 24/4 px (antes 32/8) para que quepa «Mi cotización» a 1120 px */
   .nav__list a { min-height: 44px; padding: 0 12px; font-size: 15px; border: 0; border-bottom: 2px solid transparent; }
-  .nav__list a:hover { border-bottom-color: var(--lila); color: var(--lila); }
+  .nav__list a:hover { border-bottom-color: var(--morado); color: var(--amarillo); }
+  .nav__list a { border-bottom-width: 3px; }
   .nav__cta { width: auto; margin: 0; min-height: 48px; font-size: 15px; }
 }
 

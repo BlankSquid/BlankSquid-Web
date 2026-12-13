@@ -10,6 +10,7 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 - **Productos:** el botón dice «Agregar al carrito»; el aviso dice «Agregado al carrito» y «Ver carrito». La página `cotizacion/` se llama «Mi carrito».
 - **BlInk:** sale «Leer el guion» del cartón.
 - **Inicio (07:50):** la portada es más corta (Blank chico junto al título) para que el catálogo se vea apenas abre la página. Orden nuevo: Inicio, Catálogo, BlInk, Redes y al final «Quiénes somos» (antes «Qué es», ancla `#quienes-somos`). El menú sigue el mismo orden.
+- **Barra de arriba (08:05):** más amarillo y morado: franja morada y amarilla abajo (la misma del inicio), botón de menú en amarillo y enlaces que se ponen amarillos con subrayado morado al pasar el dedo o el mouse.
 - **Generador:** «carrito» ya no está prohibido; la revisión pide «Agregar al carrito» en cada producto.
 
 ## 2026-12-13 · v14 recorte del catálogo (propuesta en PR, sin subir)
