@@ -6,6 +6,12 @@
 - **Decisión:** Portada con menos espacio y Blank chico a la derecha del título en celular; catálogo justo después. Orden de secciones y menú: Inicio, Catálogo, BlInk, Redes, Quiénes somos. El ancla cambia de `#que-es` a `#quienes-somos`. El texto de la sección no cambia.
 - **Quién:** Diego (pedido), propuesta en el PR sin publicar.
 
+## 2026-12-13 · «Encuentra a Blank» con X e íconos, y carrito con miniaturas
+
+- **Contexto:** Diego pidió (13-dic-2026, 09:03): en «Encuentra a Blank» cambiar el texto por «Pasa a saludar a Blank y manda DM para cotizar», agregar X, poner un ícono de cada red junto a su nombre y cambiar el dibujo de Blank por uno nuevo (Blank con el celular) con el contorno limpio. En el carrito, una línea morada entre productos y una miniatura junto al nombre. A las 09:05 dijo que no hace falta mostrar el usuario de cada red, solo que cada enlace lleve a su red; confirmó que Facebook es @blanksquid.tats.
+- **Decisión:** Redes: Instagram, Facebook y TikTok van a @blanksquid.tats y X a @BlankSquidtats (x.com/BlankSquidtats). Los íconos son SVG sencillos dibujados en el sitio (sin librerías ni CDN), en el color del texto. El dibujo nuevo es `img/ilustraciones/blank-celular.webp`: se le quitó el halo gris del fondo y se rehízo el contorno negro parejo. Carrito: línea morada de 2 px entre productos y miniatura de 64 px (foto del producto, la de la variante elegida si existe, o el ícono de la categoría si no hay foto); las rutas salen del generador en un bloque JSON de la página `cotizacion/`.
+- **Quién:** Diego (pedido y dibujo), propuesta en el PR sin publicar.
+
 ## 2026-12-13 · «Que comience el juego», «Caja de juguetes» y carrito vacío con Blank
 
 - **Contexto:** Diego pidió (13-dic-2026, 08:36): cambiar «Cotiza por DM» por «Que comience el juego» y que lleve a la sección de productos en vez de Instagram; cambiar «Qué puedes cotizar» por «Caja de juguetes» con el texto «Todo artista tiene sus juguetes favoritos. Encuentra los tuyos»; y en el carrito vacío poner su dibujo al centro con «¿Tú qué haces aquí? ¡Regresa a la tienda!» abajo.

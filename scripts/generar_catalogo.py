@@ -766,7 +766,23 @@ def pagina_producto(c, p, cats, todos):
     return pagina(nombre_marca, desc, root, cuerpo, js_extra="js/producto.js", clase_body="pg-producto")
 
 
-def pagina_cotizacion():
+def minis_carrito(cats, root):
+    """Miniatura de cada producto para el carrito (Diego, 13-dic-2026): foto chica del producto o, si no
+    tiene, el ícono de su categoría; y la foto de cada variante cuando existe. Va como JSON en la página."""
+    mapa = {}
+    for c in cats:
+        for p in c["productos"]:
+            info = FOTOS_FUENTES.get(p["slug"])
+            src = info["mini"] if info and p.get("foto") else icono_rel(c)
+            item = {"src": root + src if src else "", "foto": bool(info and p.get("foto"))}
+            var = {n: root + v["mini"] for n, v in VARIANTES_FUENTES.get(p["slug"], {}).items() if v.get("mini")}
+            if var:
+                item["v"] = var
+            mapa[p["slug"]] = item
+    return json.dumps(mapa, ensure_ascii=False, separators=(",", ":"), sort_keys=True).replace("<", "\\u003c")
+
+
+def pagina_cotizacion(cats):
     """Lista de cotización: el cliente junta varios productos y manda un solo mensaje por Instagram.
     La lista vive solo en el navegador del cliente (localStorage); sin precios, pagos ni checkout."""
     root = "../"
@@ -781,6 +797,7 @@ def pagina_cotizacion():
   <section class="section light pag-lista">
     <div class="wrap">
       <div class="cot" data-cot>
+        <script type="application/json" data-cot-minis>{minis_carrito(cats, root)}</script>
         <div class="cot__vacia" data-cot-vacia>
           <img class="cot__vacia-img" src="{root}img/ilustraciones/carrito-vacio.webp" width="640" height="604" decoding="async" alt="Blank sentado en el baño leyendo el periódico">
           <p class="cot__vacia-t">¿Tú qué haces aquí? ¡Regresa a la tienda!</p>
@@ -850,7 +867,7 @@ def construir(datos):
             rel = f"producto/{p['slug']}/index.html"
             archivos[rel] = pagina_producto(c, p, cats, todos)
             revisar_html_producto(rel, archivos[rel])
-    archivos["cotizacion/index.html"] = pagina_cotizacion()
+    archivos["cotizacion/index.html"] = pagina_cotizacion(cats)
     return cats, archivos
 
 

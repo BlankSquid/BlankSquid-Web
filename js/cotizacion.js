@@ -77,6 +77,15 @@
     var area = raiz.querySelector('[data-cot-texto]');
     var wrap = raiz.querySelector('[data-cot-texto-wrap]');
     var toast = raiz.querySelector('[data-cot-toast]');
+    // Miniaturas (Diego, 13-dic-2026): foto del producto o de la variante elegida; si no hay, el ícono de la categoría.
+    var minis = {};
+    try { minis = JSON.parse((raiz.querySelector('[data-cot-minis]') || {}).textContent || '{}') || {}; } catch (e) { minis = {}; }
+    var miniDe = function (x) {
+      var m = minis[x.slug];
+      if (!m) return null;
+      var v = m.v && x.opcion ? m.v[x.opcion] : '';
+      return { src: v || m.src, foto: !!(v || m.foto) };
+    };
 
     var pintar = function () {
       var l = leer();
@@ -84,6 +93,16 @@
       l.forEach(function (x, i) {
         var li = document.createElement('li');
         li.className = 'cot__item';
+        var prod = document.createElement('div');
+        prod.className = 'cot__prod';
+        var mi = miniDe(x);
+        if (mi && mi.src) {
+          var img = document.createElement('img');
+          img.className = 'cot__mini' + (mi.foto ? '' : ' cot__mini--icono');
+          img.src = mi.src; img.alt = ''; img.width = 64; img.height = 64;
+          img.loading = 'lazy'; img.decoding = 'async';
+          prod.appendChild(img);
+        }
         var info = document.createElement('div');
         info.className = 'cot__info';
         var n = document.createElement(x.url ? 'a' : 'span');
@@ -93,7 +112,8 @@
         info.appendChild(n);
         if (x.marca) { var m = document.createElement('span'); m.className = 'cot__m'; m.textContent = x.marca; info.appendChild(m); }
         if (x.etiqueta) { var o = document.createElement('span'); o.className = 'cot__o'; o.textContent = x.etiqueta + ': ' + (x.opcion || 'por definir'); info.appendChild(o); }
-        li.appendChild(info);
+        prod.appendChild(info);
+        li.appendChild(prod);
         var ctl = document.createElement('div');
         ctl.className = 'cot__ctl';
         var lab = document.createElement('label');
