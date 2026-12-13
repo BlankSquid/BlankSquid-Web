@@ -24,24 +24,26 @@
     <nav class="nav" id="nav" aria-label="Secciones del inicio">
       <ul class="nav__list">
         <li><a href="../../#inicio">Inicio</a></li>
-        <li><a href="../../#que-es">Qué es</a></li>
         <li><a href="../../#catalogo">Catálogo</a></li>
         <li><a href="../../blink/">BlInk</a></li>
-        <li><a href="../../#en-monterrey">En Monterrey</a></li>
         <li><a href="../../#redes">Redes</a></li>
+        <li><a href="../../#quienes-somos">Quiénes somos</a></li>
       </ul>
-      <a class="btn btn--primary btn--sm nav__cta" href="https://ig.me/m/blanksquid.tats" rel="noopener">Cotiza por DM</a>
+      <a class="btn btn--primary btn--sm nav__cta" href="../../#catalogo">Que comience el juego</a>
     </nav>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="header__acciones">
+      <a class="nav__cot" href="../../cotizacion/"><img class="nav__cot-icono" src="../../img/iconos/carrito-blank.webp" alt="" width="55" height="48"><span class="visually-hidden">Carrito</span><span class="cot-n" data-cot-n hidden></span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
 <main id="contenido">
   <section class="section light pp-sec" id="arriba">
     <div class="wrap">
-      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="../../">Inicio</a></li><li><a href="../../#catalogo">Catálogo</a></li><li><a href="../../categoria/cartuchos/">Cartuchos</a></li><li><span aria-current="page">KWADRON Cartridge System</span></li></ol></nav>
+      <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="../../">Inicio</a></li><li><a href="../../#catalogo">Catálogo</a></li><li><a href="../../categoria/agujas-y-cartuchos/">Agujas y cartuchos</a></li><li><span aria-current="page">KWADRON Cartridge System</span></li></ol></nav>
     </div>
     <nav class="tabs" aria-label="Secciones del producto">
       <div class="wrap tabs__row">
@@ -59,12 +61,12 @@
           <ul class="pp-galeria__mini" hidden></ul>
         </div>
         <div class="pp__info">
-          <p class="pp__cat"><a href="../../categoria/cartuchos/">Cartuchos</a> <span class="pp__tipo">· Cartuchos para tatuar</span></p>
+          <p class="pp__cat"><a href="../../categoria/agujas-y-cartuchos/">Agujas y cartuchos</a> <span class="pp__tipo">· Cartuchos para tatuar</span></p>
           <h1 class="pp__h1">KWADRON Cartridge System</h1>
           <p class="pp__marca"><span>Marca:</span> Kwadron</p>
           <p class="pp__desc">Cartuchos del KWADRON Cartridge System para máquinas de cartucho. Dinos configuración y calibre y te cotizamos.</p>
           
-          <form class="compra" data-compra data-nombre="KWADRON Cartridge System" data-marca="Kwadron" data-etiqueta="" data-indica="configuración (por ejemplo TRL, ERL, RSMT o RLLT), calibre" onsubmit="return false">
+          <form class="compra" data-compra data-slug="cartuchos-para-tatuar-kwadron" data-nombre="KWADRON Cartridge System" data-marca="Kwadron" data-etiqueta="" data-indica="configuración (por ejemplo TRL, ERL, RSMT o RLLT), calibre" onsubmit="return false">
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">
@@ -75,14 +77,15 @@
             </div>
           </fieldset>
           <a class="btn btn--primary btn-ig pp__cta" href="https://ig.me/m/blanksquid.tats" rel="noopener" data-pedido>Pedir por Instagram</a>
+          <button class="btn btn--ghost-dark btn-ig" type="button" data-agregar data-slug="cartuchos-para-tatuar-kwadron">Agregar al carrito</button>
           <p class="toast" role="status" aria-live="polite" data-toast hidden></p>
           <details class="texto-pedido" data-texto-wrap><summary>Ver el texto del pedido</summary><textarea readonly rows="6" data-texto aria-label="Texto del pedido">Hola BlankSquid, quiero pedir: KWADRON Cartridge System · Kwadron</textarea></details>
           </form>
         </div>
       </div>
-      <nav class="prevsig" aria-label="Otros productos de Cartuchos">
-        <a class="prevsig__a" href="../../producto/cartuchos-para-tatuar-dragonhawk-mast/" rel="prev"><span class="prevsig__f" aria-hidden="true">←</span><span><span class="prevsig__l">Anterior</span><span class="prevsig__n">Mast Tattoo Cartridge Needles</span></span></a>
-        <a class="prevsig__a prevsig__a--sig" href="../../producto/cartuchos-craft-cheyenne/" rel="next"><span><span class="prevsig__l">Siguiente</span><span class="prevsig__n">Cheyenne Craft Cartridges</span></span><span class="prevsig__f" aria-hidden="true">→</span></a>
+      <nav class="prevsig" aria-label="Otros productos de Agujas y cartuchos">
+        <a class="prevsig__a" href="../../producto/agujas-de-barra-dragonhawk/" rel="prev"><span class="prevsig__f" aria-hidden="true">←</span><span><span class="prevsig__l">Anterior</span><span class="prevsig__n">Dragonhawk Tattoo Needles</span></span></a>
+        <a class="prevsig__a prevsig__a--sig" href="../../producto/cartuchos-safety-cheyenne/" rel="next"><span><span class="prevsig__l">Siguiente</span><span class="prevsig__n">Cheyenne Safety Cartridges</span></span><span class="prevsig__f" aria-hidden="true">→</span></a>
       </nav>
       <section class="bloque" aria-labelledby="juntos-t">
         <h2 id="juntos-t" class="bloque__t">Comprados juntos habitualmente</h2>
@@ -96,7 +99,7 @@
         <table class="tabla tabla--dest"><tbody><tr><th scope="row">Marca</th><td>Kwadron</td></tr><tr><th scope="row">Tipo</th><td>Cartuchos para tatuar</td></tr><tr><th scope="row">Presentación</th><td>Por pieza<br>Calibres vistos: 0.30 mm y 0.35 mm</td></tr><tr><th scope="row">Al pedir, indica</th><td>configuración (por ejemplo TRL, ERL, RSMT o RLLT), calibre</td></tr></tbody></table>
         <h3 class="pp__sub">Acerca de este producto</h3><ul class="pp__lista"><li>Sistema de cartuchos de la marca polaca Kwadron.</li><li>Configuraciones con nombre propio de la marca (Turbo, Empty, Medium Taper, Long Taper).</li></ul><details class="mas"><summary><span class="mas__a">Ver más</span><span class="mas__c">Ver menos</span></summary><ul class="pp__lista"><li>Se cotiza por configuración y calibre.</li></ul></details>
         <details class="acor"><summary>Especificaciones del producto</summary><div class="acor__c"><table class="tabla"><tbody><tr><th scope="row">Calibres vistos</th><td>0.30 mm, 0.35 mm</td></tr><tr><th scope="row">Ejemplos de configuración</th><td>TRL (Turbo Round Liner), ERL (Empty Round Liner), RSMT (Round Shader Medium Taper), RLLT (Whip Shading)</td></tr></tbody></table></div></details>
-        <details class="acor"><summary>Detalles adicionales</summary><div class="acor__c"><h3 class="pp__sub">Presentaciones</h3><ul class="pp__lista"><li>Por pieza</li><li>Calibres vistos: 0.30 mm y 0.35 mm</li></ul><h3 class="pp__sub">Categoría</h3><p><a class="enlace" href="../../categoria/cartuchos/">Cartuchos</a></p></div></details>
+        <details class="acor"><summary>Detalles adicionales</summary><div class="acor__c"><h3 class="pp__sub">Presentaciones</h3><ul class="pp__lista"><li>Por pieza</li><li>Calibres vistos: 0.30 mm y 0.35 mm</li></ul><h3 class="pp__sub">Categoría</h3><p><a class="enlace" href="../../categoria/agujas-y-cartuchos/">Agujas y cartuchos</a></p></div></details>
         <p class="fuente">Fuente: Kwadron (sitio oficial): <a href="https://www.kwadron.pl/" rel="noopener nofollow">kwadron.pl</a>. Consultado el 12-dic-2026.</p>
       </section>
 
@@ -108,6 +111,7 @@
           <li>Pega el texto en el chat y envíalo.</li>
           <li>Te respondemos por el mismo chat con la cotización y la disponibilidad.</li>
         </ol>
+        <p class="pedido__nota">¿Quieres cotizar varios productos a la vez? Toca <strong>Agregar al carrito</strong> en cada uno y envía la lista completa desde <a class="enlace" href="../../cotizacion/">tu carrito</a>.</p>
         <p class="pedido__nota">No hay pagos en línea: todo se cotiza y se confirma por mensaje.</p>
       </section>
 
@@ -122,10 +126,10 @@
 
       <section class="bloque" aria-labelledby="similares-t">
         <h2 id="similares-t" class="bloque__t">Productos similares</h2>
-        <ul class="tira"><li><a class="mini" href="../../producto/cartuchos-craft-cheyenne/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/cartuchos-craft-cheyenne.webp" alt="Cheyenne Craft Cartridges Cheyenne" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Cheyenne Craft Cartridges</span><span class="mini__m">Cheyenne</span></a></li><li><a class="mini" href="../../producto/cartuchos-safety-cheyenne/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/cartuchos-safety-cheyenne.webp" alt="Cheyenne Safety Cartridges Cheyenne" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Cheyenne Safety Cartridges</span><span class="mini__m">Cheyenne</span></a></li><li><a class="mini" href="../../producto/cartuchos-para-tatuar-bishop-da-vinci/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/cartuchos-para-tatuar-bishop-da-vinci.webp" alt="Cartuchos para tatuar Bishop Da Vinci" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Cartuchos para tatuar</span><span class="mini__m">Bishop Da Vinci</span></a></li><li><a class="mini" href="../../producto/cartuchos-para-tatuar-emalla/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/cartuchos-para-tatuar-emalla.webp" alt="EMALLA Tattoo Cartridge Needles Emalla" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">EMALLA Tattoo Cartridge Needles</span><span class="mini__m">Emalla</span></a></li><li><a class="mini" href="../../producto/cartuchos-para-tatuar-empire/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/cartuchos-para-tatuar-empire.webp" alt="Cartuchos para tatuar Empire" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Cartuchos para tatuar</span><span class="mini__m">Empire</span></a></li><li><a class="mini" href="../../producto/cartuchos-para-tatuar-dragonhawk-mast/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/cartuchos-para-tatuar-dragonhawk-mast.webp" alt="Mast Tattoo Cartridge Needles Mast (Dragonhawk)" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Mast Tattoo Cartridge Needles</span><span class="mini__m">Mast (Dragonhawk)</span></a></li></ul>
+        <ul class="tira"><li><a class="mini" href="../../producto/cartuchos-safety-cheyenne/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/cartuchos-safety-cheyenne.webp" alt="Cheyenne Safety Cartridges Cheyenne" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Cheyenne Safety Cartridges</span><span class="mini__m">Cheyenne</span></a></li><li><a class="mini" href="../../producto/cartuchos-para-tatuar-empire/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/cartuchos-para-tatuar-empire.webp" alt="Cartuchos para tatuar Empire" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Cartuchos para tatuar</span><span class="mini__m">Empire</span></a></li><li><a class="mini" href="../../producto/cartuchos-para-tatuar-dragonhawk-mast/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/cartuchos-para-tatuar-dragonhawk-mast.webp" alt="Mast Tattoo Cartridge Needles Mast (Dragonhawk)" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Mast Tattoo Cartridge Needles</span><span class="mini__m">Mast (Dragonhawk)</span></a></li><li><a class="mini" href="../../producto/agujas-de-barra-dragonhawk/"><span class="mini__img"><img class="mini__foto" src="../../img/productos/mini/agujas-de-barra-dragonhawk.webp" alt="Dragonhawk Tattoo Needles Dragonhawk" width="400" height="400" loading="lazy" decoding="async"></span><span class="mini__n">Dragonhawk Tattoo Needles</span><span class="mini__m">Dragonhawk</span></a></li></ul>
       </section>
 
-      <p class="pag-volver"><a class="btn btn--ghost-dark" href="../../categoria/cartuchos/">← Ver todos los de Cartuchos</a></p>
+      <p class="pag-volver"><a class="btn btn--ghost-dark" href="../../categoria/agujas-y-cartuchos/">← Ver todos los de Agujas y cartuchos</a></p>
     </div>
   </section>
 </main>
@@ -136,7 +140,7 @@
     <div class="footer__info">
       <p class="footer__brand">BlankSquid · The Artists' Toy Shop</p>
       <p class="footer__place">Monterrey, N.L.</p>
-      <a class="btn btn--primary" href="https://ig.me/m/blanksquid.tats" rel="noopener">Cotiza por DM</a>
+      <a class="btn btn--primary" href="../../#catalogo">Que comience el juego</a>
     </div>
     <ul class="footer__social">
       <li><a href="https://www.instagram.com/blanksquid.tats/" rel="me noopener">Instagram</a></li>
@@ -151,6 +155,7 @@
 </footer>
 
 <script src="../../js/menu.js" defer></script>
+<script src="../../js/cotizacion.js" defer></script>
 <script src="../../js/producto.js" defer></script>
 </body>
 </html>

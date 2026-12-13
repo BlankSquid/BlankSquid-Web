@@ -8,7 +8,7 @@ El sitio debe verse como un solo trabajo, hecho por una sola mano. Para eso:
 
 1. **Reusa las clases y variables CSS que ya existen.** Antes de escribir CSS nuevo, busca si ya hay una clase que haga eso.
 2. **Nada de fuentes, colores ni frameworks nuevos.** Solo las variables de `:root` y las dos familias de `fonts/`. Sin Tailwind, Bootstrap, Google Fonts ni ningún CDN externo.
-3. **Sin paso de build.** HTML + CSS propio y poquísimo JS (`js/menu.js` para el menú y `js/producto.js` para la página de producto). No agregues librerías.
+3. **Sin paso de build.** HTML + CSS propio y poquísimo JS (`js/menu.js` para el menú, `js/producto.js` para la página de producto y `js/cotizacion.js` para la lista de cotización). No agregues librerías.
 4. **Sin analítica, píxeles, cookies ni scripts de terceros** en esta versión.
 5. **Mobile first.** El CSS base es para celular; lo demás va en `@media (min-width: …)`.
 6. **Prueba a 390 px (celular) y 1440 px (monitor)** antes de proponer un cambio. Revisa también que no haya desbordamiento horizontal.
@@ -193,7 +193,11 @@ En celular las tarjetas de variante se deslizan en horizontal; desde 768 px se a
   </form>
 </div>
 ```
-«Pedir por Instagram» copia el texto del pedido, muestra «Texto copiado, pégalo en el chat» y abre el DM. No cambies los atributos `data-*`: el JS depende de ellos.
+«Pedir por Instagram» copia el texto del pedido, muestra «Texto copiado, pégalo en el chat» y abre el DM. Debajo va «Agregar a mi cotización» (`.btn--ghost-dark .btn-ig`, `data-agregar`), que guarda producto, opción y cantidad en la lista de cotización. No cambies los atributos `data-*`: el JS depende de ellos.
+
+### Lista de cotización (`cotizacion/index.html`, la escribe el generador)
+
+Enlace «Mi cotización» en el menú (`.nav__cot`, con contador `[data-cot-n]`). La página usa `.pag-cab`, `.cot` (lista con cantidad editable y «Quitar»), «Pedir cotización por Instagram» (`.btn--primary .btn-ig`), «Vaciar lista» (`.btn--ghost-dark`), `.toast`, `.texto-pedido` y el bloque `.pedido` con los pasos. Toda la lógica está en `js/cotizacion.js`, que se carga en todas las páginas.
 
 **Anterior / siguiente:**
 ```html
@@ -279,7 +283,8 @@ Logo del pie: 300 px (mínimo del kit), con `max-width: 100%`.
 
 - Español mexicano informal, de tú, directo.
 - **Precios:** Diego aprobó (12-dic-2026) que el sitio lleve precios. Muestra **solo precios que Diego dé o apruebe**; **nunca inventes ni estimes precios**. Mientras un precio no exista, no lo pongas. Nota técnica: hoy `scripts/generar_catalogo.py` todavía rechaza precios (`--check` falla si hay un campo `precio` o un texto con `$`, MXN o USD); para mostrar precios primero hay que ajustar el generador, y eso no se hace sin encargo.
-- **Sin SKU.** Sin carrito, sin «Comprar ahora», sin pagos en línea ni checkout (los pagos en línea siguen sin aprobar).
+- **Sin SKU.** Sin «Comprar ahora», sin pagos en línea ni checkout (los pagos en línea siguen sin aprobar).
+- **Lista de cotización (Diego, 13-dic-2026).** Diego pidió poder «añadir al carrito» para que el cliente pida la cotización de varios productos a la vez. Se hizo como **lista de cotización**, no como tienda: botón «Agregar al carrito» en cada producto, ícono de Blank manejando un carrito en el menú (en lugar de «Mi cotización»; dibujo de Diego, `img/iconos/carrito-blank.webp`) y página `cotizacion/` («Mi carrito») que copia la lista y abre el mismo DM de Instagram. Sin precios (hasta que Diego los dé), sin pagos y sin checkout. Diego pidió el 13-dic-2026 usar la palabra «carrito»; «Comprar ahora» sigue prohibido. La lista se guarda solo en el navegador del cliente (`localStorage`, clave `bsCotizacion`); no usa cookies ni manda datos a ningún servidor.
 - **Sin afirmaciones de salud, seguridad sanitaria ni regulatorias** sobre insumos de tatuaje (estéril, certificado, hipoalergénico, no tóxico, FDA, REACH, etc.).
 - **No inventes** especificaciones, reseñas, calificaciones, contactos, zonas de entrega ni textos legales. Si falta un dato: «Pregunta por detalles». La sección de opiniones se queda vacía.
 - **«Vegan» solo en productos Spirit** (como nombre de versión).
@@ -290,7 +295,7 @@ Logo del pie: 300 px (mínimo del kit), con `max-width: 100%`.
 ## 8. Flujo de trabajo
 
 1. **Qué se genera y qué no (verificado en el código):**
-   - `scripts/generar_catalogo.py` escribe el bloque del inicio entre `<!-- catalogo:inicio -->` y `<!-- catalogo:fin -->`, todas las páginas `categoria/<slug>/index.html` y `producto/<slug>/index.html`, y borra las páginas que ya no tienen datos. **No edites ese HTML a mano:** se pierde al regenerar y `--check` lo marca como desfasado.
+   - `scripts/generar_catalogo.py` escribe el bloque del inicio entre `<!-- catalogo:inicio -->` y `<!-- catalogo:fin -->`, todas las páginas `categoria/<slug>/index.html` y `producto/<slug>/index.html`, la página `cotizacion/index.html`, y borra las páginas que ya no tienen datos. **No edites ese HTML a mano:** se pierde al regenerar y `--check` lo marca como desfasado.
    - **No se generan:** el resto de `index.html` (encabezado, hero, secciones, pie), `blink/index.html` y `404.html`. Esos sí se editan a mano, con cuidado. El encabezado y el pie de todas las páginas se copian de `index.html`, así que un cambio ahí se propaga al regenerar.
 2. Para cambiar productos, textos de ficha, variantes o complementos: edita `data/catalogo.json` (campos permitidos: ver el encabezado del generador). Para cambiar la estructura o el marcado: edita la plantilla en el generador. Para estilos: `css/estilos.css`.
 3. Regenera: `python3 scripts/generar_catalogo.py`.

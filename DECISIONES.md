@@ -1,5 +1,29 @@
 # Decisiones — BlankSquid web
 
+## 2026-12-13 · Inicio más corto, catálogo arriba y «Quiénes somos» al final
+
+- **Contexto:** Diego pidió (13-dic-2026, 07:50) hacer más corta la portada, subir el catálogo para que se vea al abrir la página, dejar «Qué es» hasta abajo con el nombre «Quiénes somos» y aplicar lo mismo al menú.
+- **Decisión:** Portada con menos espacio y Blank chico a la derecha del título en celular; catálogo justo después. Orden de secciones y menú: Inicio, Catálogo, BlInk, Redes, Quiénes somos. El ancla cambia de `#que-es` a `#quienes-somos`. El texto de la sección no cambia.
+- **Quién:** Diego (pedido), propuesta en el PR sin publicar.
+
+## 2026-12-13 · «Encuentra a Blank» con X e íconos, y carrito con miniaturas
+
+- **Contexto:** Diego pidió (13-dic-2026, 09:03): en «Encuentra a Blank» cambiar el texto por «Pasa a saludar a Blank y manda DM para cotizar», agregar X, poner un ícono de cada red junto a su nombre y cambiar el dibujo de Blank por uno nuevo (Blank con el celular) con el contorno limpio. En el carrito, una línea morada entre productos y una miniatura junto al nombre. A las 09:05 dijo que no hace falta mostrar el usuario de cada red, solo que cada enlace lleve a su red; confirmó que Facebook es @blanksquid.tats.
+- **Decisión:** Redes: Instagram, Facebook y TikTok van a @blanksquid.tats y X a @BlankSquidtats (x.com/BlankSquidtats). Los íconos son SVG sencillos dibujados en el sitio (sin librerías ni CDN), en el color del texto. El dibujo nuevo es `img/ilustraciones/blank-celular.webp`: se le quitó el halo gris del fondo y se rehízo el contorno negro parejo. Carrito: línea morada de 2 px entre productos y miniatura de 64 px (foto del producto, la de la variante elegida si existe, o el ícono de la categoría si no hay foto); las rutas salen del generador en un bloque JSON de la página `cotizacion/`.
+- **Quién:** Diego (pedido y dibujo), propuesta en el PR sin publicar.
+
+## 2026-12-13 · «Que comience el juego», «Caja de juguetes» y carrito vacío con Blank
+
+- **Contexto:** Diego pidió (13-dic-2026, 08:36): cambiar «Cotiza por DM» por «Que comience el juego» y que lleve a la sección de productos en vez de Instagram; cambiar «Qué puedes cotizar» por «Caja de juguetes» con el texto «Todo artista tiene sus juguetes favoritos. Encuentra los tuyos»; y en el carrito vacío poner su dibujo al centro con «¿Tú qué haces aquí? ¡Regresa a la tienda!» abajo.
+- **Decisión:** «Que comience el juego» va en el encabezado, la portada y el pie, y lleva a `#catalogo` (en BlInk y en las páginas generadas lleva al catálogo del inicio). El botón «Cotiza por DM» junto a «¿No ves lo que buscas?» en cada categoría se queda con el DM, porque ahí sí es para escribirnos. Las descripciones para buscadores no cambian. El carrito vacío muestra el dibujo de Diego (Blank en el baño leyendo el periódico, `img/ilustraciones/carrito-vacio.webp`), el texto y un botón «Ir a la tienda».
+- **Quién:** Diego (pedido y dibujo), propuesta en el PR sin publicar.
+
+## 2026-12-13 · «Carrito» en lugar de «Mi cotización», menú sin «En Monterrey» y BlInk sin guion
+
+- **Contexto:** Diego pidió (13-dic-2026): quitar «Leer el guion» de BlInk, quitar «En Monterrey», cambiar «Mi cotización» por un ícono pequeño de Blank manejando un carrito de supermercado (mandó el dibujo) y cambiar «Agregar a mi cotización» por «Agregar al carrito».
+- **Decisión:** El menú lleva el ícono (en blanco sobre el encabezado negro, con el texto «Carrito» para lectores de pantalla y el número de productos en una pastilla amarilla). Botón «Agregar al carrito»; la página `cotizacion/` se llama «Mi carrito» y su botón sigue siendo «Pedir cotización por Instagram». El generador ya no rechaza la palabra «carrito». Después (13-dic, 07:40) Diego pidió quitar la sección «En Monterrey» por completo, también del inicio, y sacar el ícono del menú de 3 líneas para que quede a la izquierda del botón de menú y se vea siempre: el ícono vive en `.header__acciones`, fuera de `.nav`. Las clases `.mty` quedan sin uso en el CSS. Se quitó el bloque «Leer el guion» del cartón de BlInk.
+- **Quién:** Diego (pedido), propuesta en el PR sin publicar.
+
 ## 2026-11-26 · Carpeta del proyecto en `/workspace/projects/blanksquid-web/`
 
 - **Contexto:** El prompt de la página (`PROMPT_pagina_blanksquid.md`) pide entregar en `/workspace/knowledge/dexter/web-inicio-2026-11/`. El prompt de Dexter (`docs/dexter.md` §11.3) y el encargo de esta base local piden `/workspace/projects/blanksquid-web/`.
@@ -316,3 +340,10 @@ Auditorías que no llegan a 100:
 - **Precios:** la web sí llevará precios. Solo se muestran precios que Diego dé o apruebe; nunca inventados ni estimados.
 - **Pagos en línea:** siguen sin aprobar. Sin carrito, sin «Comprar ahora», sin checkout. Los botones siguen como están: «Cotiza por DM» y «Pedir por Instagram».
 - **Solo documentos:** se actualizaron GUIA_ESTILO.md, AGENTS.md y CLAUDE.md. El código, el catálogo y los comentarios del CSS no se tocaron. `scripts/generar_catalogo.py` todavía rechaza precios; habrá que ajustarlo cuando lleguen precios de Diego y haya encargo.
+
+## 2026-12-13: Diego pide secciones nuevas y poder cotizar varios productos a la vez
+- **Pedido (Diego, 13-dic):** juntar agujas y cartuchos; agregar «Camillas y estaciones» y «Aftercare»; subir las fotos pendientes; «agregar la opción de añadir al carrito para que los clientes puedan pedir las cotizaciones de varios productos al mismo tiempo»; tamaños de ink caps.
+- **Lista de cotización en vez de carrito de compra:** el pedido es para cotizar, no para pagar, así que se hizo una lista que termina en el mismo DM de Instagram. Sigue sin precios, pagos ni checkout. Diego dijo el 13-dic que los precios se publicarán después, cuando los tenga.
+- **Dónde se guarda:** en el navegador del cliente (localStorage). No es cookie, no se manda a ningún servidor y no hay scripts de terceros.
+- **Qué pasó a Aftercare:** jabón, bálsamos para después y películas segunda piel. El butter de proceso y la vaselina se quedan en Desechables (se usan durante la sesión).
+

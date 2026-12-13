@@ -3,6 +3,41 @@
 Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 Las versiones publicadas a producción (cuando existan) irán aquí; cada una equivale a 15 créditos en el plan Free. **Hasta ahora solo hay borradores en Netlify; ningún deploy de producción.**
 
+## 2026-12-13 · v15 carrito con ícono de Blank (propuesta en PR, sin subir)
+
+- **Pedido:** Diego, 13-dic-2026.
+- **Menú:** «Mi cotización» pasa a ser un ícono de Blank manejando un carrito (dibujo de Diego) con el número de productos en una pastilla amarilla. Sale «En Monterrey» del menú y del inicio (Diego pidió quitar la sección por completo). El ícono del carrito queda fuera del menú de 3 líneas, a su izquierda, visible siempre; en computadora va a la derecha de «Cotiza por DM».
+- **Productos:** el botón dice «Agregar al carrito»; el aviso dice «Agregado al carrito» y «Ver carrito». La página `cotizacion/` se llama «Mi carrito».
+- **BlInk:** sale «Leer el guion» del cartón.
+- **Inicio (07:50):** la portada es más corta (Blank chico junto al título) para que el catálogo se vea apenas abre la página. Orden nuevo: Inicio, Catálogo, BlInk, Redes y al final «Quiénes somos» (antes «Qué es», ancla `#quienes-somos`). El menú sigue el mismo orden.
+- **Barra de arriba (08:05):** más amarillo y morado: franja morada y amarilla abajo (la misma del inicio), botón de menú en amarillo y enlaces que se ponen amarillos con subrayado morado al pasar el dedo o el mouse.
+- **Textos y carrito vacío (08:36):** «Cotiza por DM» pasa a «Que comience el juego» y lleva al catálogo (el de «¿No ves lo que buscas?» sigue yendo al DM). «Qué puedes cotizar» pasa a «Caja de juguetes» con «Todo artista tiene sus juguetes favoritos. Encuentra los tuyos». El carrito vacío muestra el dibujo de Blank en el baño con «¿Tú qué haces aquí? ¡Regresa a la tienda!» y un botón «Ir a la tienda».
+- **Redes y carrito (09:05):** «Encuentra a Blank» dice «Pasa a saludar a Blank y manda DM para cotizar», suma X y lleva ícono en cada red (sin el usuario). Nuevo dibujo de Blank con el celular, con el contorno limpio. En el carrito, línea morada entre productos y miniatura junto a cada nombre.
+- **Ojo de Blank (16:51):** el ojo abierto de Blank con el celular ahora tiene blanco por dentro y la pupila como círculo negro. A las 18:21, con el visto bueno de Diego, la pupila queda grande, viendo hacia el celular y tapada en parte por él.
+- **Generador:** «carrito» ya no está prohibido; la revisión pide «Agregar al carrito» en cada producto.
+
+## 2026-12-13 · v14 recorte del catálogo (propuesta en PR, sin subir)
+
+- **Pedido:** Diego, 13-dic-2026: quedarse con lo fácil de conseguir con los proveedores de «Envíos a mayoristas» y de alta rotación, porque no hay presupuesto. La decisión por producto está en la página de Notion «Variantes por producto: revisar surtido».
+- **Productos:** de 71 quedan 43. Salen 28 productos marcados «Sale». Se quedan los marcados «Se queda» y «Por confirmar».
+- **Excepción:** las 2 camillas (TATSoul y ComfortSoul) salen en Notion, pero se quedan porque Diego pidió la sección «Camillas y estaciones» ese mismo día. Falta que él decida.
+- **PMU:** Perma Blend queda con 10 tonos y Tina Davies con 11, los de la lista de Notion. Li Pigments sale.
+- **Tintas:** sin cambios.
+- **Textos:** Aftercare ahora dice «Bálsamo y película segunda piel»; Desechables ya no muestra los íconos de aftercare ni de piel sintética.
+- **Pruebas:** `--check` OK; revisor de enlaces 54 páginas, 0 errores; flujo de la lista de cotización OK.
+
+## 2026-12-13 · v13 secciones, ink caps y lista de cotización (propuesta en PR, sin subir)
+
+- **Pedido:** Diego, 13-dic-2026 (hora de Monterrey): juntar agujas y cartuchos en una sola sección; agregar las secciones «Camillas y estaciones» y «Aftercare»; subir las fotos pendientes; poder añadir varios productos para pedir una sola cotización; y en ink caps agregar los tamaños que hay.
+- **Agujas y cartuchos:** una sola categoría `agujas-y-cartuchos` (7 cartuchos + 2 agujas de barra). Las páginas `categoria/agujas/` y `categoria/cartuchos/` se borran.
+- **Camillas y estaciones:** categoría nueva con las 2 camillas que estaban en Máquinas (TATSoul y ComfortSoul). Máquinas ya no dice «Mesas bajo pedido».
+- **Aftercare:** categoría nueva con 6 productos que estaban en Desechables: jabón Tattoo Goo, Hustle Butter, Mad Rabbit y las películas Saniderm, Dermalize y Second Skin. El Pro Process Butter de Tattoo Goo y la vaselina se quedan en Desechables porque se usan durante la sesión.
+- **Ink caps Saferly:** tamaños #9 (chico), #11 (chico) y #16 (grande), con presentaciones por bolsa, según Microbeau y Painful Pleasures (13-dic). La ficha pasa de «sin verificar» a «parcial».
+- **Lista de cotización:** botón «Agregar a mi cotización» en cada producto, «Mi cotización» en el menú y página `cotizacion/` que copia la lista y abre el DM de Instagram. Sin precios, pagos ni checkout; guardada solo en el navegador (localStorage). Menú de escritorio con separaciones de 24/4 px (antes 32/8) para que quepa a 1120 px.
+- **Publicación:** `scripts/build_publish.sh` copia también la carpeta `cotizacion/` (sin ella la página daba 404 en la vista previa). `netlify.toml` no cambia.
+- **Fotos pendientes:** sin cambios; desde la sesión que preparó esto no se pudieron descargar imágenes. Ver PENDIENTES.md.
+- **Pruebas:** `--check` OK. Flujo de la lista probado con jsdom (agregar, sumar repetidos, cambiar cantidad, quitar, copiar texto, vaciar, contador del menú). Revisado en la vista previa a 500 y 1440 px.
+
 ## 2026-12-12 · v12 recorte solo de Tintas, solo local, sin subir
 
 - **Pedido:** Diego, 12-dic-2026 13:04 (hora de Monterrey): «Solamente recorta la sección de intas, el resto déjalos como están».

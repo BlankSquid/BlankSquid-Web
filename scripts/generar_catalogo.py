@@ -6,6 +6,7 @@ Qué escribe:
     (tarjetas de categoría, cada una con enlace a su página).
   - categoria/<slug>/index.html: una página por categoría con la cuadrícula de productos.
   - producto/<slug>/index.html: una página por producto (descripción y cómo pedir).
+  - cotizacion/index.html: la lista de cotización (varios productos en un solo mensaje por Instagram).
 HTML estático, sin JS extra y sin paso de build en Netlify: se corre a mano y se hace
 commit del resultado. Las rutas son relativas, así que funcionan igual en local y en Netlify.
 
@@ -322,7 +323,7 @@ def base_inicio():
 def reescribir(fragmento, root):
     """Convierte las rutas del header/footer de index.html a rutas desde una subcarpeta."""
     fragmento = re.sub(r'href="#', f'href="{root}#', fragmento)
-    fragmento = re.sub(r'(src|href)="(img|css|js|fonts|blink)/', lambda m: f'{m.group(1)}="{root}{m.group(2)}/', fragmento)
+    fragmento = re.sub(r'(src|href)="(img|css|js|fonts|blink|cotizacion)/', lambda m: f'{m.group(1)}="{root}{m.group(2)}/', fragmento)
     return fragmento
 
 
@@ -366,6 +367,7 @@ def pagina(titulo, descripcion, root, cuerpo, js_extra="", clase_body=""):
 {footer}
 
 <script src="{root}js/menu.js" defer></script>
+<script src="{root}js/cotizacion.js" defer></script>
 {f'<script src="{root}{js_extra}" defer></script>' + chr(10) if js_extra else ""}</body>
 </html>
 """
@@ -702,7 +704,7 @@ def pagina_producto(c, p, cats, todos):
           {marca_html}
           <p class="pp__desc">{e(p["descripcion"])}</p>
           {aviso_sv}
-          <form class="compra" data-compra data-nombre="{ea(p['nombre'])}" data-marca="{ea(p.get('marca', ''))}" data-etiqueta="{ea(etiqueta)}" data-indica="{ea(indica)}" onsubmit="return false">
+          <form class="compra" data-compra data-slug="{ea(p['slug'])}" data-nombre="{ea(p['nombre'])}" data-marca="{ea(p.get('marca', ''))}" data-etiqueta="{ea(etiqueta)}" data-indica="{ea(indica)}" onsubmit="return false">
           <fieldset class="cant">
             <legend class="sel__l">Cantidad</legend>
             <div class="cant__ops">
@@ -713,6 +715,7 @@ def pagina_producto(c, p, cats, todos):
             </div>
           </fieldset>
           <a class="btn btn--primary btn-ig pp__cta" href="{DM}" rel="noopener" data-pedido>Pedir por Instagram</a>
+          <button class="btn btn--ghost-dark btn-ig" type="button" data-agregar data-slug="{ea(p['slug'])}">Agregar al carrito</button>
           <p class="toast" role="status" aria-live="polite" data-toast hidden></p>
           <details class="texto-pedido" data-texto-wrap><summary>Ver el texto del pedido</summary><textarea readonly rows="6" data-texto aria-label="Texto del pedido">Hola BlankSquid, quiero pedir: {e(nombre_marca)}</textarea></details>
           </form>
@@ -741,6 +744,7 @@ def pagina_producto(c, p, cats, todos):
           <li>Pega el texto en el chat y envíalo.</li>
           <li>Te respondemos por el mismo chat con la cotización y la disponibilidad.</li>
         </ol>
+        <p class="pedido__nota">¿Quieres cotizar varios productos a la vez? Toca <strong>Agregar al carrito</strong> en cada uno y envía la lista completa desde <a class="enlace" href="{root}cotizacion/">tu carrito</a>.</p>
         <p class="pedido__nota">No hay pagos en línea: todo se cotiza y se confirma por mensaje.</p>
       </section>
 
@@ -762,7 +766,71 @@ def pagina_producto(c, p, cats, todos):
     return pagina(nombre_marca, desc, root, cuerpo, js_extra="js/producto.js", clase_body="pg-producto")
 
 
-PROHIBIDO_HTML = re.compile(r"\$|\bMXN\b|\bUSD\b|tentativ|\[DUDA|/workspace|\bSKU\b|Comprar ahora|carrito|\b\d(?:[.,]\d)? de 5\b|\bREACH\b", re.I)
+def minis_carrito(cats, root):
+    """Miniatura de cada producto para el carrito (Diego, 13-dic-2026): foto chica del producto o, si no
+    tiene, el ícono de su categoría; y la foto de cada variante cuando existe. Va como JSON en la página."""
+    mapa = {}
+    for c in cats:
+        for p in c["productos"]:
+            info = FOTOS_FUENTES.get(p["slug"])
+            src = info["mini"] if info and p.get("foto") else icono_rel(c)
+            item = {"src": root + src if src else "", "foto": bool(info and p.get("foto"))}
+            var = {n: root + v["mini"] for n, v in VARIANTES_FUENTES.get(p["slug"], {}).items() if v.get("mini")}
+            if var:
+                item["v"] = var
+            mapa[p["slug"]] = item
+    return json.dumps(mapa, ensure_ascii=False, separators=(",", ":"), sort_keys=True).replace("<", "\\u003c")
+
+
+def pagina_cotizacion(cats):
+    """Lista de cotización: el cliente junta varios productos y manda un solo mensaje por Instagram.
+    La lista vive solo en el navegador del cliente (localStorage); sin precios, pagos ni checkout."""
+    root = "../"
+    cuerpo = f"""  <section class="pag-cab dark">
+    <div class="wrap">
+      {migas(root, [("Inicio", root), ("Mi carrito", None)])}
+      <h1 class="pag-h1">Mi carrito</h1>
+      <p class="intro">Junta aquí los productos que quieres cotizar y mándanos la lista completa en un solo mensaje por Instagram.</p>
+    </div>
+  </section>
+
+  <section class="section light pag-lista">
+    <div class="wrap">
+      <div class="cot" data-cot>
+        <script type="application/json" data-cot-minis>{minis_carrito(cats, root)}</script>
+        <div class="cot__vacia" data-cot-vacia>
+          <img class="cot__vacia-img" src="{root}img/ilustraciones/carrito-vacio.webp" width="640" height="604" decoding="async" alt="Blank sentado en el baño leyendo el periódico">
+          <p class="cot__vacia-t">¿Tú qué haces aquí? ¡Regresa a la tienda!</p>
+          <a class="btn btn--primary" href="{root}#catalogo">Ir a la tienda</a>
+        </div>
+        <ul class="cot__lista" data-cot-lista hidden></ul>
+        <div class="cot__acciones" data-cot-acciones hidden>
+          <a class="btn btn--primary btn-ig" href="{DM}" rel="noopener" data-cot-enviar>Pedir cotización por Instagram</a>
+          <button class="btn btn--ghost-dark" type="button" data-cot-vaciar>Vaciar lista</button>
+          <p class="toast" role="status" aria-live="polite" data-cot-toast hidden></p>
+          <details class="texto-pedido" data-cot-texto-wrap><summary>Ver el texto de la cotización</summary><textarea readonly rows="8" data-cot-texto aria-label="Texto de la cotización"></textarea></details>
+        </div>
+        <noscript><p class="cot__vacia">Para usar la lista de cotización activa JavaScript, o pide cada producto con su botón «Pedir por Instagram».</p></noscript>
+      </div>
+      <section class="pedido" aria-labelledby="pedido-t">
+        <h2 id="pedido-t" class="pedido__t">Cómo funciona</h2>
+        <ol class="pedido__pasos">
+          <li>En cada producto elige la opción y la cantidad, y toca <strong>Agregar al carrito</strong>.</li>
+          <li>Aquí revisa la lista: cambia cantidades o quita lo que no quieras.</li>
+          <li>Toca <strong>Pedir cotización por Instagram</strong>: copiamos la lista y se abre el chat de @blanksquid.tats.</li>
+          <li>Pega el texto en el chat y envíalo. Te respondemos con la cotización y la disponibilidad.</li>
+        </ol>
+        <p class="pedido__nota">No hay pagos en línea: todo se cotiza y se confirma por mensaje. La lista se guarda solo en este navegador.</p>
+      </section>
+      <div class="pag-pie">
+        <a class="btn btn--ghost-dark" href="{root}#catalogo">Seguir viendo el catálogo</a>
+      </div>
+    </div>
+  </section>"""
+    return pagina("Mi carrito", "Junta varios productos y pide tu cotización en un solo mensaje por Instagram. BlankSquid, Monterrey.", root, cuerpo, clase_body="pg-cotizacion")
+
+
+PROHIBIDO_HTML = re.compile(r"\$|\bMXN\b|\bUSD\b|tentativ|\[DUDA|/workspace|\bSKU\b|Comprar ahora|\b\d(?:[.,]\d)? de 5\b|\bREACH\b", re.I)
 
 
 def revisar_html_producto(rel, texto):
@@ -773,8 +841,8 @@ def revisar_html_producto(rel, texto):
     m = CLAIMS.search(vis)
     if m and not (VEGAN.fullmatch(m.group(0)) and "spirit" in rel):
         err(f"{rel} trae una afirmación sanitaria/regulatoria: {m.group(0)!r}")
-    if "Pedir por Instagram" not in texto or "Aún no hay opiniones" not in texto:
-        err(f"{rel} no trae el botón «Pedir por Instagram» o el bloque de opiniones")
+    if "Pedir por Instagram" not in texto or "Aún no hay opiniones" not in texto or "Agregar al carrito" not in texto:
+        err(f"{rel} no trae el botón «Pedir por Instagram», el de «Agregar al carrito» o el bloque de opiniones")
 
 
 
@@ -799,6 +867,7 @@ def construir(datos):
             rel = f"producto/{p['slug']}/index.html"
             archivos[rel] = pagina_producto(c, p, cats, todos)
             revisar_html_producto(rel, archivos[rel])
+    archivos["cotizacion/index.html"] = pagina_cotizacion(cats)
     return cats, archivos
 
 
@@ -929,7 +998,7 @@ def main():
             print(f"ERROR: desfasado respecto a data/catalogo.json ({len(desfasados)}): " + ", ".join(desfasados[:8]) + (" …" if len(desfasados) > 8 else ""))
             print("Corre: python3 scripts/generar_catalogo.py")
             sys.exit(1)
-        print(f"OK: index.html, {len(cats)} categorías y {len(archivos) - len(cats)} productos coinciden con data/catalogo.json (enlaces internos revisados)")
+        print(f"OK: index.html, {len(cats)} categorías, {len(archivos) - len(cats) - 1} productos y la lista de cotización coinciden con data/catalogo.json (enlaces internos revisados)")
         reportar()
         return
     for d in sobran:
@@ -944,7 +1013,7 @@ def main():
     if nuevo != texto:
         ruta_index.write_text(nuevo, encoding="utf-8")
         escritos += 1
-    print(f"{escritos} archivos escritos; {len(cats)} categorías y {len(archivos) - len(cats)} productos; {len(sobran)} páginas sobrantes borradas")
+    print(f"{escritos} archivos escritos; {len(cats)} categorías, {len(archivos) - len(cats) - 1} productos y la lista de cotización; {len(sobran)} páginas sobrantes borradas")
     reportar()
 
 

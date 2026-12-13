@@ -1,5 +1,6 @@
 // Página de producto: tarjetas de variante (cambian la foto principal), cantidad y botón «Pedir por Instagram» (copia el texto y abre el DM).
-// Sin carrito ni pagos. Si falla el portapapeles, deja el texto visible para copiarlo a mano.
+// «Agregar al carrito» guarda el producto en la lista de js/cotizacion.js (varios productos en un solo DM).
+// Sin precios ni pagos. Si falla el portapapeles, deja el texto visible para copiarlo a mano.
 (function () {
   var f = document.querySelector('[data-compra]');
   if (!f) return;
@@ -93,6 +94,26 @@
   f.addEventListener('input', actualizar);
   var btn = document.querySelector('[data-pedido]');
   if (btn) btn.addEventListener('click', function (ev) { pedir(ev, texto()); });
+  var agregar = document.querySelector('[data-agregar]');
+  if (agregar) agregar.addEventListener('click', function () {
+    var d = f.dataset;
+    var ok = window.BSCotizacion && window.BSCotizacion.agregar({
+      slug: d.slug || '', nombre: d.nombre, marca: d.marca || '', etiqueta: d.etiqueta || '',
+      opcion: elegido(), cantidad: cantidad(), indica: d.indica || '', url: location.href.split('#')[0]
+    });
+    toast.hidden = false;
+    toast.textContent = '';
+    if (ok) {
+      toast.appendChild(document.createTextNode('Agregado al carrito. '));
+      var a = document.createElement('a');
+      a.href = '../../cotizacion/';
+      a.className = 'toast__a';
+      a.textContent = 'Ver carrito';
+      toast.appendChild(a);
+    } else {
+      toast.textContent = 'Tu navegador no deja guardar la lista: usa «Pedir por Instagram».';
+    }
+  });
   var combo = document.querySelector('[data-pedido-combo]');
   if (combo) combo.addEventListener('click', function (ev) {
     var items = combo.getAttribute('data-pedido-combo').split(' | ');
