@@ -3,7 +3,7 @@
 ## 2026-12-13 · «Carrito» en lugar de «Mi cotización», menú sin «En Monterrey» y BlInk sin guion
 
 - **Contexto:** Diego pidió (13-dic-2026): quitar «Leer el guion» de BlInk, quitar «En Monterrey», cambiar «Mi cotización» por un ícono pequeño de Blank manejando un carrito de supermercado (mandó el dibujo) y cambiar «Agregar a mi cotización» por «Agregar al carrito».
-- **Decisión:** El menú lleva el ícono (en blanco sobre el encabezado negro, con el texto «Carrito» para lectores de pantalla y el número de productos en una pastilla amarilla). Botón «Agregar al carrito»; la página `cotizacion/` se llama «Mi carrito» y su botón sigue siendo «Pedir cotización por Instagram». El generador ya no rechaza la palabra «carrito». Se quitó el enlace «En Monterrey» del menú; la sección del inicio sigue ahí hasta que Diego diga si también sale. Se quitó el bloque «Leer el guion» del cartón de BlInk.
+- **Decisión:** El menú lleva el ícono (en blanco sobre el encabezado negro, con el texto «Carrito» para lectores de pantalla y el número de productos en una pastilla amarilla). Botón «Agregar al carrito»; la página `cotizacion/` se llama «Mi carrito» y su botón sigue siendo «Pedir cotización por Instagram». El generador ya no rechaza la palabra «carrito». Después (13-dic, 07:40) Diego pidió quitar la sección «En Monterrey» por completo, también del inicio, y sacar el ícono del menú de 3 líneas para que quede a la izquierda del botón de menú y se vea siempre: el ícono vive en `.header__acciones`, fuera de `.nav`. Las clases `.mty` quedan sin uso en el CSS. Se quitó el bloque «Leer el guion» del cartón de BlInk.
 - **Quién:** Diego (pedido), propuesta en el PR sin publicar.
 
 ## 2026-11-26 · Carpeta del proyecto en `/workspace/projects/blanksquid-web/`

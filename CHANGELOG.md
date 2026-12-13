@@ -6,7 +6,7 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 ## 2026-12-13 · v15 carrito con ícono de Blank (propuesta en PR, sin subir)
 
 - **Pedido:** Diego, 13-dic-2026.
-- **Menú:** «Mi cotización» pasa a ser un ícono de Blank manejando un carrito (dibujo de Diego) con el número de productos en una pastilla amarilla. Sale el enlace «En Monterrey» (la sección del inicio se queda).
+- **Menú:** «Mi cotización» pasa a ser un ícono de Blank manejando un carrito (dibujo de Diego) con el número de productos en una pastilla amarilla. Sale «En Monterrey» del menú y del inicio (Diego pidió quitar la sección por completo). El ícono del carrito queda fuera del menú de 3 líneas, a su izquierda, visible siempre; en computadora va a la derecha de «Cotiza por DM».
 - **Productos:** el botón dice «Agregar al carrito»; el aviso dice «Agregado al carrito» y «Ver carrito». La página `cotizacion/` se llama «Mi carrito».
 - **BlInk:** sale «Leer el guion» del cartón.
 - **Generador:** «carrito» ya no está prohibido; la revisión pide «Agregar al carrito» en cada producto.

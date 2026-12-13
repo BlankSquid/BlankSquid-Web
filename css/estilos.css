@@ -665,9 +665,13 @@ html:has(.pg-producto) { scroll-padding-top: calc(var(--header-h) + 60px); }
 
 /* ================= Lista de cotización (13-dic-2026, decisión de Diego) =================
    Varios productos en un solo DM. Sin precios, pagos ni checkout. Reusa .btn, .toast, .texto-pedido y .pedido. */
-.nav__cot { gap: 6px; }
-.nav__cot-icono { display: block; width: 46px; height: auto; }  /* 13-dic: ícono de Blank en carrito (dibujo de Diego) en lugar de «Mi cotización» */
-.cot-n { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--amarillo); color: var(--negro); font-size: 12px; font-weight: 700; line-height: 1; }
+/* 13-dic (Diego): ícono de Blank en carrito en lugar de «Mi cotización», fuera del menú y siempre visible, a la izquierda del botón de menú */
+.header__acciones { display: flex; align-items: center; gap: 12px; }
+.nav__cot { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; color: var(--blanco); text-decoration: none; }
+.nav__cot-icono { display: block; width: 46px; height: auto; }
+@media (max-width: 359px) { .header__acciones { gap: 8px; } .nav__cot-icono { width: 36px; } }
+@media (min-width: 1120px) { .nav { margin-left: auto; } .header__acciones { margin-left: 20px; } }
+.cot-n { position: absolute; top: 2px; right: -8px; display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--amarillo); color: var(--negro); font-size: 12px; font-weight: 700; line-height: 1; }
 .cot-n[hidden] { display: none; }
 .toast__a { color: var(--amarillo); text-decoration: underline; text-underline-offset: 3px; }
 .cot { margin-bottom: 40px; }

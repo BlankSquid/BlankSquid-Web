@@ -99,7 +99,6 @@ Catálogo completo como página propia, ficha de producto, contacto, aviso de pr
 
 ## Pendientes v15 (13-dic-2026)
 
-- Sección «En Monterrey» del inicio: salió del menú, pero la sección sigue; falta que Diego diga si también se quita.
 - Página de Notion «Guía de estilo y reglas — Sitio web BlankSquid»: actualizar que ya se usa «carrito».
 
 ## Pendientes v14 (13-dic-2026)
