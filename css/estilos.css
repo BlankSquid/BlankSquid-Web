@@ -277,8 +277,7 @@ a { color: inherit; }
 .social__n { font-family: var(--f-head); font-weight: 700; text-transform: uppercase; font-size: 24px; line-height: 1; }
 .social__i { flex: none; width: 28px; height: 28px; }
 .social__a:hover { background: var(--blanco); color: var(--negro); }
-@media (min-width: 768px) { .social { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; } .social__a { min-height: 72px; } }
-@media (min-width: 1120px) { .social { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 768px) { .social { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; } .social__a { min-height: 72px; } }
 
 /* ---------- Pie ---------- */
 .footer { padding: 64px 0 32px; }
