@@ -106,6 +106,8 @@ a { color: inherit; }
 .hero { padding: 24px 0 32px; position: relative; overflow: hidden; }
 /* Franja morado + amarillo con corte diagonal (mockup v2 de Skin) */
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: linear-gradient(110deg, var(--morado) 0 76%, var(--negro) 76% 77.5%, var(--amarillo) 77.5% 100%); }
+.hero + #catalogo { padding-top: 40px; }  /* menos aire arriba del catálogo para que se vea al abrir */
+@media (min-width: 1120px) { .hero + #catalogo { padding-top: 56px; } }
 /* Celular y tablet: Blank chico a la derecha del título; texto y botones a todo lo ancho */
 .hero__grid { display: grid; grid-template-columns: 1fr 96px; column-gap: 16px; align-items: center; }
 .hero__text { display: contents; }
