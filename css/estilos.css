@@ -682,6 +682,7 @@ a.cot__n { text-decoration: underline; text-underline-offset: 3px; text-decorati
 .cot__quitar { min-height: 44px; padding: 0 14px; background: transparent; border: 1px solid #8A8A8A; border-radius: 4px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
 .cot__quitar:hover { border-color: var(--negro); }
 .cot__acciones { display: grid; gap: 12px; }
+.cot [hidden] { display: none; }
 @media (min-width: 768px) {
   .cot__item { grid-template-columns: 1fr auto; align-items: center; }
   .cot__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
