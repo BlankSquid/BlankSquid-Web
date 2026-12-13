@@ -11,6 +11,7 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 - **BlInk:** sale «Leer el guion» del cartón.
 - **Inicio (07:50):** la portada es más corta (Blank chico junto al título) para que el catálogo se vea apenas abre la página. Orden nuevo: Inicio, Catálogo, BlInk, Redes y al final «Quiénes somos» (antes «Qué es», ancla `#quienes-somos`). El menú sigue el mismo orden.
 - **Barra de arriba (08:05):** más amarillo y morado: franja morada y amarilla abajo (la misma del inicio), botón de menú en amarillo y enlaces que se ponen amarillos con subrayado morado al pasar el dedo o el mouse.
+- **Textos y carrito vacío (08:36):** «Cotiza por DM» pasa a «Que comience el juego» y lleva al catálogo (el de «¿No ves lo que buscas?» sigue yendo al DM). «Qué puedes cotizar» pasa a «Caja de juguetes» con «Todo artista tiene sus juguetes favoritos. Encuentra los tuyos». El carrito vacío muestra el dibujo de Blank en el baño con «¿Tú qué haces aquí? ¡Regresa a la tienda!» y un botón «Ir a la tienda».
 - **Generador:** «carrito» ya no está prohibido; la revisión pide «Agregar al carrito» en cada producto.
 
 ## 2026-12-13 · v14 recorte del catálogo (propuesta en PR, sin subir)

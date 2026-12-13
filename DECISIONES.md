@@ -6,6 +6,12 @@
 - **Decisión:** Portada con menos espacio y Blank chico a la derecha del título en celular; catálogo justo después. Orden de secciones y menú: Inicio, Catálogo, BlInk, Redes, Quiénes somos. El ancla cambia de `#que-es` a `#quienes-somos`. El texto de la sección no cambia.
 - **Quién:** Diego (pedido), propuesta en el PR sin publicar.
 
+## 2026-12-13 · «Que comience el juego», «Caja de juguetes» y carrito vacío con Blank
+
+- **Contexto:** Diego pidió (13-dic-2026, 08:36): cambiar «Cotiza por DM» por «Que comience el juego» y que lleve a la sección de productos en vez de Instagram; cambiar «Qué puedes cotizar» por «Caja de juguetes» con el texto «Todo artista tiene sus juguetes favoritos. Encuentra los tuyos»; y en el carrito vacío poner su dibujo al centro con «¿Tú qué haces aquí? ¡Regresa a la tienda!» abajo.
+- **Decisión:** «Que comience el juego» va en el encabezado, la portada y el pie, y lleva a `#catalogo` (en BlInk y en las páginas generadas lleva al catálogo del inicio). El botón «Cotiza por DM» junto a «¿No ves lo que buscas?» en cada categoría se queda con el DM, porque ahí sí es para escribirnos. Las descripciones para buscadores no cambian. El carrito vacío muestra el dibujo de Diego (Blank en el baño leyendo el periódico, `img/ilustraciones/carrito-vacio.webp`), el texto y un botón «Ir a la tienda».
+- **Quién:** Diego (pedido y dibujo), propuesta en el PR sin publicar.
+
 ## 2026-12-13 · «Carrito» en lugar de «Mi cotización», menú sin «En Monterrey» y BlInk sin guion
 
 - **Contexto:** Diego pidió (13-dic-2026): quitar «Leer el guion» de BlInk, quitar «En Monterrey», cambiar «Mi cotización» por un ícono pequeño de Blank manejando un carrito de supermercado (mandó el dibujo) y cambiar «Agregar a mi cotización» por «Agregar al carrito».

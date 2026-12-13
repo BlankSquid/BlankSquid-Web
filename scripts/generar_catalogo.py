@@ -781,7 +781,11 @@ def pagina_cotizacion():
   <section class="section light pag-lista">
     <div class="wrap">
       <div class="cot" data-cot>
-        <p class="cot__vacia" data-cot-vacia>Tu carrito está vacío. Entra a un producto y toca <strong>Agregar al carrito</strong>.</p>
+        <div class="cot__vacia" data-cot-vacia>
+          <img class="cot__vacia-img" src="{root}img/ilustraciones/carrito-vacio.webp" width="640" height="604" decoding="async" alt="Blank sentado en el baño leyendo el periódico">
+          <p class="cot__vacia-t">¿Tú qué haces aquí? ¡Regresa a la tienda!</p>
+          <a class="btn btn--primary" href="{root}#catalogo">Ir a la tienda</a>
+        </div>
         <ul class="cot__lista" data-cot-lista hidden></ul>
         <div class="cot__acciones" data-cot-acciones hidden>
           <a class="btn btn--primary btn-ig" href="{DM}" rel="noopener" data-cot-enviar>Pedir cotización por Instagram</a>

@@ -702,6 +702,10 @@ html:has(.pg-producto) { scroll-padding-top: calc(var(--header-h) + 60px); }
 .toast__a { color: var(--amarillo); text-decoration: underline; text-underline-offset: 3px; }
 .cot { margin-bottom: 40px; }
 .cot__vacia { font-size: 16px; line-height: 26px; padding: 20px 0; }
+div.cot__vacia { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 0 32px; text-align: center; }
+.cot__vacia-img { width: min(100%, 320px); height: auto; }
+.cot__vacia-t { margin: 0; font-size: 22px; line-height: 30px; font-weight: 700; }
+@media (min-width: 768px) { .cot__vacia-img { width: 400px; } .cot__vacia-t { font-size: 28px; line-height: 36px; } }
 .cot__lista { list-style: none; margin: 0 0 24px; padding: 0; border-top: 1px solid var(--niebla); }
 .cot__item { display: grid; gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--niebla); }
 .cot__info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
