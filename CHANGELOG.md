@@ -9,6 +9,7 @@ Las versiones publicadas a producción (cuando existan) irán aquí; cada una eq
 - **Menú:** «Mi cotización» pasa a ser un ícono de Blank manejando un carrito (dibujo de Diego) con el número de productos en una pastilla amarilla. Sale «En Monterrey» del menú y del inicio (Diego pidió quitar la sección por completo). El ícono del carrito queda fuera del menú de 3 líneas, a su izquierda, visible siempre; en computadora va a la derecha de «Cotiza por DM».
 - **Productos:** el botón dice «Agregar al carrito»; el aviso dice «Agregado al carrito» y «Ver carrito». La página `cotizacion/` se llama «Mi carrito».
 - **BlInk:** sale «Leer el guion» del cartón.
+- **Inicio (07:50):** la portada es más corta (Blank chico junto al título) para que el catálogo se vea apenas abre la página. Orden nuevo: Inicio, Catálogo, BlInk, Redes y al final «Quiénes somos» (antes «Qué es», ancla `#quienes-somos`). El menú sigue el mismo orden.
 - **Generador:** «carrito» ya no está prohibido; la revisión pide «Agregar al carrito» en cada producto.
 
 ## 2026-12-13 · v14 recorte del catálogo (propuesta en PR, sin subir)

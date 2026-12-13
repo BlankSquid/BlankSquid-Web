@@ -102,17 +102,37 @@ a { color: inherit; }
 }
 
 /* ---------- Hero ---------- */
-.hero { padding: 48px 0 64px; position: relative; overflow: hidden; }
+/* 13-dic (Diego): inicio más corto para que el catálogo se vea apenas abre la página */
+.hero { padding: 24px 0 32px; position: relative; overflow: hidden; }
 /* Franja morado + amarillo con corte diagonal (mockup v2 de Skin) */
 .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: linear-gradient(110deg, var(--morado) 0 76%, var(--negro) 76% 77.5%, var(--amarillo) 77.5% 100%); }
-.hero__grid { display: grid; gap: 40px; }
-.hero__art { display: flex; justify-content: center; }
-.hero__art img { width: 100%; max-width: 300px; }
-@media (min-width: 768px) { .hero { padding: 80px 0 96px; } .hero__art img { max-width: 440px; } }
+/* Celular y tablet: Blank chico a la derecha del título; texto y botones a todo lo ancho */
+.hero__grid { display: grid; grid-template-columns: 1fr 96px; column-gap: 16px; align-items: center; }
+.hero__text { display: contents; }
+.hero__art { display: flex; justify-content: center; grid-column: 2; grid-row: 1 / span 2; }
+.hero__art img { width: 100%; max-width: 96px; }
+.hero .lema { grid-column: 1; font-size: 15px; margin-bottom: 8px; }
+.hero .h1 { grid-column: 1; font-size: 36px; }
+.hero .lead, .hero .btn-row { grid-column: 1 / -1; }
+.hero .lead { font-size: 16px; line-height: 24px; margin-top: 12px; }
+.hero .btn-row { margin-top: 16px; }
+@media (min-width: 768px) {
+  .hero { padding: 40px 0 48px; }
+  .hero__grid { grid-template-columns: 1fr 200px; column-gap: 32px; }
+  .hero__art img { max-width: 200px; }
+  .hero .h1 { font-size: 56px; }
+  .hero .btn-row { margin-top: 24px; }
+}
 @media (min-width: 1120px) {
-  .hero { padding: 104px 0 120px; }
-  .hero__grid { grid-template-columns: 7fr 5fr; align-items: center; gap: 48px; }
-  .hero__art img { max-width: 520px; }
+  .hero { padding: 48px 0 56px; }
+  .hero__grid { grid-template-columns: 8fr 4fr; column-gap: 48px; }
+  .hero__text { display: block; }
+  .hero__art { grid-column: auto; grid-row: auto; }
+  .hero .lema, .hero .h1 { grid-column: auto; }
+  .hero__art img { max-width: 260px; }
+  .hero .lema { font-size: 20px; }
+  .hero .h1 { font-size: 72px; }
+  .hero .lead { font-size: 18px; line-height: 28px; }
 }
 
 /* ---------- Secciones ---------- */

@@ -1,5 +1,11 @@
 # Decisiones — BlankSquid web
 
+## 2026-12-13 · Inicio más corto, catálogo arriba y «Quiénes somos» al final
+
+- **Contexto:** Diego pidió (13-dic-2026, 07:50) hacer más corta la portada, subir el catálogo para que se vea al abrir la página, dejar «Qué es» hasta abajo con el nombre «Quiénes somos» y aplicar lo mismo al menú.
+- **Decisión:** Portada con menos espacio y Blank chico a la derecha del título en celular; catálogo justo después. Orden de secciones y menú: Inicio, Catálogo, BlInk, Redes, Quiénes somos. El ancla cambia de `#que-es` a `#quienes-somos`. El texto de la sección no cambia.
+- **Quién:** Diego (pedido), propuesta en el PR sin publicar.
+
 ## 2026-12-13 · «Carrito» en lugar de «Mi cotización», menú sin «En Monterrey» y BlInk sin guion
 
 - **Contexto:** Diego pidió (13-dic-2026): quitar «Leer el guion» de BlInk, quitar «En Monterrey», cambiar «Mi cotización» por un ícono pequeño de Blank manejando un carrito de supermercado (mandó el dibujo) y cambiar «Agregar a mi cotización» por «Agregar al carrito».
